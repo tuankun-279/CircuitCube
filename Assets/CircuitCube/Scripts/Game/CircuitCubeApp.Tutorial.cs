@@ -110,7 +110,7 @@ namespace CircuitCube.Game
             QuitAttempt();
             _ftue = n;
             _weeklySlot = 0;
-            SetHelpButtons(true);
+            SetHelpButtons(TutorialLevels.ShowsHelp(n));
             if (CubeSave.TutorialStep < n) CubeSave.TutorialStep = n;
             _cheat = false;
             _tw.Clear();

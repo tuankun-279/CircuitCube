@@ -41,5 +41,14 @@ namespace CircuitCube.Tests
             foreach (var l in topo.Links[front]) linked |= l.Cell == side;
             Assert.IsTrue(linked);
         }
+
+        [Test]
+        public void HintAndUndoAppearFromTheLevelThatTeachesThem()
+        {
+            Assert.IsFalse(TutorialLevels.ShowsHelp(1), "level 1 teaches the core loop only");
+            Assert.IsFalse(TutorialLevels.ShowsHelp(2));
+            for (int n = TutorialLevels.HelpLevel; n <= TutorialLevels.Count; n++) Assert.IsTrue(TutorialLevels.ShowsHelp(n), "level " + n);
+            Assert.AreEqual(3, TutorialLevels.HelpLevel, "level 3 holds the Undo and hint notes");
+        }
     }
 }

@@ -13,6 +13,11 @@ namespace CircuitCube.Core
     {
         public const int Count = 6;
         public const string ShapeId = "cube-3";
+        /// <summary>The tutorial level that teaches Undo and the hint; the Hint and Undo buttons stay hidden before it (FTUE: core loop first).</summary>
+        public const int HelpLevel = 3;
+
+        /// <summary>The HUD shows the Hint and Undo buttons in tutorial level <paramref name="level"/>.</summary>
+        public static bool ShowsHelp(int level) => level >= HelpLevel;
 
         /// <summary>One tile: face, cell (row * 3 + column), kind ('S' source, 'L' lamp, 'W' wire), colour set, solved and start arms.</summary>
         public struct Spec
