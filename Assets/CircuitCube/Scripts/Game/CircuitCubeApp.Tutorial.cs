@@ -359,6 +359,7 @@ namespace CircuitCube.Game
             AddText(na + " + " + nb + " = " + mix + ". " + Loc.F("A {0} lamp needs both on the same wire", mix.ToLowerInvariant()), Mascot.Mood.Think)
                 .Rings.Add(Target.Tile(FindTile(TileKind.Lamp, _lessonMix)));
             CubeSave.SeenMix = true;
+            if (!cheat) FeatureUnlocks.Unlocked(FeatureUnlocks.MixFeature(_lessonMix), TotalBeaten());
             GameAnalytics.Log("tutorial_step", ("step", "mix"), ("action", "shown"));
             BeginSteps();
         }
