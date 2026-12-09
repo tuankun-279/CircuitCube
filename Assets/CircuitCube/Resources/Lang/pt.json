@@ -1,7 +1,7 @@
 {
  "code": "pt",
  "name": "Português",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "Sem jogadas desperdiçadas, sem ajuda = <b>EXPERT</b>!"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "Testar {0} fases"
+  },
+  {
+   "k": "New levels",
+   "v": "Novas fases"
   }
  ]
 }

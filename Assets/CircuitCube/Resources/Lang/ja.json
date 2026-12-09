@@ -1,7 +1,7 @@
 {
  "code": "ja",
  "name": "日本語",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "ムダな手なし、助けなし＝<b>エキスパート</b>！"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "{0}ステージ体験"
+  },
+  {
+   "k": "New levels",
+   "v": "新しいレベル"
   }
  ]
 }

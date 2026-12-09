@@ -1,7 +1,7 @@
 {
  "code": "fr",
  "name": "Français",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "Aucun coup perdu, aucune aide = <b>EXPERT</b> !"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "Essayer {0} niveaux"
+  },
+  {
+   "k": "New levels",
+   "v": "Nouveaux niveaux"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "code": "ko",
  "name": "한국어",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "낭비한 턴 없이, 도움 없이 = <b>전문가</b>!"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "{0}레벨 체험"
+  },
+  {
+   "k": "New levels",
+   "v": "새 레벨"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "code": "it",
  "name": "Italiano",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "Nessuna mossa sprecata, nessun aiuto = <b>ESPERTO</b>!"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "Prova {0} livelli"
+  },
+  {
+   "k": "New levels",
+   "v": "Nuovi livelli"
   }
  ]
 }

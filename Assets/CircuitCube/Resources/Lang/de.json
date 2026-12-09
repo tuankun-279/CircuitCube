@@ -1,7 +1,7 @@
 {
  "code": "de",
  "name": "Deutsch",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "Keine unnötigen Züge, keine Hilfe = <b>PROFI</b>!"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "{0} Level testen"
+  },
+  {
+   "k": "New levels",
+   "v": "Neue Level"
   }
  ]
 }

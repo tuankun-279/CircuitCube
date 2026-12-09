@@ -1,7 +1,7 @@
 {
  "code": "es",
  "name": "Español",
- "rev": 2,
+ "rev": 3,
  "items": [
   {
    "k": "Level complete",
@@ -1122,6 +1122,14 @@
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
    "v": "Sin jugadas inútiles ni ayuda = ¡<b>EXPERTO</b>!"
+  },
+  {
+   "k": "Try {0} levels",
+   "v": "Probar {0} niveles"
+  },
+  {
+   "k": "New levels",
+   "v": "Niveles nuevos"
   }
  ]
 }
