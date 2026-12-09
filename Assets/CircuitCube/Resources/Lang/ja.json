@@ -1,7 +1,7 @@
 {
  "code": "ja",
  "name": "日本語",
- "rev": 1,
+ "rev": 2,
  "items": [
   {
    "k": "Level complete",
@@ -1058,6 +1058,70 @@
   {
    "k": "Report not sent",
    "v": "通報を送信できませんでした"
+  },
+  {
+   "k": "+1 hint for your Expert wins!",
+   "v": "エキスパートクリアでヒント+1！"
+  },
+  {
+   "k": "Expert {0} / {1} towards a free hint",
+   "v": "エキスパート {0} / {1} で無料ヒント"
+  },
+  {
+   "k": "AD",
+   "v": "広告"
+  },
+  {
+   "k": "Watch an ad · play {0} levels",
+   "v": "広告を見る · {0}ステージ体験"
+  },
+  {
+   "k": "Continue trial · {0} / {1}",
+   "v": "体験を続ける · {0} / {1}"
+  },
+  {
+   "k": "Beat {0} levels of {1} to try {2}",
+   "v": "{1}を{0}ステージクリアで{2}を体験"
+  },
+  {
+   "k": "TRY {0}/{1}",
+   "v": "体験 {0}/{1}"
+  },
+  {
+   "k": "New: try {0} now on the Shapes screen!",
+   "v": "新登場：形選択画面で{0}を今すぐ体験！"
+  },
+  {
+   "k": "{0} more levels to try {1}",
+   "v": "あと{0}ステージで{1}を体験できます"
+  },
+  {
+   "k": "Trial {0} / {1} · stars here do not count",
+   "v": "体験 {0} / {1} · ここでの星は記録されません"
+  },
+  {
+   "k": "{0}: trial complete",
+   "v": "{0}：体験終了"
+  },
+  {
+   "k": "Unlock {0} to keep playing it:",
+   "v": "続けて遊ぶには{0}を解放してください："
+  },
+  {
+   "k": "Play {0}",
+   "v": "{0}をプレイ"
+  },
+  {
+   "k": "Connect to the internet and try again.",
+   "v": "インターネットに接続して、もう一度お試しください。"
+  },
+  {
+   "k": "TUTORIAL",
+   "v": "チュートリアル"
+  },
+  {
+   "k": "No wasted moves, no help = <b>EXPERT</b>!",
+   "v": "ムダな手なし、助けなし＝<b>エキスパート</b>！"
   }
  ]
 }

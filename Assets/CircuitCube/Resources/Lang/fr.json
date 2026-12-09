@@ -1,266 +1,1127 @@
-{"code": "fr", "name": "Français", "rev": 1, "items": [
-{"k": "Level complete", "v": "Niveau terminé"},
-{"k": "Level {0} / {1}", "v": "Niveau {0} / {1}"},
-{"k": "Level {0}", "v": "Niveau {0}"},
-{"k": "LEVEL {0}", "v": "NIVEAU {0}"},
-{"k": "Now turn the tiles until every lamp lights up", "v": "Tourne maintenant les tuiles jusqu'à ce que toutes les lampes s'allument"},
-{"k": "Drag to spin the shape and see its other sides", "v": "Glisse pour faire tourner la forme et voir ses autres faces"},
-{"k": "Stuck? Tap the bulb for a free hint", "v": "Bloqué ? Touche l'ampoule pour un indice gratuit"},
-{"k": "Each lamp needs power of its own colour. This one needs {0}...", "v": "Chaque lampe veut du courant de sa propre couleur. Celle-ci veut du {0}..."},
-{"k": "...and this one needs {0}. Join each lamp to a source of its colour", "v": "...et celle-ci veut du {0}. Relie chaque lampe à une source de sa couleur"},
-{"k": "Colours mix! This is {0} power...", "v": "Les couleurs se mélangent ! Voici du courant {0}..."},
-{"k": "...and this is {0} power", "v": "...et voici du courant {0}"},
-{"k": "A {0} lamp needs both on the same wire", "v": "Une lampe {0} a besoin des deux sur le même fil"},
-{"k": "This is a power source", "v": "Voici une source d'énergie"},
-{"k": "Turn the tiles so the wires carry its power to every lamp", "v": "Tourne les tuiles pour que les fils amènent le courant à chaque lampe"},
-{"k": "A lamp is lit! Light every lamp to finish the level", "v": "Une lampe est allumée ! Allume-les toutes pour finir le niveau"},
-{"k": "Drag to spin the shape and find the other tiles", "v": "Glisse pour faire tourner la forme et trouver les autres tuiles"},
-{"k": "Keep turning tiles until every lamp lights up", "v": "Continue de tourner les tuiles jusqu'à ce que toutes les lampes brillent"},
-{"k": "Tap this tile to turn it", "v": "Touche cette tuile pour la tourner"},
-{"k": "Red", "v": "Rouge"},
-{"k": "Blue", "v": "Bleu"},
-{"k": "Yellow", "v": "Jaune"},
-{"k": "Purple", "v": "Violet"},
-{"k": "Orange", "v": "Orange"},
-{"k": "Green", "v": "Vert"},
-{"k": "White", "v": "Blanc"},
-{"k": "None", "v": "Aucun"},
-{"k": "Loading levels...", "v": "Chargement des niveaux..."},
-{"k": "Update ready", "v": "Mise à jour prête"},
-{"k": "A new version of Circuit Cube has been downloaded. Restart now to finish updating; your progress is kept.", "v": "Une nouvelle version de Circuit Cube a été téléchargée. Redémarre maintenant pour terminer la mise à jour ; ta progression est conservée."},
-{"k": "Restart", "v": "Redémarrer"},
-{"k": "Play", "v": "Jouer"},
-{"k": "Restart now", "v": "Redémarrer"},
-{"k": "Beat level {0} of {1}", "v": "Réussis le niveau {0} sur {1}"},
-{"k": "Collect {0} stars ({1} / {0})", "v": "Récolte {0} étoiles ({1} / {0})"},
-{"k": "{0} of them in {1} ({2} / {0})", "v": "{0} dans {1} ({2} / {0})"},
-{"k": "or beat level {0} of {1}", "v": "ou réussis le niveau {0} sur {1}"},
-{"k": "NEW SHAPE UNLOCKED", "v": "NOUVELLE FORME DÉBLOQUÉE"},
-{"k": "More levels need the internet", "v": "Internet requis pour d'autres niveaux"},
-{"k": "Levels arrive ten at a time. Connect to the internet and open the game again to unlock the next ones.", "v": "Les niveaux arrivent par dix. Connecte-toi à internet et rouvre le jeu pour débloquer les suivants."},
-{"k": "OK", "v": "OK"},
-{"k": "Drag to turn the shape  ·  Tap a tile to rotate it", "v": "Glisse pour tourner la forme  ·  Touche une tuile pour la tourner"},
-{"k": "New shape: {0}", "v": "Nouvelle forme : {0}"},
-{"k": "The rules are the same: turn tiles until every lamp gets exactly its colour.", "v": "Les règles sont les mêmes : tourne les tuiles jusqu'à ce que chaque lampe reçoive exactement sa couleur."},
-{"k": "Let's go", "v": "C'est parti"},
-{"k": "Colours mix!", "v": "Mélange de couleurs !"},
-{"k": "When two power sources share one wire, their colours combine.\n\nRed + Blue = Purple\nRed + Yellow = Orange\nBlue + Yellow = Green\n\nA lamp lights only when it gets exactly its colour.", "v": "Quand deux sources partagent un fil, leurs couleurs se mélangent.\n\nRouge + Bleu = Violet\nRouge + Jaune = Orange\nBleu + Jaune = Vert\n\nUne lampe ne s'allume que si elle reçoit exactement sa couleur."},
-{"k": "Got it", "v": "Compris"},
-{"k": "New levels are here", "v": "De nouveaux niveaux"},
-{"k": "Fresh levels just arrived while you were playing. Your progress and stars are kept.", "v": "De nouveaux niveaux viennent d'arriver pendant que tu jouais. Ta progression et tes étoiles sont conservées."},
-{"k": "Nice", "v": "Super"},
-{"k": "Update to play more", "v": "Mets à jour pour jouer"},
-{"k": "New levels are out, and they need the latest version of Circuit Cube. Update the game to play them.", "v": "De nouveaux niveaux sont sortis et demandent la dernière version de Circuit Cube. Mets le jeu à jour pour y jouer."},
-{"k": "Update", "v": "Mettre à jour"},
-{"k": "MOVES", "v": "COUPS"},
-{"k": "PAR", "v": "PAR"},
-{"k": "lamps lit", "v": "lampes allumées"},
-{"k": "How to play", "v": "Comment jouer"},
-{"k": "Drag to turn the shape. Tap a tile to rotate it.\n\nConnect every lamp to a power source of its colour. When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\nSolve it with as few wasted moves as you can for three stars.", "v": "Glisse pour tourner la forme. Touche une tuile pour la tourner.\n\nRelie chaque lampe à une source de sa couleur. Quand deux sources partagent un fil, leurs couleurs se mélangent : Rouge + Bleu = Violet, Rouge + Jaune = Orange, Bleu + Jaune = Vert.\n\nRésous le niveau avec le moins de coups inutiles possible pour avoir trois étoiles."},
-{"k": "A hint turns one tile the right way. Each level has {0}", "v": "Un indice tourne une tuile dans le bon sens. Chaque niveau en a {0}"},
-{"k": "New shape unlocked: {0}!", "v": "Nouvelle forme débloquée : {0} !"},
-{"k": "Next level", "v": "Niveau suivant"},
-{"k": "Version {0} ({1})", "v": "Version {0} ({1})"},
-{"k": "Version {0}", "v": "Version {0}"},
-{"k": "Paused", "v": "Pause"},
-{"k": "Settings", "v": "Réglages"},
-{"k": "{0} beaten", "v": "{0} réussi"},
-{"k": "star", "v": "étoile"},
-{"k": "stars", "v": "étoiles"},
-{"k": "Shapes", "v": "Formes"},
-{"k": "Sound", "v": "Son"},
-{"k": "Undo", "v": "Annuler"},
-{"k": "Zoom out", "v": "Dézoomer"},
-{"k": "Replay", "v": "Rejouer"},
-{"k": "Home", "v": "Accueil"},
-{"k": "Connect the light", "v": "Relie la lumière"},
-{"k": "Music", "v": "Musique"},
-{"k": "<u>Privacy options</u>", "v": "<u>Options de confidentialité</u>"},
-{"k": "THEME", "v": "THÈME"},
-{"k": "Vibration", "v": "Vibration"},
-{"k": "Moves", "v": "Coups"},
-{"k": "Levels", "v": "Niveaux"},
-{"k": "Skip", "v": "Passer"},
-{"k": "Resume", "v": "Reprendre"},
-{"k": "Progress", "v": "Progression"},
-{"k": "Play now", "v": "Jouer"},
-{"k": "Light", "v": "Clair"},
-{"k": "System", "v": "Système"},
-{"k": "Dark", "v": "Sombre"},
-{"k": "Par", "v": "Par"},
-{"k": "<sprite name=\"clock\" tint=1> Time", "v": "<sprite name=\"clock\" tint=1> Temps"},
-{"k": "Tip", "v": "Astuce"},
-{"k": "Later", "v": "Plus tard"},
-{"k": "Lamps", "v": "Lampes"},
-{"k": "EXPERT", "v": "EXPERT"},
-{"k": "LANGUAGE", "v": "LANGUE"},
-{"k": "Language", "v": "Langue"},
-{"k": "Moonbase", "v": "Base lunaire"},
-{"k": "Pyramid", "v": "Pyramide"},
-{"k": "Star Gem", "v": "Joyau stellaire"},
-{"k": "Planet", "v": "Planète"},
-{"k": "Galaxy", "v": "Galaxie"},
-{"k": "Nebula", "v": "Nébuleuse"},
-{"k": "Six square faces. Wires wrap over every edge of the base.", "v": "Six faces carrées. Les fils passent par-dessus chaque arête de la base."},
-{"k": "Four triangle faces. One tap turns a tile a third of a turn.", "v": "Quatre faces triangulaires. Un toucher tourne une tuile d'un tiers de tour."},
-{"k": "Eight triangle faces, four meeting at every point.", "v": "Huit faces triangulaires, quatre se rejoignent à chaque sommet."},
-{"k": "A world of pentagons and hexagons. Six ways out of most tiles.", "v": "Un monde de pentagones et d'hexagones. Six sorties sur la plupart des tuiles."},
-{"k": "Twelve pentagon faces, cut finer and finer, up to 132 tiles.", "v": "Douze faces pentagonales, découpées de plus en plus fin, jusqu'à 132 tuiles."},
-{"k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.", "v": "Stations, tours et formes jamais vues. Une nouvelle à chaque niveau, sans fin."},
-{"k": "Brilliant!", "v": "Brillant !"},
-{"k": "Flawless!", "v": "Impeccable !"},
-{"k": "Genius!", "v": "Génial !"},
-{"k": "Unstoppable!", "v": "Inarrêtable !"},
-{"k": "Legendary!", "v": "Légendaire !"},
-{"k": "On fire!", "v": "En feu !"},
-{"k": "Shining!", "v": "Éclatant !"},
-{"k": "Amazing!", "v": "Incroyable !"},
-{"k": "Great run!", "v": "Belle série !"},
-{"k": "Great job!", "v": "Beau travail !"},
-{"k": "Well played!", "v": "Bien joué !"},
-{"k": "Smooth!", "v": "Fluide !"},
-{"k": "Well done!", "v": "Bravo !"},
-{"k": "Good job!", "v": "Bien !"},
-{"k": "Keep going!", "v": "Continue !"},
-{"k": "Take your time, the circuit will click.", "v": "Prends ton temps, le circuit va se fermer."},
-{"k": "Try one colour at a time.", "v": "Essaie une couleur à la fois."},
-{"k": "Spin the shape for a fresh look.", "v": "Tourne la forme pour changer de point de vue."},
-{"k": "Stuck? A hint lights the way.", "v": "Bloqué ? Un indice t'éclaire."},
-{"k": "That's it!", "v": "Voilà !"},
-{"k": "Nice!", "v": "Joli !"},
-{"k": "Lit!", "v": "Allumée !"},
-{"k": "Almost there!", "v": "Presque !"},
-{"k": "Just a few more!", "v": "Plus que quelques-unes !"},
-{"k": "{0} done!", "v": "{0} terminé !"},
-{"k": "Rate Circuit Cube", "v": "Noter Circuit Cube"},
-{"k": "Welcome to Circuit Cube! I'm {0}. Let me show you how to play!", "v": "Bienvenue dans Circuit Cube ! Je m'appelle {0}. Je vais te montrer comment jouer !"},
-{"k": "Tap to continue", "v": "Touche pour continuer"},
-{"k": "Tap to continue ›", "v": "Suite ›"},
-{"k": "Skip tutorial", "v": "Passer le tutoriel"},
-{"k": "TUTORIAL {0} / {1}", "v": "TUTORIEL {0} / {1}"},
-{"k": "TUTORIAL · {0} / {1}", "v": "TUTORIEL · {0} / {1}"},
-{"k": "This is a <b>power source</b>.", "v": "Voici une <b>source d'énergie</b>."},
-{"k": "This is a <b>lamp</b>. Connect power to it to light it up!", "v": "Voici une <b>lampe</b>. Amène-lui du courant pour l'allumer !"},
-{"k": "Tap this tile to <b>turn</b> it.", "v": "Touche cette tuile pour la <b>tourner</b>."},
-{"k": "Great! The lamp is on. You win!", "v": "Bravo ! La lampe est allumée. Tu as gagné !"},
-{"k": "This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!", "v": "Cette barre montre <b>combien de lampes sont allumées</b> pour chaque couleur. Bleu est à 1/2 !"},
-{"k": "Turn this tile to send power <b>to the side</b>.", "v": "Tourne cette tuile pour envoyer le courant <b>sur le côté</b>."},
-{"k": "The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.", "v": "La dernière lampe est sur le côté. <b>Glisse sur l'écran</b> pour tourner la forme."},
-{"k": "Now you can see it! Tap this tile.", "v": "Maintenant tu la vois ! Touche cette tuile."},
-{"k": "Blue 2/2! <b>Light every lamp</b> to win.", "v": "Bleu 2/2 ! <b>Allume toutes les lampes</b> pour gagner."},
-{"k": "Turned the wrong one? Press <b>Undo</b> to put it back.", "v": "Mauvaise tuile ? Appuie sur <b>Annuler</b> pour la remettre."},
-{"k": "Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.", "v": "Bloqué ? Touche l'<b>ampoule</b> et je tourne une tuile dans le bon sens pour toi."},
-{"k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!", "v": "Annuler et les indices <b>ne comptent pas comme des coups</b>. Mais pas d'EXPERT si tu les utilises !"},
-{"k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.", "v": "Chaque coup compte. Tourne chaque tuile juste ce qu'il faut pour <b>3 étoiles</b>."},
-{"k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!", "v": "Aucun coup perdu, ni Annuler ni indice : tu es un <b>EXPERT</b> !"},
-{"k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.", "v": "Une lampe ne s'allume qu'avec du courant de <b>sa propre couleur</b>. Le courant rouge a allumé la lampe rouge."},
-{"k": "The Blue lamp needs Blue power. Turn this tile!", "v": "La lampe bleue veut du courant bleu. Tourne cette tuile !"},
-{"k": "Each colour has <b>its own counter</b> on the lamp bar.", "v": "Chaque couleur a <b>son propre compteur</b> sur la barre des lampes."},
-{"k": "Colours can <b>mix</b>! This is Red power…", "v": "Les couleurs peuvent se <b>mélanger</b> ! Voici du courant rouge…"},
-{"k": "…and this is Blue power.", "v": "…et voici du courant bleu."},
-{"k": "The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.", "v": "La lampe <b>violette</b> a besoin des deux. Tourne cette tuile pour les réunir sur un fil : Rouge + Bleu = Violet."},
-{"k": "The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!", "v": "La recette du mélange est <b>toujours affichée sur la barre des lampes</b>. Regarde ici si tu oublies !"},
-{"k": "TUTORIAL COMPLETE · {0} / {0}", "v": "TUTORIEL TERMINÉ · {0} / {0}"},
-{"k": "Ready to play?", "v": "Prêt à jouer ?"},
-{"k": "Moonbase is waiting for you to light it up!", "v": "La base lunaire attend que tu l'allumes !"},
-{"k": "I'm ready!", "v": "Je suis prêt !"},
-{"k": "Replay tutorial", "v": "Revoir le tutoriel"},
-{"k": "Zoom buttons", "v": "Boutons de zoom"},
-{"k": "On an emulator: press + / − or scroll the mouse wheel to zoom", "v": "Sur émulateur : appuie sur + / − ou utilise la molette pour zoomer"},
-{"k": "Ranks", "v": "Classements"},
-{"k": "Weekly Challenge", "v": "Défi de la semaine"},
-{"k": "NEW", "v": "NOUVEAU"},
-{"k": "Ends in", "v": "Fin dans"},
-{"k": "Solved", "v": "Résolu"},
-{"k": "Total rank", "v": "Rang total"},
-{"k": "No hints, no undo. Fewest moves wins, then fastest time. Replay as you like, but the clock never resets.", "v": "Sans indice ni annulation. Le moins de coups l'emporte, puis le temps le plus court. Rejoue à volonté, mais le chrono ne se remet jamais à zéro."},
-{"k": "Easy", "v": "Facile"},
-{"k": "Medium", "v": "Moyen"},
-{"k": "Hard", "v": "Difficile"},
-{"k": "Leaderboard", "v": "Classement"},
-{"k": "Leaderboards", "v": "Classements"},
-{"k": "This week", "v": "Cette semaine"},
-{"k": "All-time", "v": "Tous temps"},
-{"k": "Total", "v": "Total"},
-{"k": "L1", "v": "N1"},
-{"k": "L2", "v": "N2"},
-{"k": "L3", "v": "N3"},
-{"k": "PLAYER", "v": "JOUEUR"},
-{"k": "TIME", "v": "TEMPS"},
-{"k": "Most Expert levels, then fewest moves, then time. Never resets.", "v": "Le plus de niveaux Expert, puis le moins de coups, puis le temps. Jamais remis à zéro."},
-{"k": "Solved!", "v": "Résolu !"},
-{"k": "NEW BEST", "v": "NOUVEAU RECORD"},
-{"k": "Time", "v": "Temps"},
-{"k": "Try again", "v": "Réessayer"},
-{"k": "All levels", "v": "Tous les niveaux"},
-{"k": "Your name on the boards", "v": "Ton nom dans les classements"},
-{"k": "Shown next to your scores. Letters, numbers and _ only, up to 20. A #tag is added so names stay unique.", "v": "Affiché à côté de tes scores. Lettres, chiffres et _ uniquement, 20 maximum. Un #tag est ajouté pour que les noms restent uniques."},
-{"k": "Name", "v": "Nom"},
-{"k": "Your name", "v": "Ton nom"},
-{"k": "Save", "v": "Enregistrer"},
-{"k": "Not now", "v": "Pas maintenant"},
-{"k": "You", "v": "Toi"},
-{"k": "Player", "v": "Joueur"},
-{"k": "solve all 3", "v": "résous les 3"},
-{"k": "not solved", "v": "non résolu"},
-{"k": "YOUR {0}", "v": "TON {0}"},
-{"k": "Loading...", "v": "Chargement..."},
-{"k": "No weekly challenge right now. A new set comes every week.", "v": "Pas de défi de la semaine pour l'instant. Une nouvelle série arrive chaque semaine."},
-{"k": "Can't reach the boards right now. Your scores are saved and post when you're back online.", "v": "Classements injoignables pour l'instant. Tes scores sont enregistrés et seront envoyés au retour de la connexion."},
-{"k": "Offline", "v": "Hors ligne"},
-{"k": "offline", "v": "hors ligne"},
-{"k": "No scores yet. Solve this level to be the first!", "v": "Aucun score pour l'instant. Résous ce niveau pour être le premier !"},
-{"k": "No Expert levels on this board yet.", "v": "Aucun niveau Expert dans ce classement pour l'instant."},
-{"k": "{0} Expert", "v": "{0} Expert"},
-{"k": "of {0} · {1} moves · {2}", "v": "sur {0} · {1} coups · {2}"},
-{"k": "of {0}", "v": "sur {0}"},
-{"k": "No Expert levels yet", "v": "Aucun niveau Expert"},
-{"k": "{0} {1} / {2} solved", "v": "{0} {1} / {2} résolus"},
-{"k": "ends in {0}", "v": "fin dans {0}"},
-{"k": "Week of {0} · new set every {1} {2}", "v": "Semaine du {0} · nouvelle série chaque {1} à {2}"},
-{"k": "Monday", "v": "lundi"},
-{"k": "Tuesday", "v": "mardi"},
-{"k": "Wednesday", "v": "mercredi"},
-{"k": "Thursday", "v": "jeudi"},
-{"k": "Friday", "v": "vendredi"},
-{"k": "Saturday", "v": "samedi"},
-{"k": "Sunday", "v": "dimanche"},
-{"k": "No weekly challenge right now", "v": "Pas de défi de la semaine"},
-{"k": "Solve all {0} to get on the {1} total board. Locked shapes join the challenge once you unlock them.", "v": "Résous les {0} pour entrer au classement total {1}. Les formes verrouillées rejoignent le défi dès que tu les débloques."},
-{"k": "{0} moves", "v": "{0} coups"},
-{"k": "Not solved yet", "v": "Pas encore résolu"},
-{"k": "WEEKLY", "v": "HEBDO"},
-{"k": "This week's levels are not here yet", "v": "Les niveaux de la semaine ne sont pas encore là"},
-{"k": "Connect to the internet and open the game again to download them.", "v": "Connecte-toi à internet et rouvre le jeu pour les télécharger."},
-{"k": "No hints, no undo. Fewest moves wins, then fastest time. The clock never resets.", "v": "Sans indice ni annulation. Le moins de coups l'emporte, puis le temps le plus court. Le chrono ne se remet jamais à zéro."},
-{"k": "was {0}", "v": "était {0}"},
-{"k": "Saved. Your score posts when you're back online.", "v": "Enregistré. Ton score sera envoyé au retour de la connexion."},
-{"k": "Posting your score...", "v": "Envoi du score..."},
-{"k": "of {0} players", "v": "sur {0} joueurs"},
-{"k": "Up {0} places", "v": "+{0} places"},
-{"k": "Your rank is kept", "v": "Ton rang est conservé"},
-{"k": "Signed in with Google Play Games. Your rank follows you to a new phone.", "v": "Connecté avec Google Play Jeux. Ton rang te suit sur un nouveau téléphone."},
-{"k": "Not signed in to Google Play Games: your name and rank stay on this phone.", "v": "Non connecté à Google Play Jeux : ton nom et ton rang restent sur ce téléphone."},
-{"k": "Name not saved", "v": "Nom non enregistré"},
-{"k": "Can't reach the boards right now. Try again when you're back online.", "v": "Classements injoignables pour l'instant. Réessaie quand tu seras en ligne."},
-{"k": "Rename", "v": "Renommer"},
-{"k": "No renames left", "v": "Plus de changement de nom"},
-{"k": "1 free rename left", "v": "1 changement de nom gratuit restant"},
-{"k": "{0} free renames left", "v": "{0} changements de nom gratuits restants"},
-{"k": "You have used your free rename.", "v": "Tu as utilisé ton changement de nom gratuit."},
-{"k": "That name looks like the game's team. Try another.", "v": "Ce nom ressemble à celui de l'équipe du jeu. Essaie-en un autre."},
-{"k": "Type a name first.", "v": "Saisis d'abord un nom."},
-{"k": "This name isn't allowed. Try another.", "v": "Ce nom n'est pas autorisé. Essaie-en un autre."},
-{"k": "Choose a new name", "v": "Choisis un nouveau nom"},
-{"k": "Your name was reset after a report. Pick a new one for the boards.", "v": "Ton nom a été réinitialisé après un signalement. Choisis-en un nouveau pour les classements."},
-{"k": "By continuing you agree to the <u>Terms</u>", "v": "En continuant, tu acceptes les <u>Conditions</u>"},
-{"k": "Terms", "v": "Conditions"},
-{"k": "Delete my data", "v": "Supprimer mes données"},
-{"k": "Report this name?", "v": "Signaler ce nom ?"},
-{"k": "Our team checks every report. A name that breaks the Terms is reset.", "v": "Notre équipe examine chaque signalement. Un nom contraire aux Conditions est réinitialisé."},
-{"k": "Report", "v": "Signaler"},
-{"k": "Cancel", "v": "Annuler"},
-{"k": "Thanks for the report", "v": "Merci pour le signalement"},
-{"k": "Our team will check this name.", "v": "Notre équipe va examiner ce nom."},
-{"k": "Report not sent", "v": "Signalement non envoyé"}
-]}
+{
+ "code": "fr",
+ "name": "Français",
+ "rev": 2,
+ "items": [
+  {
+   "k": "Level complete",
+   "v": "Niveau terminé"
+  },
+  {
+   "k": "Level {0} / {1}",
+   "v": "Niveau {0} / {1}"
+  },
+  {
+   "k": "Level {0}",
+   "v": "Niveau {0}"
+  },
+  {
+   "k": "LEVEL {0}",
+   "v": "NIVEAU {0}"
+  },
+  {
+   "k": "Now turn the tiles until every lamp lights up",
+   "v": "Tourne maintenant les tuiles jusqu'à ce que toutes les lampes s'allument"
+  },
+  {
+   "k": "Drag to spin the shape and see its other sides",
+   "v": "Glisse pour faire tourner la forme et voir ses autres faces"
+  },
+  {
+   "k": "Stuck? Tap the bulb for a free hint",
+   "v": "Bloqué ? Touche l'ampoule pour un indice gratuit"
+  },
+  {
+   "k": "Each lamp needs power of its own colour. This one needs {0}...",
+   "v": "Chaque lampe veut du courant de sa propre couleur. Celle-ci veut du {0}..."
+  },
+  {
+   "k": "...and this one needs {0}. Join each lamp to a source of its colour",
+   "v": "...et celle-ci veut du {0}. Relie chaque lampe à une source de sa couleur"
+  },
+  {
+   "k": "Colours mix! This is {0} power...",
+   "v": "Les couleurs se mélangent ! Voici du courant {0}..."
+  },
+  {
+   "k": "...and this is {0} power",
+   "v": "...et voici du courant {0}"
+  },
+  {
+   "k": "A {0} lamp needs both on the same wire",
+   "v": "Une lampe {0} a besoin des deux sur le même fil"
+  },
+  {
+   "k": "This is a power source",
+   "v": "Voici une source d'énergie"
+  },
+  {
+   "k": "Turn the tiles so the wires carry its power to every lamp",
+   "v": "Tourne les tuiles pour que les fils amènent le courant à chaque lampe"
+  },
+  {
+   "k": "A lamp is lit! Light every lamp to finish the level",
+   "v": "Une lampe est allumée ! Allume-les toutes pour finir le niveau"
+  },
+  {
+   "k": "Drag to spin the shape and find the other tiles",
+   "v": "Glisse pour faire tourner la forme et trouver les autres tuiles"
+  },
+  {
+   "k": "Keep turning tiles until every lamp lights up",
+   "v": "Continue de tourner les tuiles jusqu'à ce que toutes les lampes brillent"
+  },
+  {
+   "k": "Tap this tile to turn it",
+   "v": "Touche cette tuile pour la tourner"
+  },
+  {
+   "k": "Red",
+   "v": "Rouge"
+  },
+  {
+   "k": "Blue",
+   "v": "Bleu"
+  },
+  {
+   "k": "Yellow",
+   "v": "Jaune"
+  },
+  {
+   "k": "Purple",
+   "v": "Violet"
+  },
+  {
+   "k": "Orange",
+   "v": "Orange"
+  },
+  {
+   "k": "Green",
+   "v": "Vert"
+  },
+  {
+   "k": "White",
+   "v": "Blanc"
+  },
+  {
+   "k": "None",
+   "v": "Aucun"
+  },
+  {
+   "k": "Loading levels...",
+   "v": "Chargement des niveaux..."
+  },
+  {
+   "k": "Update ready",
+   "v": "Mise à jour prête"
+  },
+  {
+   "k": "A new version of Circuit Cube has been downloaded. Restart now to finish updating; your progress is kept.",
+   "v": "Une nouvelle version de Circuit Cube a été téléchargée. Redémarre maintenant pour terminer la mise à jour ; ta progression est conservée."
+  },
+  {
+   "k": "Restart",
+   "v": "Redémarrer"
+  },
+  {
+   "k": "Play",
+   "v": "Jouer"
+  },
+  {
+   "k": "Restart now",
+   "v": "Redémarrer"
+  },
+  {
+   "k": "Beat level {0} of {1}",
+   "v": "Réussis le niveau {0} sur {1}"
+  },
+  {
+   "k": "Collect {0} stars ({1} / {0})",
+   "v": "Récolte {0} étoiles ({1} / {0})"
+  },
+  {
+   "k": "{0} of them in {1} ({2} / {0})",
+   "v": "{0} dans {1} ({2} / {0})"
+  },
+  {
+   "k": "or beat level {0} of {1}",
+   "v": "ou réussis le niveau {0} sur {1}"
+  },
+  {
+   "k": "NEW SHAPE UNLOCKED",
+   "v": "NOUVELLE FORME DÉBLOQUÉE"
+  },
+  {
+   "k": "More levels need the internet",
+   "v": "Internet requis pour d'autres niveaux"
+  },
+  {
+   "k": "Levels arrive ten at a time. Connect to the internet and open the game again to unlock the next ones.",
+   "v": "Les niveaux arrivent par dix. Connecte-toi à internet et rouvre le jeu pour débloquer les suivants."
+  },
+  {
+   "k": "OK",
+   "v": "OK"
+  },
+  {
+   "k": "Drag to turn the shape  ·  Tap a tile to rotate it",
+   "v": "Glisse pour tourner la forme  ·  Touche une tuile pour la tourner"
+  },
+  {
+   "k": "New shape: {0}",
+   "v": "Nouvelle forme : {0}"
+  },
+  {
+   "k": "The rules are the same: turn tiles until every lamp gets exactly its colour.",
+   "v": "Les règles sont les mêmes : tourne les tuiles jusqu'à ce que chaque lampe reçoive exactement sa couleur."
+  },
+  {
+   "k": "Let's go",
+   "v": "C'est parti"
+  },
+  {
+   "k": "Colours mix!",
+   "v": "Mélange de couleurs !"
+  },
+  {
+   "k": "When two power sources share one wire, their colours combine.\n\nRed + Blue = Purple\nRed + Yellow = Orange\nBlue + Yellow = Green\n\nA lamp lights only when it gets exactly its colour.",
+   "v": "Quand deux sources partagent un fil, leurs couleurs se mélangent.\n\nRouge + Bleu = Violet\nRouge + Jaune = Orange\nBleu + Jaune = Vert\n\nUne lampe ne s'allume que si elle reçoit exactement sa couleur."
+  },
+  {
+   "k": "Got it",
+   "v": "Compris"
+  },
+  {
+   "k": "New levels are here",
+   "v": "De nouveaux niveaux"
+  },
+  {
+   "k": "Fresh levels just arrived while you were playing. Your progress and stars are kept.",
+   "v": "De nouveaux niveaux viennent d'arriver pendant que tu jouais. Ta progression et tes étoiles sont conservées."
+  },
+  {
+   "k": "Nice",
+   "v": "Super"
+  },
+  {
+   "k": "Update to play more",
+   "v": "Mets à jour pour jouer"
+  },
+  {
+   "k": "New levels are out, and they need the latest version of Circuit Cube. Update the game to play them.",
+   "v": "De nouveaux niveaux sont sortis et demandent la dernière version de Circuit Cube. Mets le jeu à jour pour y jouer."
+  },
+  {
+   "k": "Update",
+   "v": "Mettre à jour"
+  },
+  {
+   "k": "MOVES",
+   "v": "COUPS"
+  },
+  {
+   "k": "PAR",
+   "v": "PAR"
+  },
+  {
+   "k": "lamps lit",
+   "v": "lampes allumées"
+  },
+  {
+   "k": "How to play",
+   "v": "Comment jouer"
+  },
+  {
+   "k": "Drag to turn the shape. Tap a tile to rotate it.\n\nConnect every lamp to a power source of its colour. When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\nSolve it with as few wasted moves as you can for three stars.",
+   "v": "Glisse pour tourner la forme. Touche une tuile pour la tourner.\n\nRelie chaque lampe à une source de sa couleur. Quand deux sources partagent un fil, leurs couleurs se mélangent : Rouge + Bleu = Violet, Rouge + Jaune = Orange, Bleu + Jaune = Vert.\n\nRésous le niveau avec le moins de coups inutiles possible pour avoir trois étoiles."
+  },
+  {
+   "k": "A hint turns one tile the right way. Each level has {0}",
+   "v": "Un indice tourne une tuile dans le bon sens. Chaque niveau en a {0}"
+  },
+  {
+   "k": "New shape unlocked: {0}!",
+   "v": "Nouvelle forme débloquée : {0} !"
+  },
+  {
+   "k": "Next level",
+   "v": "Niveau suivant"
+  },
+  {
+   "k": "Version {0} ({1})",
+   "v": "Version {0} ({1})"
+  },
+  {
+   "k": "Version {0}",
+   "v": "Version {0}"
+  },
+  {
+   "k": "Paused",
+   "v": "Pause"
+  },
+  {
+   "k": "Settings",
+   "v": "Réglages"
+  },
+  {
+   "k": "{0} beaten",
+   "v": "{0} réussi"
+  },
+  {
+   "k": "star",
+   "v": "étoile"
+  },
+  {
+   "k": "stars",
+   "v": "étoiles"
+  },
+  {
+   "k": "Shapes",
+   "v": "Formes"
+  },
+  {
+   "k": "Sound",
+   "v": "Son"
+  },
+  {
+   "k": "Undo",
+   "v": "Annuler"
+  },
+  {
+   "k": "Zoom out",
+   "v": "Dézoomer"
+  },
+  {
+   "k": "Replay",
+   "v": "Rejouer"
+  },
+  {
+   "k": "Home",
+   "v": "Accueil"
+  },
+  {
+   "k": "Connect the light",
+   "v": "Relie la lumière"
+  },
+  {
+   "k": "Music",
+   "v": "Musique"
+  },
+  {
+   "k": "<u>Privacy options</u>",
+   "v": "<u>Options de confidentialité</u>"
+  },
+  {
+   "k": "THEME",
+   "v": "THÈME"
+  },
+  {
+   "k": "Vibration",
+   "v": "Vibration"
+  },
+  {
+   "k": "Moves",
+   "v": "Coups"
+  },
+  {
+   "k": "Levels",
+   "v": "Niveaux"
+  },
+  {
+   "k": "Skip",
+   "v": "Passer"
+  },
+  {
+   "k": "Resume",
+   "v": "Reprendre"
+  },
+  {
+   "k": "Progress",
+   "v": "Progression"
+  },
+  {
+   "k": "Play now",
+   "v": "Jouer"
+  },
+  {
+   "k": "Light",
+   "v": "Clair"
+  },
+  {
+   "k": "System",
+   "v": "Système"
+  },
+  {
+   "k": "Dark",
+   "v": "Sombre"
+  },
+  {
+   "k": "Par",
+   "v": "Par"
+  },
+  {
+   "k": "<sprite name=\"clock\" tint=1> Time",
+   "v": "<sprite name=\"clock\" tint=1> Temps"
+  },
+  {
+   "k": "Tip",
+   "v": "Astuce"
+  },
+  {
+   "k": "Later",
+   "v": "Plus tard"
+  },
+  {
+   "k": "Lamps",
+   "v": "Lampes"
+  },
+  {
+   "k": "EXPERT",
+   "v": "EXPERT"
+  },
+  {
+   "k": "LANGUAGE",
+   "v": "LANGUE"
+  },
+  {
+   "k": "Language",
+   "v": "Langue"
+  },
+  {
+   "k": "Moonbase",
+   "v": "Base lunaire"
+  },
+  {
+   "k": "Pyramid",
+   "v": "Pyramide"
+  },
+  {
+   "k": "Star Gem",
+   "v": "Joyau stellaire"
+  },
+  {
+   "k": "Planet",
+   "v": "Planète"
+  },
+  {
+   "k": "Galaxy",
+   "v": "Galaxie"
+  },
+  {
+   "k": "Nebula",
+   "v": "Nébuleuse"
+  },
+  {
+   "k": "Six square faces. Wires wrap over every edge of the base.",
+   "v": "Six faces carrées. Les fils passent par-dessus chaque arête de la base."
+  },
+  {
+   "k": "Four triangle faces. One tap turns a tile a third of a turn.",
+   "v": "Quatre faces triangulaires. Un toucher tourne une tuile d'un tiers de tour."
+  },
+  {
+   "k": "Eight triangle faces, four meeting at every point.",
+   "v": "Huit faces triangulaires, quatre se rejoignent à chaque sommet."
+  },
+  {
+   "k": "A world of pentagons and hexagons. Six ways out of most tiles.",
+   "v": "Un monde de pentagones et d'hexagones. Six sorties sur la plupart des tuiles."
+  },
+  {
+   "k": "Twelve pentagon faces, cut finer and finer, up to 132 tiles.",
+   "v": "Douze faces pentagonales, découpées de plus en plus fin, jusqu'à 132 tuiles."
+  },
+  {
+   "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
+   "v": "Stations, tours et formes jamais vues. Une nouvelle à chaque niveau, sans fin."
+  },
+  {
+   "k": "Brilliant!",
+   "v": "Brillant !"
+  },
+  {
+   "k": "Flawless!",
+   "v": "Impeccable !"
+  },
+  {
+   "k": "Genius!",
+   "v": "Génial !"
+  },
+  {
+   "k": "Unstoppable!",
+   "v": "Inarrêtable !"
+  },
+  {
+   "k": "Legendary!",
+   "v": "Légendaire !"
+  },
+  {
+   "k": "On fire!",
+   "v": "En feu !"
+  },
+  {
+   "k": "Shining!",
+   "v": "Éclatant !"
+  },
+  {
+   "k": "Amazing!",
+   "v": "Incroyable !"
+  },
+  {
+   "k": "Great run!",
+   "v": "Belle série !"
+  },
+  {
+   "k": "Great job!",
+   "v": "Beau travail !"
+  },
+  {
+   "k": "Well played!",
+   "v": "Bien joué !"
+  },
+  {
+   "k": "Smooth!",
+   "v": "Fluide !"
+  },
+  {
+   "k": "Well done!",
+   "v": "Bravo !"
+  },
+  {
+   "k": "Good job!",
+   "v": "Bien !"
+  },
+  {
+   "k": "Keep going!",
+   "v": "Continue !"
+  },
+  {
+   "k": "Take your time, the circuit will click.",
+   "v": "Prends ton temps, le circuit va se fermer."
+  },
+  {
+   "k": "Try one colour at a time.",
+   "v": "Essaie une couleur à la fois."
+  },
+  {
+   "k": "Spin the shape for a fresh look.",
+   "v": "Tourne la forme pour changer de point de vue."
+  },
+  {
+   "k": "Stuck? A hint lights the way.",
+   "v": "Bloqué ? Un indice t'éclaire."
+  },
+  {
+   "k": "That's it!",
+   "v": "Voilà !"
+  },
+  {
+   "k": "Nice!",
+   "v": "Joli !"
+  },
+  {
+   "k": "Lit!",
+   "v": "Allumée !"
+  },
+  {
+   "k": "Almost there!",
+   "v": "Presque !"
+  },
+  {
+   "k": "Just a few more!",
+   "v": "Plus que quelques-unes !"
+  },
+  {
+   "k": "{0} done!",
+   "v": "{0} terminé !"
+  },
+  {
+   "k": "Rate Circuit Cube",
+   "v": "Noter Circuit Cube"
+  },
+  {
+   "k": "Welcome to Circuit Cube! I'm {0}. Let me show you how to play!",
+   "v": "Bienvenue dans Circuit Cube ! Je m'appelle {0}. Je vais te montrer comment jouer !"
+  },
+  {
+   "k": "Tap to continue",
+   "v": "Touche pour continuer"
+  },
+  {
+   "k": "Tap to continue ›",
+   "v": "Suite ›"
+  },
+  {
+   "k": "Skip tutorial",
+   "v": "Passer le tutoriel"
+  },
+  {
+   "k": "TUTORIAL {0} / {1}",
+   "v": "TUTORIEL {0} / {1}"
+  },
+  {
+   "k": "TUTORIAL · {0} / {1}",
+   "v": "TUTORIEL · {0} / {1}"
+  },
+  {
+   "k": "This is a <b>power source</b>.",
+   "v": "Voici une <b>source d'énergie</b>."
+  },
+  {
+   "k": "This is a <b>lamp</b>. Connect power to it to light it up!",
+   "v": "Voici une <b>lampe</b>. Amène-lui du courant pour l'allumer !"
+  },
+  {
+   "k": "Tap this tile to <b>turn</b> it.",
+   "v": "Touche cette tuile pour la <b>tourner</b>."
+  },
+  {
+   "k": "Great! The lamp is on. You win!",
+   "v": "Bravo ! La lampe est allumée. Tu as gagné !"
+  },
+  {
+   "k": "This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!",
+   "v": "Cette barre montre <b>combien de lampes sont allumées</b> pour chaque couleur. Bleu est à 1/2 !"
+  },
+  {
+   "k": "Turn this tile to send power <b>to the side</b>.",
+   "v": "Tourne cette tuile pour envoyer le courant <b>sur le côté</b>."
+  },
+  {
+   "k": "The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.",
+   "v": "La dernière lampe est sur le côté. <b>Glisse sur l'écran</b> pour tourner la forme."
+  },
+  {
+   "k": "Now you can see it! Tap this tile.",
+   "v": "Maintenant tu la vois ! Touche cette tuile."
+  },
+  {
+   "k": "Blue 2/2! <b>Light every lamp</b> to win.",
+   "v": "Bleu 2/2 ! <b>Allume toutes les lampes</b> pour gagner."
+  },
+  {
+   "k": "Turned the wrong one? Press <b>Undo</b> to put it back.",
+   "v": "Mauvaise tuile ? Appuie sur <b>Annuler</b> pour la remettre."
+  },
+  {
+   "k": "Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.",
+   "v": "Bloqué ? Touche l'<b>ampoule</b> et je tourne une tuile dans le bon sens pour toi."
+  },
+  {
+   "k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
+   "v": "Annuler et les indices <b>ne comptent pas comme des coups</b>. Mais pas d'EXPERT si tu les utilises !"
+  },
+  {
+   "k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
+   "v": "Chaque coup compte. Tourne chaque tuile juste ce qu'il faut pour <b>3 étoiles</b>."
+  },
+  {
+   "k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
+   "v": "Aucun coup perdu, ni Annuler ni indice : tu es un <b>EXPERT</b> !"
+  },
+  {
+   "k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
+   "v": "Une lampe ne s'allume qu'avec du courant de <b>sa propre couleur</b>. Le courant rouge a allumé la lampe rouge."
+  },
+  {
+   "k": "The Blue lamp needs Blue power. Turn this tile!",
+   "v": "La lampe bleue veut du courant bleu. Tourne cette tuile !"
+  },
+  {
+   "k": "Each colour has <b>its own counter</b> on the lamp bar.",
+   "v": "Chaque couleur a <b>son propre compteur</b> sur la barre des lampes."
+  },
+  {
+   "k": "Colours can <b>mix</b>! This is Red power…",
+   "v": "Les couleurs peuvent se <b>mélanger</b> ! Voici du courant rouge…"
+  },
+  {
+   "k": "…and this is Blue power.",
+   "v": "…et voici du courant bleu."
+  },
+  {
+   "k": "The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.",
+   "v": "La lampe <b>violette</b> a besoin des deux. Tourne cette tuile pour les réunir sur un fil : Rouge + Bleu = Violet."
+  },
+  {
+   "k": "The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!",
+   "v": "La recette du mélange est <b>toujours affichée sur la barre des lampes</b>. Regarde ici si tu oublies !"
+  },
+  {
+   "k": "TUTORIAL COMPLETE · {0} / {0}",
+   "v": "TUTORIEL TERMINÉ · {0} / {0}"
+  },
+  {
+   "k": "Ready to play?",
+   "v": "Prêt à jouer ?"
+  },
+  {
+   "k": "Moonbase is waiting for you to light it up!",
+   "v": "La base lunaire attend que tu l'allumes !"
+  },
+  {
+   "k": "I'm ready!",
+   "v": "Je suis prêt !"
+  },
+  {
+   "k": "Replay tutorial",
+   "v": "Revoir le tutoriel"
+  },
+  {
+   "k": "Zoom buttons",
+   "v": "Boutons de zoom"
+  },
+  {
+   "k": "On an emulator: press + / − or scroll the mouse wheel to zoom",
+   "v": "Sur émulateur : appuie sur + / − ou utilise la molette pour zoomer"
+  },
+  {
+   "k": "Ranks",
+   "v": "Classements"
+  },
+  {
+   "k": "Weekly Challenge",
+   "v": "Défi de la semaine"
+  },
+  {
+   "k": "NEW",
+   "v": "NOUVEAU"
+  },
+  {
+   "k": "Ends in",
+   "v": "Fin dans"
+  },
+  {
+   "k": "Solved",
+   "v": "Résolu"
+  },
+  {
+   "k": "Total rank",
+   "v": "Rang total"
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. Replay as you like, but the clock never resets.",
+   "v": "Sans indice ni annulation. Le moins de coups l'emporte, puis le temps le plus court. Rejoue à volonté, mais le chrono ne se remet jamais à zéro."
+  },
+  {
+   "k": "Easy",
+   "v": "Facile"
+  },
+  {
+   "k": "Medium",
+   "v": "Moyen"
+  },
+  {
+   "k": "Hard",
+   "v": "Difficile"
+  },
+  {
+   "k": "Leaderboard",
+   "v": "Classement"
+  },
+  {
+   "k": "Leaderboards",
+   "v": "Classements"
+  },
+  {
+   "k": "This week",
+   "v": "Cette semaine"
+  },
+  {
+   "k": "All-time",
+   "v": "Tous temps"
+  },
+  {
+   "k": "Total",
+   "v": "Total"
+  },
+  {
+   "k": "L1",
+   "v": "N1"
+  },
+  {
+   "k": "L2",
+   "v": "N2"
+  },
+  {
+   "k": "L3",
+   "v": "N3"
+  },
+  {
+   "k": "PLAYER",
+   "v": "JOUEUR"
+  },
+  {
+   "k": "TIME",
+   "v": "TEMPS"
+  },
+  {
+   "k": "Most Expert levels, then fewest moves, then time. Never resets.",
+   "v": "Le plus de niveaux Expert, puis le moins de coups, puis le temps. Jamais remis à zéro."
+  },
+  {
+   "k": "Solved!",
+   "v": "Résolu !"
+  },
+  {
+   "k": "NEW BEST",
+   "v": "NOUVEAU RECORD"
+  },
+  {
+   "k": "Time",
+   "v": "Temps"
+  },
+  {
+   "k": "Try again",
+   "v": "Réessayer"
+  },
+  {
+   "k": "All levels",
+   "v": "Tous les niveaux"
+  },
+  {
+   "k": "Your name on the boards",
+   "v": "Ton nom dans les classements"
+  },
+  {
+   "k": "Shown next to your scores. Letters, numbers and _ only, up to 20. A #tag is added so names stay unique.",
+   "v": "Affiché à côté de tes scores. Lettres, chiffres et _ uniquement, 20 maximum. Un #tag est ajouté pour que les noms restent uniques."
+  },
+  {
+   "k": "Name",
+   "v": "Nom"
+  },
+  {
+   "k": "Your name",
+   "v": "Ton nom"
+  },
+  {
+   "k": "Save",
+   "v": "Enregistrer"
+  },
+  {
+   "k": "Not now",
+   "v": "Pas maintenant"
+  },
+  {
+   "k": "You",
+   "v": "Toi"
+  },
+  {
+   "k": "Player",
+   "v": "Joueur"
+  },
+  {
+   "k": "solve all 3",
+   "v": "résous les 3"
+  },
+  {
+   "k": "not solved",
+   "v": "non résolu"
+  },
+  {
+   "k": "YOUR {0}",
+   "v": "TON {0}"
+  },
+  {
+   "k": "Loading...",
+   "v": "Chargement..."
+  },
+  {
+   "k": "No weekly challenge right now. A new set comes every week.",
+   "v": "Pas de défi de la semaine pour l'instant. Une nouvelle série arrive chaque semaine."
+  },
+  {
+   "k": "Can't reach the boards right now. Your scores are saved and post when you're back online.",
+   "v": "Classements injoignables pour l'instant. Tes scores sont enregistrés et seront envoyés au retour de la connexion."
+  },
+  {
+   "k": "Offline",
+   "v": "Hors ligne"
+  },
+  {
+   "k": "offline",
+   "v": "hors ligne"
+  },
+  {
+   "k": "No scores yet. Solve this level to be the first!",
+   "v": "Aucun score pour l'instant. Résous ce niveau pour être le premier !"
+  },
+  {
+   "k": "No Expert levels on this board yet.",
+   "v": "Aucun niveau Expert dans ce classement pour l'instant."
+  },
+  {
+   "k": "{0} Expert",
+   "v": "{0} Expert"
+  },
+  {
+   "k": "of {0} · {1} moves · {2}",
+   "v": "sur {0} · {1} coups · {2}"
+  },
+  {
+   "k": "of {0}",
+   "v": "sur {0}"
+  },
+  {
+   "k": "No Expert levels yet",
+   "v": "Aucun niveau Expert"
+  },
+  {
+   "k": "{0} {1} / {2} solved",
+   "v": "{0} {1} / {2} résolus"
+  },
+  {
+   "k": "ends in {0}",
+   "v": "fin dans {0}"
+  },
+  {
+   "k": "Week of {0} · new set every {1} {2}",
+   "v": "Semaine du {0} · nouvelle série chaque {1} à {2}"
+  },
+  {
+   "k": "Monday",
+   "v": "lundi"
+  },
+  {
+   "k": "Tuesday",
+   "v": "mardi"
+  },
+  {
+   "k": "Wednesday",
+   "v": "mercredi"
+  },
+  {
+   "k": "Thursday",
+   "v": "jeudi"
+  },
+  {
+   "k": "Friday",
+   "v": "vendredi"
+  },
+  {
+   "k": "Saturday",
+   "v": "samedi"
+  },
+  {
+   "k": "Sunday",
+   "v": "dimanche"
+  },
+  {
+   "k": "No weekly challenge right now",
+   "v": "Pas de défi de la semaine"
+  },
+  {
+   "k": "Solve all {0} to get on the {1} total board. Locked shapes join the challenge once you unlock them.",
+   "v": "Résous les {0} pour entrer au classement total {1}. Les formes verrouillées rejoignent le défi dès que tu les débloques."
+  },
+  {
+   "k": "{0} moves",
+   "v": "{0} coups"
+  },
+  {
+   "k": "Not solved yet",
+   "v": "Pas encore résolu"
+  },
+  {
+   "k": "WEEKLY",
+   "v": "HEBDO"
+  },
+  {
+   "k": "This week's levels are not here yet",
+   "v": "Les niveaux de la semaine ne sont pas encore là"
+  },
+  {
+   "k": "Connect to the internet and open the game again to download them.",
+   "v": "Connecte-toi à internet et rouvre le jeu pour les télécharger."
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. The clock never resets.",
+   "v": "Sans indice ni annulation. Le moins de coups l'emporte, puis le temps le plus court. Le chrono ne se remet jamais à zéro."
+  },
+  {
+   "k": "was {0}",
+   "v": "était {0}"
+  },
+  {
+   "k": "Saved. Your score posts when you're back online.",
+   "v": "Enregistré. Ton score sera envoyé au retour de la connexion."
+  },
+  {
+   "k": "Posting your score...",
+   "v": "Envoi du score..."
+  },
+  {
+   "k": "of {0} players",
+   "v": "sur {0} joueurs"
+  },
+  {
+   "k": "Up {0} places",
+   "v": "+{0} places"
+  },
+  {
+   "k": "Your rank is kept",
+   "v": "Ton rang est conservé"
+  },
+  {
+   "k": "Signed in with Google Play Games. Your rank follows you to a new phone.",
+   "v": "Connecté avec Google Play Jeux. Ton rang te suit sur un nouveau téléphone."
+  },
+  {
+   "k": "Not signed in to Google Play Games: your name and rank stay on this phone.",
+   "v": "Non connecté à Google Play Jeux : ton nom et ton rang restent sur ce téléphone."
+  },
+  {
+   "k": "Name not saved",
+   "v": "Nom non enregistré"
+  },
+  {
+   "k": "Can't reach the boards right now. Try again when you're back online.",
+   "v": "Classements injoignables pour l'instant. Réessaie quand tu seras en ligne."
+  },
+  {
+   "k": "Rename",
+   "v": "Renommer"
+  },
+  {
+   "k": "No renames left",
+   "v": "Plus de changement de nom"
+  },
+  {
+   "k": "1 free rename left",
+   "v": "1 changement de nom gratuit restant"
+  },
+  {
+   "k": "{0} free renames left",
+   "v": "{0} changements de nom gratuits restants"
+  },
+  {
+   "k": "You have used your free rename.",
+   "v": "Tu as utilisé ton changement de nom gratuit."
+  },
+  {
+   "k": "That name looks like the game's team. Try another.",
+   "v": "Ce nom ressemble à celui de l'équipe du jeu. Essaie-en un autre."
+  },
+  {
+   "k": "Type a name first.",
+   "v": "Saisis d'abord un nom."
+  },
+  {
+   "k": "This name isn't allowed. Try another.",
+   "v": "Ce nom n'est pas autorisé. Essaie-en un autre."
+  },
+  {
+   "k": "Choose a new name",
+   "v": "Choisis un nouveau nom"
+  },
+  {
+   "k": "Your name was reset after a report. Pick a new one for the boards.",
+   "v": "Ton nom a été réinitialisé après un signalement. Choisis-en un nouveau pour les classements."
+  },
+  {
+   "k": "By continuing you agree to the <u>Terms</u>",
+   "v": "En continuant, tu acceptes les <u>Conditions</u>"
+  },
+  {
+   "k": "Terms",
+   "v": "Conditions"
+  },
+  {
+   "k": "Delete my data",
+   "v": "Supprimer mes données"
+  },
+  {
+   "k": "Report this name?",
+   "v": "Signaler ce nom ?"
+  },
+  {
+   "k": "Our team checks every report. A name that breaks the Terms is reset.",
+   "v": "Notre équipe examine chaque signalement. Un nom contraire aux Conditions est réinitialisé."
+  },
+  {
+   "k": "Report",
+   "v": "Signaler"
+  },
+  {
+   "k": "Cancel",
+   "v": "Annuler"
+  },
+  {
+   "k": "Thanks for the report",
+   "v": "Merci pour le signalement"
+  },
+  {
+   "k": "Our team will check this name.",
+   "v": "Notre équipe va examiner ce nom."
+  },
+  {
+   "k": "Report not sent",
+   "v": "Signalement non envoyé"
+  },
+  {
+   "k": "+1 hint for your Expert wins!",
+   "v": "+1 indice pour tes victoires Expert !"
+  },
+  {
+   "k": "Expert {0} / {1} towards a free hint",
+   "v": "Expert {0} / {1} pour un indice gratuit"
+  },
+  {
+   "k": "AD",
+   "v": "PUB"
+  },
+  {
+   "k": "Watch an ad · play {0} levels",
+   "v": "Regarder une pub · jouer {0} niveaux"
+  },
+  {
+   "k": "Continue trial · {0} / {1}",
+   "v": "Continuer l'essai · {0} / {1}"
+  },
+  {
+   "k": "Beat {0} levels of {1} to try {2}",
+   "v": "Réussis {0} niveaux de {1} pour essayer {2}"
+  },
+  {
+   "k": "TRY {0}/{1}",
+   "v": "ESSAI {0}/{1}"
+  },
+  {
+   "k": "New: try {0} now on the Shapes screen!",
+   "v": "Nouveau : essaie {0} sur l'écran Formes !"
+  },
+  {
+   "k": "{0} more levels to try {1}",
+   "v": "Encore {0} niveaux pour essayer {1}"
+  },
+  {
+   "k": "Trial {0} / {1} · stars here do not count",
+   "v": "Essai {0} / {1} · les étoiles ne comptent pas ici"
+  },
+  {
+   "k": "{0}: trial complete",
+   "v": "{0} : essai terminé"
+  },
+  {
+   "k": "Unlock {0} to keep playing it:",
+   "v": "Débloque {0} pour continuer à jouer :"
+  },
+  {
+   "k": "Play {0}",
+   "v": "Jouer à {0}"
+  },
+  {
+   "k": "Connect to the internet and try again.",
+   "v": "Connecte-toi à Internet et réessaie."
+  },
+  {
+   "k": "TUTORIAL",
+   "v": "TUTO"
+  },
+  {
+   "k": "No wasted moves, no help = <b>EXPERT</b>!",
+   "v": "Aucun coup perdu, aucune aide = <b>EXPERT</b> !"
+  }
+ ]
+}
