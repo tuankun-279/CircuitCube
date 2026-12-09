@@ -3,52 +3,45 @@ using NUnit.Framework;
 
 namespace CircuitCube.Tests
 {
-    /// <summary>The hand-made tutorial levels: every tile is where the lessons point, every level is solvable and short.</summary>
+    /// <summary>The hand-made tutorial level: every tile is where the steps point, it is solvable and short.</summary>
     public class TutorialLevelTests
     {
-        static readonly int[] Pars = { 1, 2, 2, 2, 1, 2 };
-
         [Test]
-        public void EveryTileOfEveryLevelIsOnTheCube()
+        public void TheTutorialIsOneLevel()
         {
-            for (int n = 1; n <= TutorialLevels.Count; n++)
-                foreach (var s in TutorialLevels.SpecOf(n))
-                    Assert.GreaterOrEqual(TutorialLevels.Find(TutorialLevels.Topology, s.Face, s.Cell), 0, "level " + n + " " + s.Face + s.Cell);
+            Assert.AreEqual(1, TutorialLevels.Count, "1.6.0: the whole tutorial is one level played through");
         }
 
         [Test]
-        public void LevelsAreSolvedOnlyWhenEveryTileIsTurnedBack()
+        public void EveryTileIsOnTheCube()
         {
-            for (int n = 1; n <= TutorialLevels.Count; n++)
-            {
-                var level = TutorialLevels.Build(n);
-                Assert.AreEqual(54, level.Tiles.Length);
-                Assert.IsTrue(level.IsSolved(true), "level " + n + " solved layout");
-                Assert.IsFalse(level.IsSolved(false), "level " + n + " starts unsolved");
-                Assert.AreEqual(Pars[n - 1], level.Par, "level " + n + " par");
-                foreach (var t in level.Tiles) t.Rot += Circuit.TapsToSolve(t);
-                Assert.IsTrue(level.IsSolved(false), "level " + n + " after the par moves");
-            }
+            foreach (var s in TutorialLevels.SpecOf(1))
+                Assert.GreaterOrEqual(TutorialLevels.Find(TutorialLevels.Topology, s.Face, s.Cell), 0, s.Face + s.Cell.ToString());
         }
 
         [Test]
-        public void WiresCrossTheEdgeInLevelTwo()
+        public void TheLevelIsSolvedOnlyWhenEveryTileIsTurnedBack()
         {
-            var level = TutorialLevels.Build(2);
+            var level = TutorialLevels.Build(1);
+            Assert.AreEqual(54, level.Tiles.Length);
+            Assert.IsTrue(level.IsSolved(true), "solved layout");
+            Assert.IsFalse(level.IsSolved(false), "starts unsolved");
+            Assert.AreEqual(4, level.Par, "front 1 + side 1 + top corner 2");
+            foreach (var t in level.Tiles) t.Rot += Circuit.TapsToSolve(t);
+            Assert.IsTrue(level.IsSolved(false), "after the par moves");
+        }
+
+        [Test]
+        public void EachFaceTeachesItsOwnStep()
+        {
+            var level = TutorialLevels.Build(1);
             var topo = level.Topo;
-            int front = TutorialLevels.Find(topo, 'f', 5), side = TutorialLevels.Find(topo, 'r', 3);
-            bool linked = false;
-            foreach (var l in topo.Links[front]) linked |= l.Cell == side;
-            Assert.IsTrue(linked);
-        }
-
-        [Test]
-        public void HintAndUndoAppearFromTheLevelThatTeachesThem()
-        {
-            Assert.IsFalse(TutorialLevels.ShowsHelp(1), "level 1 teaches the core loop only");
-            Assert.IsFalse(TutorialLevels.ShowsHelp(2));
-            for (int n = TutorialLevels.HelpLevel; n <= TutorialLevels.Count; n++) Assert.IsTrue(TutorialLevels.ShowsHelp(n), "level " + n);
-            Assert.AreEqual(3, TutorialLevels.HelpLevel, "level 3 holds the Undo and hint notes");
+            int Turns(char face, int cell) => Circuit.TapsToSolve(level.Tiles[TutorialLevels.Find(topo, face, cell)]);
+            Assert.AreEqual(1, Turns('f', 4), "front: the tile to turn");
+            Assert.AreEqual(1, Turns('r', 3), "side: the tile that joins red and blue");
+            Assert.AreEqual(0, Turns('t', 4), "top: the straight wire is right already (the extra tap to undo)");
+            Assert.Greater(Turns('t', 5), 0, "top: the corner is the hint's tile");
+            Assert.AreEqual(new[] { Circuit.Blue, Circuit.Red | Circuit.Blue, Circuit.Yellow }, level.Colors, "lamp bar: blue, purple, yellow");
         }
     }
 }

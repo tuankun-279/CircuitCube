@@ -6,22 +6,23 @@ using UnityEngine;
 namespace CircuitCube.Game
 {
     /// <summary>
-    /// First-time experience (FTUE, approved mockups FT0-FTEnd): a new player is greeted by the mascot, plays six short
-    /// tutorial levels on a 3x3 cube (<see cref="TutorialLevels"/>) while the mascot's note explains each idea, and is
-    /// then asked "Ready to play?" before Moonbase 1. Every note step names what it points at (tiles, the lamp tray,
-    /// Undo, the hint, the HUD line, the result word) and what it waits for (a tap on the note, turning a tile, spinning
-    /// the cube, a hint, the win). Later, the first level with a new colour mix gets the same kind of notes.
-    /// Progress: CubeSave.TutorialStep holds the tutorial level reached (1-6) and <see cref="FtueDone"/> once done.
+    /// First-time experience (FTUE, 1.6.0, owner direction 2026-12-09, mockups in design/ui/final-02): a new player is
+    /// greeted by the mascot, then plays one tutorial level on a 3x3 cube (<see cref="TutorialLevels"/>) as a real
+    /// level: each step dims everything but the wire or HUD item it teaches (front: turn a tile; the lamp counter; spin
+    /// to the side: the purple mix; the mix box; drag to the top: an extra tap, Undo, the hint; the lit lamps) with no
+    /// words. Skip and Tap to continue sit under the board: Continue lights once the step's task is done, and then a tap
+    /// anywhere goes on. The level ends on the real result card with the Expert word and the mascot's one line on how to
+    /// get Expert; its Next button starts Moonbase 1. Later, the first level with a new colour mix gets mascot notes.
+    /// Progress: CubeSave.TutorialStep holds the tutorial level reached (1) and <see cref="FtueDone"/> once done.
     /// </summary>
     public sealed partial class CircuitCubeApp
     {
         public const string MascotName = "Lumi";
         /// <summary>CubeSave.TutorialStep once the FTUE is done (1-3 were the old Moonbase lessons).</summary>
         const int FtueDone = 10;
-        /// <summary>The tutorial level that ends on the result card (to show stars and Expert).</summary>
-        const int FtueResultLevel = 4;
-
-        enum Wait { Tap, TurnTile, Spin, Hint, Win }
+        /// <summary>What a step waits for: nothing (Tap: a look), a tile turned right, the cube spun to a face, a tap on a
+        /// tile that is right already (to undo), Undo, the hint, the win.</summary>
+        enum Wait { Tap, TurnTile, Spin, ExtraTap, Undo, Hint, Win }
         enum Phase { Play, AfterWin, OnResult }
         enum Mark { None, Tile, Tray, Tag, Undo, Hint, Status, Word }
 
@@ -35,7 +36,8 @@ namespace CircuitCube.Game
 
         sealed class Step
         {
-            public string Text;
+            public string Name;         // tutorial_step analytics
+            public string Text;         // a mascot note (Mix notes, the line on the result card); tutorial play steps have none
             public Mascot.Mood Mood;
             public Wait Wait;
             public Phase Phase;
@@ -43,6 +45,7 @@ namespace CircuitCube.Game
             public List<Target> Rings = new List<Target>(), Dims = new List<Target>();
             public Target Hand;
             public bool Swipe;
+            public bool Help;           // the Hint and Undo buttons are on from this step
         }
 
         readonly List<Step> _steps = new List<Step>();
@@ -50,8 +53,10 @@ namespace CircuitCube.Game
         int _ftue;                  // tutorial level being played (1-6), 0 = none
         Phase _phase;
         bool _stepShown;
+        bool _stepDone;             // the tutorial step's task is done: Continue is lit
+        float _stepAt;              // when the step came up: a quick double tap does not skip the next one
+        bool _ftueCard;             // the tutorial's lit-lamps step is over: the win shows the result card
         int _lessonMix;             // colour mix the current Mix notes are about (0 = no Mix notes)
-        readonly HashSet<int> _turnable = new HashSet<int>();   // tutorial: tiles that may turn
 
         bool InFtue => _ftue > 0;
 
@@ -80,7 +85,7 @@ namespace CircuitCube.Game
             tut.Clear();
             tut.gameObject.SetActive(false);
             tut.Skip.onClick.AddListener(SkipNotes);
-            tut.TapCatcher.onClick.AddListener(() => { if (CurrentStep != null && CurrentStep.Wait == Wait.Tap) Advance(); });
+            tut.TapCatcher.onClick.AddListener(() => { if (CurrentStep != null && (CurrentStep.Wait == Wait.Tap || (InFtue && _stepDone))) Advance(); });
             tut.WelcomeButton.onClick.AddListener(() => { GameAnalytics.Log("tutorial_step", ("step", "welcome"), ("action", "done")); StartFtueLevel(Mathf.Clamp(CubeSave.TutorialStep, 1, TutorialLevels.Count), false); });
             tut.Go.onClick.AddListener(FinishFtue);
             tut.Replay.onClick.AddListener(() => { GameAnalytics.Log("tutorial_step", ("step", "ready"), ("action", "replay")); StartFtueLevel(1, true); });
@@ -110,7 +115,8 @@ namespace CircuitCube.Game
             QuitAttempt();
             _ftue = n;
             _weeklySlot = 0;
-            SetHelpButtons(TutorialLevels.ShowsHelp(n));
+            SetHelpButtons(false);   // core loop first: Hint and Undo come in with their own steps
+            _ftueCard = false;
             if (CubeSave.TutorialStep < n) CubeSave.TutorialStep = n;
             _cheat = false;
             _tw.Clear();
@@ -132,12 +138,10 @@ namespace CircuitCube.Game
             SetBoard(_level, true, PlayScreenShare);
             _board.transform.rotation = Quaternion.Euler(-22f, 30f, 0f);   // front, right and top faces, as in the mockups
             _spin = Vector2.zero;
-            _turnable.Clear();
-            for (int i = 0; i < _level.Tiles.Length; i++) if (Circuit.TapsToSolve(_level.Tiles[i]) > 0) _turnable.Add(i);
 
             var hud = UI.Hud;
             hud.Show();
-            hud.Title.text = Loc.F("TUTORIAL {0} / {1}", n, TutorialLevels.Count);
+            hud.Title.text = Loc.T("TUTORIAL");
             hud.Tip.text = "";
             ResetMascot();
             if (hud.Mascot != null) hud.Mascot.Say(Mascot.Mood.Idle, null);
@@ -172,45 +176,11 @@ namespace CircuitCube.Game
             ClearNotes();
             int next = _ftue + 1;
             if (CubeSave.TutorialStep < next && next <= TutorialLevels.Count) CubeSave.TutorialStep = next;
-            if (next > TutorialLevels.Count) { ShowReadyToPlay(); return; }
+            if (next > TutorialLevels.Count) { FinishFtue(); return; }   // the result card was the tutorial's last screen
             SlideBoardOut(() => StartFtueLevel(next, true));
         }
 
-        void ShowReadyToPlay()
-        {
-            var tut = UI.Tutorial;
-            UI.Hud.Hide();
-            CloseCards();
-            _state = State.Home;
-            tut.gameObject.SetActive(true);
-            tut.ShowReady();
-            tut.ReadyCaption.text = Loc.F("TUTORIAL COMPLETE · {0} / {0}", TutorialLevels.Count);
-            tut.ReadyTitle.text = Loc.T("Ready to play?");
-            tut.ReadySub.text = Loc.T("Moonbase is waiting for you to light it up!");
-            // transition A: the board slides out to the left, the ready screen comes in from the right
-            var content = tut.ReadyContent;
-            float w = tut.Rect.rect.width;
-            var back = Backdrop;
-            Vector2 backHome = back != null ? back.anchoredPosition : Vector2.zero;
-            var board = _board;
-            Vector3 from = board != null ? board.transform.position : Vector3.zero;
-            float shift = _fitRadius * 4f;
-            _tw.Run(0.42f, p =>
-            {
-                content.anchoredPosition = new Vector2(w * (1f - p), 0f);
-                if (board != null) board.transform.position = from + Vector3.left * shift * p;
-                if (back != null) back.anchoredPosition = backHome + new Vector2(-28f * Mathf.Sin(p * Mathf.PI), 0f);
-            }, () =>
-            {
-                content.anchoredPosition = Vector2.zero;
-                if (back != null) back.anchoredPosition = backHome;
-                if (board != null) { Destroy(board.gameObject); if (_board == board) _board = null; }
-            }, content);
-            _ftue = 0;
-            GameAnalytics.Log("tutorial_step", ("step", "ready"), ("action", "shown"));
-        }
-
-        /// <summary>"I'm ready!" (or the tutorial skipped): the tutorial is done, Moonbase 1 starts.</summary>
+        /// <summary>Next on the tutorial's result card (or the tutorial skipped): the tutorial is done, Moonbase 1 starts.</summary>
         void FinishFtue()
         {
             CubeSave.TutorialStep = FtueDone;
@@ -222,7 +192,7 @@ namespace CircuitCube.Game
             _ftue = 0;
             ClearNotes();
             if (UI.Tutorial != null) { UI.Tutorial.Clear(); UI.Tutorial.gameObject.SetActive(false); }
-            GameAnalytics.Log("tutorial_step", ("step", "ready"), ("action", "done"));
+            GameAnalytics.Log("tutorial_step", ("step", "complete"), ("action", "done"));
             // a new player picks a name for the boards once, right after the tutorial
             if (AskNameAfterTutorial(() => StartLevel(0, 1))) return;
             StartLevel(0, 1);
@@ -233,7 +203,8 @@ namespace CircuitCube.Game
         {
             if (InFtue)
             {
-                GameAnalytics.Log("tutorial_step", ("step", "level" + _ftue), ("action", "skipped"));
+                var at = CurrentStep;
+                GameAnalytics.Log("tutorial_step", ("step", at != null && at.Name != null ? at.Name : "level" + _ftue), ("action", "skipped"));
                 FinishFtue();
                 return;
             }
@@ -277,58 +248,49 @@ namespace CircuitCube.Game
             return s;
         }
 
+        /// <summary>A tutorial play step (no words): what it lights, what it waits for.</summary>
+        Step Play(string name, Wait wait, int waitTile = -1)
+        {
+            var s = new Step { Name = name, Mood = Mascot.Mood.Happy, Wait = wait, Phase = Phase.Play, WaitTile = waitTile };
+            _steps.Add(s);
+            return s;
+        }
+
+        void Light(Step s, params int[] tiles) { foreach (int t in tiles) s.Dims.Add(Target.Tile(t)); }
+
+        /// <summary>The steps of the tutorial level (mockups design/ui/final-02, frames m1-m8 and p1-p5).</summary>
         void BuildFtueSteps(int n)
         {
             _steps.Clear();
             _lessonMix = 0;
             Step s;
-            switch (n)
-            {
-                case 1:
-                    Add("This is a <b>power source</b>.", Mascot.Mood.Happy, Wait.Tap).Rings.Add(Target.Tile(T('f', 3)));
-                    Add("This is a <b>lamp</b>. Connect power to it to light it up!", Mascot.Mood.Idle, Wait.Tap).Rings.Add(Target.Tile(T('f', 5)));
-                    s = Add("Tap this tile to <b>turn</b> it.", Mascot.Mood.Think, Wait.TurnTile);
-                    s.WaitTile = T('f', 4); s.Dims.Add(Target.Tile(s.WaitTile)); s.Hand = Target.Tile(s.WaitTile);
-                    Add("Great! The lamp is on. You win!", Mascot.Mood.Excited, Wait.Tap, Phase.AfterWin).Rings.Add(Target.Tile(T('f', 5)));
-                    break;
-                case 2:
-                    Add("This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!", Mascot.Mood.Idle, Wait.Tap).Dims.Add(Target.Of(Mark.Tray, 0));
-                    s = Add("Turn this tile to send power <b>to the side</b>.", Mascot.Mood.Think, Wait.TurnTile);
-                    s.WaitTile = T('f', 5); s.Dims.Add(Target.Tile(s.WaitTile)); s.Hand = Target.Tile(s.WaitTile);
-                    s = Add("The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.", Mascot.Mood.Happy, Wait.Spin);
-                    s.WaitTile = T('r', 4); s.Swipe = true; s.Rings.Add(Target.Tile(T('r', 5)));
-                    s = Add("Now you can see it! Tap this tile.", Mascot.Mood.Think, Wait.TurnTile);
-                    s.WaitTile = T('r', 4); s.Dims.Add(Target.Tile(s.WaitTile)); s.Hand = Target.Tile(s.WaitTile);
-                    Add("Blue 2/2! <b>Light every lamp</b> to win.", Mascot.Mood.Excited, Wait.Tap, Phase.AfterWin).Dims.Add(Target.Of(Mark.Tray, 0));
-                    break;
-                case 3:
-                    s = Add("Turned the wrong one? Press <b>Undo</b> to put it back.", Mascot.Mood.Think, Wait.Tap);
-                    s.Dims.Add(Target.Of(Mark.Undo)); s.Hand = Target.Of(Mark.Undo);
-                    s = Add("Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.", Mascot.Mood.Idle, Wait.Hint);
-                    s.Dims.Add(Target.Of(Mark.Hint)); s.Hand = Target.Of(Mark.Hint);
-                    Add("Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!", Mascot.Mood.Excited, Wait.Tap, Phase.AfterWin).Dims.Add(Target.Of(Mark.Status));
-                    break;
-                case 4:
-                    Add("Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.", Mascot.Mood.Idle, Wait.Tap).Dims.Add(Target.Of(Mark.Status));
-                    _steps.Add(new Step { Wait = Wait.Win, Phase = Phase.Play });   // the player solves it alone
-                    Add("No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!", Mascot.Mood.Excited, Wait.Tap, Phase.OnResult).Dims.Add(Target.Of(Mark.Word));
-                    break;
-                case 5:
-                    s = Add("A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.", Mascot.Mood.Idle, Wait.Tap);
-                    s.Rings.Add(Target.Tile(T('f', 2))); s.Rings.Add(Target.Tile(T('f', 8)));
-                    s = Add("The Blue lamp needs Blue power. Turn this tile!", Mascot.Mood.Think, Wait.TurnTile);
-                    s.WaitTile = T('f', 7); s.Dims.Add(Target.Tile(s.WaitTile)); s.Hand = Target.Tile(s.WaitTile);
-                    s = Add("Each colour has <b>its own counter</b> on the lamp bar.", Mascot.Mood.Excited, Wait.Tap, Phase.AfterWin);
-                    s.Dims.Add(Target.Of(Mark.Tray, 0)); s.Dims.Add(Target.Of(Mark.Tray, 1));
-                    break;
-                case 6:
-                    Add("Colours can <b>mix</b>! This is Red power…", Mascot.Mood.Excited, Wait.Tap).Rings.Add(Target.Tile(T('f', 0)));
-                    Add("…and this is Blue power.", Mascot.Mood.Idle, Wait.Tap).Rings.Add(Target.Tile(T('f', 6)));
-                    s = Add("The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.", Mascot.Mood.Think, Wait.TurnTile);
-                    s.WaitTile = T('f', 3); s.Dims.Add(Target.Tile(s.WaitTile)); s.Hand = Target.Tile(s.WaitTile); s.Rings.Add(Target.Tile(T('f', 5)));
-                    Add("The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!", Mascot.Mood.Happy, Wait.Tap, Phase.AfterWin).Dims.Add(Target.Of(Mark.Tag, 0));
-                    break;
-            }
+            // front: turn the tile to light the blue lamp, then the lamp counter
+            s = Play("wire", Wait.TurnTile, T('f', 4));
+            Light(s, T('f', 3), T('f', 4), T('f', 5)); s.Hand = Target.Tile(s.WaitTile);
+            s = Play("counter", Wait.Tap);
+            for (int g = 0; g < _level.Colors.Length; g++) s.Dims.Add(Target.Of(Mark.Tray, g));
+            // side: spin round to the purple lamp, join red and blue, then the mix box on the lamp bar
+            s = Play("spin", Wait.Spin, T('r', 4));
+            s.Swipe = true; s.Rings.Add(Target.Tile(T('r', 5)));
+            s = Play("mix", Wait.TurnTile, T('r', 3));
+            Light(s, T('r', 0), T('r', 3), T('r', 4), T('r', 5), T('r', 6)); s.Hand = Target.Tile(s.WaitTile);
+            s = Play("mixbox", Wait.Tap);
+            s.Dims.Add(Target.Of(Mark.Tag, System.Array.IndexOf(_level.Colors, Circuit.Red | Circuit.Blue)));
+            // top: an extra tap, Undo puts it back, the hint turns the corner and lights the last lamp
+            s = Play("flip", Wait.Spin, T('t', 4));
+            s.Swipe = true;
+            s = Play("extra", Wait.ExtraTap, T('t', 4));
+            Light(s, s.WaitTile); s.Hand = Target.Tile(s.WaitTile); s.Help = true;
+            s = Play("undo", Wait.Undo);
+            s.Dims.Add(Target.Of(Mark.Undo)); s.Hand = Target.Of(Mark.Undo); s.Help = true;
+            s = Play("hint", Wait.Hint);
+            s.Dims.Add(Target.Of(Mark.Hint)); s.Hand = Target.Of(Mark.Hint); s.Help = true;
+            s = Play("lit", Wait.Tap);
+            s.Phase = Phase.AfterWin;
+            Light(s, T('t', 3), T('t', 4), T('t', 5), T('t', 8));
+            // the result card: the Expert word, and the mascot's one line on how to get it
+            s = Add("No wasted moves, no help = <b>EXPERT</b>!", Mascot.Mood.Excited, Wait.Tap, Phase.OnResult);
+            s.Name = "expert";
         }
 
         // ---------------------------------------------------------------- Mix notes in the main game
@@ -384,17 +346,20 @@ namespace CircuitCube.Game
             OnStepChanged();
         }
 
-        /// <summary>A tapped note: on to the next step.</summary>
+        /// <summary>A tap on a waiting note, or anywhere once a tutorial step is done: on to the next step.</summary>
         void Advance()
         {
             var s = CurrentStep;
             if (s == null || s.Phase != _phase) return;
+            if (InFtue && (!_stepDone || Time.unscaledTime - _stepAt < 0.35f)) return;   // the step's own task first
             GameAudio.Play(Sfx.Button);
             NextShownStep();
         }
 
         void NextShownStep()
         {
+            var done = CurrentStep;
+            if (InFtue && done != null && done.Name != null) GameAnalytics.Log("tutorial_step", ("step", done.Name), ("action", "done"));
             _step++;
             OnStepChanged();
         }
@@ -414,17 +379,32 @@ namespace CircuitCube.Game
         void OnStepChanged()
         {
             _stepShown = false;
+            _stepDone = false;
+            _stepAt = Time.unscaledTime;
             var s = CurrentStep;
+            // the lamps are all lit and the player went on: the real result card ends the tutorial
+            if (InFtue && _phase == Phase.AfterWin && (s == null || s.Phase > Phase.AfterWin))
+            {
+                ClearNotes(false);
+                _ftueCard = true;
+                Win();
+                return;
+            }
             if (s != null)
             {
-                if (s.Phase != _phase || s.Text == null) { HideNotes(); return; }   // waits for the win or the card
+                if (InFtue)
+                {
+                    if (s.Help) SetHelpButtons(true);
+                    _stepDone = s.Wait == Wait.Tap;
+                    if (s.Name != null && s.Phase == _phase) GameAnalytics.Log("tutorial_step", ("step", s.Name), ("action", "shown"));
+                }
+                if (s.Phase != _phase || (s.Text == null && !InFtue)) { HideNotes(); return; }   // waits for the win or the card
                 if (UI.Hud.Mascot != null) UI.Hud.Mascot.Say(s.Mood, null);
                 return;
             }
             // no notes left
             ClearNotes(false);
-            if (InFtue && _phase == Phase.AfterWin) FtueNext();
-            else if (!InFtue && _lessonMix != 0)
+            if (!InFtue && _lessonMix != 0)
             {
                 CubeSave.Tips |= CubeSave.TipMix(_lessonMix);
                 GameAnalytics.Log("tutorial_step", ("step", "mix"), ("action", "done"));
@@ -449,12 +429,18 @@ namespace CircuitCube.Game
             tut.gameObject.SetActive(false);
         }
 
-        /// <summary>A tile turned by the player: a "turn this tile" step is done once the tile sits right.</summary>
+        /// <summary>
+        /// A tile turned by the player: a "turn this tile" step is done once the tile sits right (Continue lights; Mix
+        /// notes go on by themselves), an extra-tap step goes on to Undo.
+        /// </summary>
         void LessonTapped(int index)
         {
             var s = CurrentStep;
-            if (s == null || s.Wait != Wait.TurnTile || s.WaitTile != index) return;
-            if (Circuit.TapsToSolve(_level.Tiles[index]) == 0) NextShownStep();
+            if (s == null || s.WaitTile != index) return;
+            if (s.Wait == Wait.ExtraTap) { NextShownStep(); return; }
+            if (s.Wait != Wait.TurnTile || Circuit.TapsToSolve(_level.Tiles[index]) != 0) return;
+            if (InFtue) _stepDone = true;
+            else NextShownStep();
         }
 
         void LessonHinted()
@@ -463,23 +449,36 @@ namespace CircuitCube.Game
             if (s != null && s.Wait == Wait.Hint) NextShownStep();
         }
 
+        void LessonUndone()
+        {
+            var s = CurrentStep;
+            if (s != null && s.Wait == Wait.Undo) NextShownStep();
+        }
+
+        /// <summary>In the tutorial, Undo and the hint work in their own steps only.</summary>
+        bool FtueAllows(Wait help)
+        {
+            if (!InFtue) return true;
+            var s = CurrentStep;
+            return s != null && s.Phase == Phase.Play && s.Wait == help;
+        }
+
         /// <summary>The board turned under the player's finger (the Spin step watches the cube itself).</summary>
         void LessonSpun(float degrees) { }
 
-        /// <summary>A tutorial tap may turn only the tiles the lesson is about (and only the one it points at, if any).</summary>
+        /// <summary>A tutorial tap may turn only the tile its step points at (until it sits right).</summary>
         bool FtueAllowsTap(int index)
         {
             if (!InFtue) return true;
             var s = CurrentStep;
-            if (s != null && s.Phase == Phase.Play && s.Text != null)
-                return s.Wait == Wait.TurnTile && s.WaitTile == index && Circuit.TapsToSolve(_level.Tiles[index]) > 0;
-            return _turnable.Contains(index);
+            if (s == null || s.Phase != Phase.Play || s.WaitTile != index) return false;
+            return s.Wait == Wait.ExtraTap || (s.Wait == Wait.TurnTile && !_stepDone && Circuit.TapsToSolve(_level.Tiles[index]) > 0);
         }
 
         /// <summary>Hints and undos are free in the tutorial; the hint step only takes the hint.</summary>
         bool FtueFreeHelp => InFtue;
 
-        /// <summary>The result card is up in tutorial level 4: its note shows over the card.</summary>
+        /// <summary>The tutorial's result card is up: the mascot's line shows over it.</summary>
         void FtueOnResult()
         {
             if (InFtue) EnterPhase(Phase.OnResult);
@@ -489,7 +488,7 @@ namespace CircuitCube.Game
         {
             var tut = UI.Tutorial;
             var s = CurrentStep;
-            if (tut == null || s == null || s.Text == null || s.Phase != _phase || _board == null) return;
+            if (tut == null || s == null || (s.Text == null && !InFtue) || s.Phase != _phase || _board == null) return;
             bool onResult = s.Phase == Phase.OnResult;
             bool show = onResult ? UI.Result.gameObject.activeSelf
                 : (_state == State.Playing || (_state == State.Won && s.Phase == Phase.AfterWin)) && !CardOpen && !_busy;
@@ -505,9 +504,14 @@ namespace CircuitCube.Game
             if (!_stepShown)
             {
                 _stepShown = true;
-                tut.ShowNote(Loc.Upper(MascotName), s.Text, s.Wait == Wait.Tap);
-                tut.NextLabel.text = Loc.T("Tap to continue ›");
+                if (s.Text != null)
+                {
+                    tut.ShowNote(Loc.Upper(MascotName), s.Text, s.Wait == Wait.Tap && !InFtue);
+                    tut.NextLabel.text = Loc.T("Tap to continue ›");
+                }
+                else tut.HideNote();
             }
+            if (InFtue && !onResult) tut.ShowControls(_stepDone);
             // marks follow the cube as it turns
             tut.ClearMarks();
             bool any = false;
@@ -521,16 +525,20 @@ namespace CircuitCube.Game
             if (any) tut.DimAround(hole);
             for (int i = 0; i < s.Rings.Count; i++)
                 if (TargetRect(tut, s.Rings[i], out var r) && (s.Rings[i].Kind != Mark.Tile || Facing(s.Rings[i].Index, 0.12f))) tut.RingAt(i, r.center);
-            if (s.Hand.Kind != Mark.None && TargetRect(tut, s.Hand, out var h) && (s.Hand.Kind != Mark.Tile || Facing(s.Hand.Index, 0.12f))) tut.HandAt(h.center);
-            if (s.Swipe) tut.ShowSwipe(new Vector2(0f, -tut.Rect.rect.height * 0.2f), SwipeLeft(s.WaitTile));
+            if (s.Hand.Kind != Mark.None && !(InFtue && _stepDone) && TargetRect(tut, s.Hand, out var h) && (s.Hand.Kind != Mark.Tile || Facing(s.Hand.Index, 0.12f))) tut.HandAt(h.center);
+            if (s.Swipe) tut.ShowSwipe(new Vector2(0f, -tut.Rect.rect.height * 0.2f), SwipeDir(s.WaitTile));
         }
 
-        /// <summary>Which way to drag to bring a tile round to the front: towards the side it is on, seen from the camera.</summary>
-        bool SwipeLeft(int tile)
+        /// <summary>
+        /// Which way to drag to bring a tile round to the front, seen from the camera: a tile facing right comes round
+        /// with a drag to the left, a tile facing up with a drag down.
+        /// </summary>
+        Vector2 SwipeDir(int tile)
         {
-            if (tile < 0) return true;
-            float x = Cam.transform.InverseTransformDirection(_board.NormalWorld(tile)).x;
-            return x > 0f;   // a tile facing right comes round with a drag to the left
+            if (tile < 0) return Vector2.left;
+            Vector3 n = Cam.transform.InverseTransformDirection(_board.NormalWorld(tile));
+            if (Mathf.Abs(n.x) >= Mathf.Abs(n.y)) return n.x > 0f ? Vector2.left : Vector2.right;
+            return n.y > 0f ? Vector2.down : Vector2.up;
         }
 
         /// <summary>Where a step target is, in the tutorial layer's coordinates.</summary>
