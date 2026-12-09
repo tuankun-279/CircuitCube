@@ -7,11 +7,12 @@
     "m5": "5. Trộn màu tím: chỉ sáng đoạn dây",
     "m6": "6. Đã nối: chạm để tiếp tục",
     "m7": "7. Chỉ sáng hộp ghép màu",
-    "m8": "8. Màn thưởng XUẤT SẮC + Lumi",
-    "n1": "Màn 3. Bấm thử ô này (thừa 1 lượt)",
-    "n2": "Chỉ sáng Hoàn tác: bấm để trả lại",
-    "n3": "Chỉ sáng Gợi ý: bấm để xoay giúp",
-    "n4": "Đèn vàng sáng: chạm để tiếp tục"
+    "m8": "13. Màn thưởng XUẤT SẮC + Lumi",
+    "p1": "8. Kéo lên để xem mặt trên",
+    "p2": "9. Bấm thử ô này (thừa 1 lượt)",
+    "p3": "10. Chỉ sáng Hoàn tác: bấm để trả lại",
+    "p4": "11. Chỉ sáng Gợi ý: bấm để xoay giúp",
+    "p5": "12. Đèn vàng sáng: chạm để tiếp tục"
   },
   "skip": "Bỏ qua  ›",
   "continue": "Chạm để tiếp tục",
