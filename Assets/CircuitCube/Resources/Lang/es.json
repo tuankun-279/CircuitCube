@@ -1,7 +1,7 @@
 {
  "code": "es",
  "name": "Español",
- "rev": 3,
+ "rev": 4,
  "items": [
   {
    "k": "Level complete",
@@ -677,7 +677,7 @@
   },
   {
    "k": "Ranks",
-   "v": "Rankings"
+   "v": "Ranking"
   },
   {
    "k": "Weekly Challenge",
@@ -981,7 +981,7 @@
   },
   {
    "k": "Rename",
-   "v": "Cambiar nombre"
+   "v": "Cambiar"
   },
   {
    "k": "No renames left",

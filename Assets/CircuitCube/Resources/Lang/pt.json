@@ -1,7 +1,7 @@
 {
  "code": "pt",
  "name": "Português",
- "rev": 3,
+ "rev": 4,
  "items": [
   {
    "k": "Level complete",
@@ -677,7 +677,7 @@
   },
   {
    "k": "Ranks",
-   "v": "Rankings"
+   "v": "Ranking"
   },
   {
    "k": "Weekly Challenge",

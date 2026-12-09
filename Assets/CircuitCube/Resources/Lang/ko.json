@@ -1,7 +1,7 @@
 {
  "code": "ko",
  "name": "한국어",
- "rev": 4,
+ "rev": 5,
  "items": [
   {
    "k": "Level complete",
@@ -433,7 +433,7 @@
   },
   {
    "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
-   "v": "정거장, 탑, 아무도 본 적 없는 도형. 레벨마다 새로운 도형이 끝없이 나와요."
+   "v": "처음 보는 도형이 레벨마다 끝없이 나와요."
   },
   {
    "k": "Brilliant!",

@@ -1,7 +1,7 @@
 {
  "code": "de",
  "name": "Deutsch",
- "rev": 3,
+ "rev": 4,
  "items": [
   {
    "k": "Level complete",
@@ -433,7 +433,7 @@
   },
   {
    "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
-   "v": "Stationen, Türme und Formen, die noch keiner gesehen hat. Jedes Level eine neue, ohne Ende."
+   "v": "Stationen, Türme, nie gesehene Formen. Jedes Level eine neue, endlos."
   },
   {
    "k": "Brilliant!",
@@ -981,7 +981,7 @@
   },
   {
    "k": "Rename",
-   "v": "Umbenennen"
+   "v": "Ändern"
   },
   {
    "k": "No renames left",

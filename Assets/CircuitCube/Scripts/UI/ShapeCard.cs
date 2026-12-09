@@ -30,7 +30,14 @@ namespace CircuitCube.UI
         [Tooltip("Small AD badge on the trial button: shown when starting the trial plays a rewarded ad.")]
         public GameObject TrialAd;
 
-        public void SetNew(bool on) { if (NewBadge != null) NewBadge.SetActive(on); }
+        public void SetNew(bool on)
+        {
+            if (NewBadge == null) return;
+            NewBadge.SetActive(on);
+            // the pill's label is plain prefab text: translate it here so it follows the game language
+            var label = on ? NewBadge.GetComponentInChildren<TMP_Text>(true) : null;
+            if (label != null) label.text = Loc.T("New levels");
+        }
 
         /// <summary>
         /// The shape trial on a locked card: <paramref name="button"/> shows the trial button with that text in place of

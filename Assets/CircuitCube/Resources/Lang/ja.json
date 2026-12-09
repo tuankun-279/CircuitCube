@@ -1,7 +1,7 @@
 {
  "code": "ja",
  "name": "日本語",
- "rev": 4,
+ "rev": 5,
  "items": [
   {
    "k": "Level complete",
@@ -433,7 +433,7 @@
   },
   {
    "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
-   "v": "ステーション、タワー、誰も見たことのない形。毎レベル新しい形が登場し、終わりはありません。"
+   "v": "見たことのない形が毎レベル登場。終わりなし。"
   },
   {
    "k": "Brilliant!",
