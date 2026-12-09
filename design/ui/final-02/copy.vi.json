@@ -1,0 +1,16 @@
+{
+  "labels": {
+    "a1": "a. Nối dây: chỉ sáng đoạn dây cần nối",
+    "a2": "a. Đã nối: chạm để tiếp tục",
+    "b1": "b. Trộn màu: chỉ sáng đoạn dây cần nối",
+    "b2": "b. Đã nối: chạm để tiếp tục",
+    "c1": "c. Chỉ sáng bộ đếm đèn",
+    "c2": "c. Rồi tới hộp ghép màu",
+    "u1": "Undo: chỉ sáng nút, phải bấm thử",
+    "h1": "Gợi ý: chỉ sáng nút, phải bấm thử",
+    "r1": "Luật Expert: màn thưởng thật + Lumi"
+  },
+  "skip": "Bỏ qua  ›",
+  "continue": "Chạm để tiếp tục",
+  "expert_line": "Không thừa lượt, không trợ giúp\n= XUẤT SẮC!"
+}
