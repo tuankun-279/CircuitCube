@@ -1,0 +1,53 @@
+/* Direction E - Pixel Arcade. Flat UI, square pixels, scanlines. */
+:root {
+  --teal: #46B8C6; --hud: #0E1424; --line: #46B8C6; --line-dim: #2A3552; --shadow: #000000;
+  --tile: #0B1020; --fg: #FFFFFF; --dim: rgba(4, 6, 14, .68); --flash: #FFFFFF;
+}
+body.light {
+  --teal: #1E9AAA; --hud: #FFFFFF; --line: #1E9AAA; --line-dim: #C3CCDA; --shadow: #9AA6B8;
+  --tile: #F4F7FB; --fg: #1B2233; --dim: rgba(30, 40, 62, .45); --flash: #FFFFFF;
+}
+html, body { margin: 0; padding: 0; }
+body { background: #05070D; color: #CFD8E6; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+body.light { background: #E4EAF2; color: #1B2233; }
+body.single { width: 1080px; height: 1920px; overflow: hidden; }
+
+.gallery { display: flex; flex-wrap: wrap; gap: 28px; padding: 20px 24px; justify-content: center; }
+.cell { display: flex; flex-direction: column; gap: 10px; }
+.label { font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.wrap { position: relative; overflow: hidden; box-shadow: 0 0 0 6px #1C2333; }
+body.light .wrap { box-shadow: 0 0 0 6px #9AA6B8; }
+body.single .wrap { box-shadow: none; }
+
+.phone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  transform-origin: 0 0; }
+.bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.scan { position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 3px, transparent 3px 6px); }
+body.light .scan { background: repeating-linear-gradient(0deg, rgba(20,30,60,.05) 0 3px, transparent 3px 6px); }
+
+/* Sprite: .s holds the position (centre anchored) + timeline track, .m a second track, img the art. */
+.s { position: absolute; transform: translate(-50%, -50%); }
+.m { position: relative; }
+.s img { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+.row { display: flex; align-items: center; }
+
+.blink { animation: blink .5s steps(1, end) infinite; }
+.blinkfast { animation: blink .334s steps(1, end) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Flat HUD pieces: square corners, hard drop shadow (no blur). */
+.box { position: absolute; background: var(--hud); border: 6px solid var(--line-dim);
+  box-shadow: 8px 8px 0 var(--shadow); box-sizing: border-box; }
+.box.hot { border-color: var(--line); }
+.spot { position: absolute; box-shadow: 0 0 0 3000px var(--dim); outline: 6px dashed var(--teal);
+  outline-offset: 0; }
+.flash { position: absolute; background: var(--flash); transform: translate(-50%, -50%); opacity: 0; }
+
+.bar { position: absolute; left: 0; right: 0; top: 1600px; height: 290px; background: var(--hud);
+  border-top: 8px solid var(--line); box-sizing: border-box; overflow: hidden; }
+.bar .scan { background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 3px, transparent 3px 6px); }
+body.light .bar .scan { background: repeating-linear-gradient(0deg, rgba(20,30,60,.07) 0 3px, transparent 3px 6px); }
+.tile { position: absolute; transform: translate(-50%, -50%); background: var(--tile);
+  border: 8px solid var(--line-dim); box-sizing: border-box; }
+.page { position: absolute; inset: 0; }

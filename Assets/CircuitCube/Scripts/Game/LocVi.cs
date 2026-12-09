@@ -163,6 +163,8 @@ namespace CircuitCube.Game
             { "Tap to continue", "Chạm để tiếp tục" },
             { "Tap to continue ›", "Tiếp ›" },
             { "Skip tutorial", "Bỏ qua hướng dẫn" },
+            { "TUTORIAL", "HƯỚNG DẪN" },
+            { "No wasted moves, no help = <b>EXPERT</b>!", "Không thừa lượt, không trợ giúp = <b>XUẤT SẮC</b>!" },
             { "TUTORIAL {0} / {1}", "HƯỚNG DẪN {0} / {1}" },
             { "TUTORIAL · {0} / {1}", "HƯỚNG DẪN · {0} / {1}" },
             { "This is a <b>power source</b>.", "Đây là <b>nguồn điện</b>." },

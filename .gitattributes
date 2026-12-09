@@ -12,3 +12,6 @@
 *.ttf binary
 *.otf binary
 *.zip binary
+
+# locked design files are checked by sha256: keep their bytes
+design/ui/locked/** -text

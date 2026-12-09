@@ -44,6 +44,62 @@ namespace CircuitCube.EditorTools
             Debug.Log("[CircuitCube] 1.3.0 FTUE UI built.");
         }
 
+        /// <summary>
+        /// Version 1.6.0 tutorial controls (owner direction 2026-12-09): a row above the lamp bar with Skip on the left and
+        /// Tap to continue on the right. Continue lights once the step's task is done, then a tap anywhere goes on.
+        /// The note's own "Skip tutorial" link goes: the row's Skip replaces it. Run after <see cref="Ui130Ftue"/>.
+        /// Safe to run again.
+        /// </summary>
+        [MenuItem("Tools/Circuit Cube/Art V2/Build 1.6.0 FTUE Controls")]
+        public static void Ui160FtueControls()
+        {
+            var root = PrefabUtility.LoadPrefabContents(UiPrefab);
+            try
+            {
+                var tut = root.GetComponent<UIRoot>().Tutorial;
+                BuildStepControls(tut);
+                PrefabUtility.SaveAsPrefabAsset(root, UiPrefab);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CircuitCube] 1.6.0 FTUE controls built.");
+        }
+
+        static void BuildStepControls(TutorialOverlay tut)
+        {
+            var layer = (RectTransform)tut.transform;
+            // 350 px wide row, 30 px tall pills, centred 150 px above the bottom (clear of the lamp bar and its mix dots)
+            var row = Fresh(layer, "Controls", BottomC, BottomC, Half, new Vector2(0, 150 * U), new Vector2(350 * U, 30 * U));
+            float h = 30 * U;
+            var skip = Fresh(row, "Skip", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(96 * U, h));
+            var skipBg = Img(skip, S("ui_pill"), UiRole.Chip, true);
+            skipBg.pixelsPerUnitMultiplier = PillScale(h);
+            var sl = Label(skip, "Label", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "Skip", Mathf.RoundToInt(12 * U), UiRole.TextMuted);
+            sl.fontStyle = FontStyles.Bold;
+            sl.raycastTarget = false;
+            sl.gameObject.AddComponent<LocText>();
+            var skipButton = skip.gameObject.AddComponent<Button>();
+            skipButton.targetGraphic = skipBg;
+            skip.gameObject.AddComponent<UiClickSound>();
+
+            var go = Fresh(row, "Continue", new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(176 * U, h));
+            var goBg = Img(go, S("ui_pill"), UiRole.Chip, true);
+            goBg.pixelsPerUnitMultiplier = PillScale(h);
+            goBg.raycastTarget = false;   // the tap catcher takes the tap once the step is done
+            var gl = Label(go, "Label", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "Tap to continue", Mathf.RoundToInt(12 * U), UiRole.TextMuted);
+            gl.fontStyle = FontStyles.Bold;
+            gl.raycastTarget = false;
+            gl.gameObject.AddComponent<LocText>();
+
+            // the note keeps its name and line; its old Skip link is replaced by the row
+            if (tut.Skip != null && tut.Skip.transform.IsChildOf(tut.Note)) tut.Skip.gameObject.SetActive(false);
+            tut.Skip = skipButton;
+            tut.Controls = row;
+            tut.ContinueBg = goBg;
+            tut.ContinueLabel = gl;
+            row.gameObject.SetActive(false);
+        }
+
         static Image Exact(Transform parent, string name, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size, string sprite, bool sliced = false, float mul = Texel)
         {
             var img = Pic(parent, name, aMin, aMax, pivot, pos, size, S(sprite), UiRole.None, sliced);

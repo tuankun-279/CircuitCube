@@ -416,6 +416,12 @@ namespace CircuitCube.Game
             bool show = WeekOpen() && WeekOpenFor(WeekGroupFor(CubeSave.CurrentGroup));
             h.WeeklyButton.gameObject.SetActive(show);
             if (!show) return;
+            // a player who opened a weekly page before this build already had the feature: no event for them
+            if (!RanksDebug.On)
+            {
+                if (PlayerPrefs.GetString(WeekSeenKey, "").Length > 0) FeatureUnlocks.MarkSeen(FeatureUnlocks.Weekly);
+                else FeatureUnlocks.Unlocked(FeatureUnlocks.Weekly, TotalBeaten());
+            }
             int g = WeekGroupFor(CubeSave.CurrentGroup);
             _weekGroup = g;
             int solved = WeeklySolved(g);

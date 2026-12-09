@@ -1087,8 +1087,8 @@ namespace CircuitCube.Game
         /// </summary>
         void Undo()
         {
-            if (_state != State.Playing || _busy || CardOpen || _undosLeft <= 0 || !CanUndo()) return;
-            if (FtueFreeHelp) { DoUndo(); return; }
+            if (_state != State.Playing || _busy || CardOpen || _undosLeft <= 0 || !CanUndo() || !FtueAllows(Wait.Undo)) return;
+            if (FtueFreeHelp) { DoUndo(); LessonUndone(); return; }
             WithAd(AdPlacement.Undo, DoUndo);
         }
 
@@ -1161,7 +1161,7 @@ namespace CircuitCube.Game
         /// </summary>
         void UseHint()
         {
-            if (_state != State.Playing || _busy || CardOpen || !HasHintTile()) return;
+            if (_state != State.Playing || _busy || CardOpen || !HasHintTile() || !FtueAllows(Wait.Hint)) return;
             if (FtueFreeHelp) { if (_hintsLeft > 0) DoHint("free"); return; }
             if (!BankHints) { if (_hintsLeft > 0) WithAd(AdPlacement.Hint, () => DoHint("ad")); return; }
             if (HintBank.Spend()) { DoHint("bank"); return; }
@@ -1217,14 +1217,15 @@ namespace CircuitCube.Game
             if (serial > 0) Ranks.SubmitShape(GameData.Group(_group).id, serial, _taps, _playSeconds);
         }
 
-        int PointsFor() => _forcePoints >= 0 ? _forcePoints : LevelScore.Points(_moves, MinTaps(), _hintsUsed, _undosUsed, GameData.Rules, InFtue ? FtueGroup : GameData.Group(_group));
+        /// <summary>The tutorial always ends on Expert (its Undo and hint are part of the lesson).</summary>
+        int PointsFor() => _forcePoints >= 0 ? _forcePoints : InFtue ? LevelScore.Expert : LevelScore.Points(_moves, MinTaps(), _hintsUsed, _undosUsed, GameData.Rules, InFtue ? FtueGroup : GameData.Group(_group));
 
         /// <summary>Fewest taps from the start to the board as it is now.</summary>
         int MinTaps() => LevelScore.MinTaps(_level.Tiles, _startRot);
 
         void Win()
         {
-            if (InFtue && _ftue != FtueResultLevel) { FtueWon(); return; }   // tutorial levels end with notes, not the card
+            if (InFtue && !_ftueCard) { FtueWon(); return; }   // the tutorial shows its lit lamps first, then the card
             if (_weeklySlot > 0) { WeeklyWin(); return; }
             _busy = true;
             _state = State.Won;
@@ -1282,7 +1283,7 @@ namespace CircuitCube.Game
             {
                 _busy = false;
                 var r = UI.Result;
-                r.Caption.text = InFtue ? Loc.F("TUTORIAL · {0} / {1}", _ftue, TutorialLevels.Count)
+                r.Caption.text = InFtue ? Loc.T("TUTORIAL")
                     : Loc.Upper(Loc.T(GameData.Group(_group).name)) + "  ·  " + Loc.F("LEVEL {0}", _level.Number);
                 r.Title.text = Loc.T("Level complete");
                 r.Stats[0].text = _moves.ToString();

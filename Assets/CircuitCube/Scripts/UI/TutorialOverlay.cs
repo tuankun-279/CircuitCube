@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using CircuitCube.Game;
 using UnityEngine.UI;
 
 namespace CircuitCube.UI
@@ -29,6 +30,12 @@ namespace CircuitCube.UI
         public Button Skip;
         [Tooltip("Covers the screen while a note waits for a tap: any tap moves on.")]
         public Button TapCatcher;
+        [Header("Step controls (1.6.0)")]
+        [Tooltip("The row above the lamp bar: Skip on the left, Tap to continue on the right.")]
+        public RectTransform Controls;
+        [Tooltip("Lit once the step's task is done; then a tap anywhere (the tap catcher) goes on too.")]
+        public Image ContinueBg;
+        public TMP_Text ContinueLabel;
         [Header("Welcome")]
         public GameObject Welcome;
         public RectTransform WelcomeMascot, WelcomeBubble;
@@ -61,7 +68,7 @@ namespace CircuitCube.UI
 
         float _t, _noteAt, _welcomeAt, _readyAt;
         Vector2 _handAt, _swipeAt;
-        float _swipeDir = 1f;
+        Vector2 _swipeAxis = Vector2.right;
 
         /// <summary>A point on the screen in this layer's coordinates.</summary>
         public Vector2 Local(Vector2 screen)
@@ -87,6 +94,7 @@ namespace CircuitCube.UI
             if (Note != null) Note.gameObject.SetActive(false);
             LiftMascot(false);
             if (TapCatcher != null) TapCatcher.gameObject.SetActive(false);
+            if (Controls != null) Controls.gameObject.SetActive(false);
             if (Welcome != null) Welcome.SetActive(false);
             if (Ready != null) Ready.SetActive(false);
         }
@@ -145,12 +153,30 @@ namespace CircuitCube.UI
         }
 
         /// <summary>The swipe arrow; <paramref name="left"/> turns it round (a drag to the left brings the right side to the front).</summary>
-        public void ShowSwipe(Vector2 local, bool left)
+        public void ShowSwipe(Vector2 local, bool left) => ShowSwipe(local, left ? Vector2.left : Vector2.right);
+
+        /// <summary>The swipe arrow sliding along <paramref name="dir"/> (screen directions: right, left, up or down).</summary>
+        public void ShowSwipe(Vector2 local, Vector2 dir)
         {
             Swipe.gameObject.SetActive(true);
             _swipeAt = local;
-            _swipeDir = left ? -1f : 1f;
-            Swipe.localScale = new Vector3(_swipeDir, 1f, 1f);
+            _swipeAxis = dir.normalized;
+            Swipe.localScale = Vector3.one;
+            Swipe.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(_swipeAxis.y, _swipeAxis.x) * Mathf.Rad2Deg);
+        }
+
+        /// <summary>
+        /// Skip and Tap to continue under the board. <paramref name="done"/> lights Continue and lets a tap anywhere go
+        /// on; until then the step's own task (turn, spin, Undo, hint) is the only way forward.
+        /// </summary>
+        public void ShowControls(bool done)
+        {
+            if (Controls == null) return;
+            Controls.gameObject.SetActive(true);
+            SetRole(ContinueBg, done ? UiRole.Primary : UiRole.Chip, done ? 1f : 0.6f);
+            SetRole(ContinueLabel, done ? UiRole.OnPrimary : UiRole.TextMuted, done ? 1f : 0.6f);
+            if (TapCatcher != null) TapCatcher.gameObject.SetActive(done);
+            Controls.SetAsLastSibling();   // Skip stays over the tap catcher
         }
 
         /// <summary>The mascot's note; <paramref name="waitsForTap"/> shows "Next" and lets any tap move on.</summary>
@@ -164,6 +190,18 @@ namespace CircuitCube.UI
             TapCatcher.gameObject.SetActive(waitsForTap);
             if (changed) _noteAt = _t;
             LiftMascot(true);
+        }
+
+        /// <summary>Theme the part by role (the controls follow the dark and light themes).</summary>
+        static void SetRole(Graphic g, UiRole role, float alpha)
+        {
+            if (g == null) return;
+            var r = g.GetComponent<ThemeRole>();
+            if (r == null) return;
+            if (r.Role == role && Mathf.Approximately(r.Alpha, alpha)) return;
+            r.Role = role;
+            r.Alpha = alpha;
+            r.Apply();
         }
 
         void LiftMascot(bool up)
@@ -224,11 +262,11 @@ namespace CircuitCube.UI
                 Hand.anchoredPosition = _handAt + new Vector2(14f * u, -18f * u) * (1f - k);
                 Hand.localScale = Vector3.one * (1f - 0.15f * k);
             }
-            // the swipe arrow slides to the right and fades in and out (1.6 s)
+            // the swipe arrow slides along its direction and fades in and out (1.6 s)
             if (Swipe != null && Swipe.gameObject.activeSelf)
             {
                 float p = Mathf.Repeat(_t, 1.6f) / 1.6f;
-                Swipe.anchoredPosition = _swipeAt + new Vector2(_swipeDir * Mathf.Lerp(-30f, 30f, Mathf.SmoothStep(0f, 1f, p)) * u, 0f);
+                Swipe.anchoredPosition = _swipeAt + _swipeAxis * Mathf.Lerp(-30f, 30f, Mathf.SmoothStep(0f, 1f, p)) * u;
                 var img = Swipe.GetComponent<Image>();
                 if (img != null) { var c = img.color; c.a = p < 0.15f ? p / 0.15f : p > 0.85f ? (1f - p) / 0.15f : 1f; img.color = c; }
             }
