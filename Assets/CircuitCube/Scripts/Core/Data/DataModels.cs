@@ -46,6 +46,10 @@ namespace CircuitCube.Core
     {
         public int windowBack = 10, windowAhead = 10;
         public int hintsPerLevel = 3, hintPenalty = 1;
+        // hints kept from level to level (HintBank): a new player gets hintStart, every expertsPerHint first-time Expert
+        // wins add one up to hintMax; with none left a rewarded ad gives one, hintAdsPerLevel times a level.
+        // hintsPerLevel now only limits the tutorial levels
+        public int hintStart = 3, hintMax = 10, expertsPerHint = 10, hintAdsPerLevel = 1;
         // each undo costs a rewarded ad; a level allows this many
         public int undosPerLevel = 5;
         // 1 = a hint or an undo plays a rewarded ad first; 0 = free for everyone (closed test);

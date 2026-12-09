@@ -42,6 +42,10 @@ namespace CircuitCube.Game
         public int mixWins;
         /// <summary>2 = scores use Expert 7 (before, Expert was 6 and 6 is now three stars with help).</summary>
         public int scoreVersion;
+        /// <summary>Hints kept between levels (HintBank); -1 = not given yet (a new or older save gets the starting hints).</summary>
+        public int hintBank = -1;
+        /// <summary>First-time Expert wins counted towards the next hint.</summary>
+        public int expertCredit;
         public List<string> seenShapes = new List<string>();
         public List<GroupSeen> seenLevels = new List<GroupSeen>();   // level count of each group the player last saw
     }
@@ -52,6 +56,7 @@ namespace CircuitCube.Game
         public string check = "";          // the level's check when it was saved; another check = the level was edited
         public string rotations = "";      // one digit per tile
         public int moves, hintsUsed, undosUsed;
+        public int adHints;                // hints from a rewarded ad in this level (a level allows hintAdsPerLevel)
         public float seconds;              // play time so far
         public List<int> hintedTiles = new List<int>();
         public List<int> taps = new List<int>();   // tiles turned in order (for the leaderboards); older saves have none
@@ -360,6 +365,23 @@ namespace CircuitCube.Game
         public static string PendingName { get => Profile.pendingName ?? ""; set { Profile.pendingName = value ?? ""; SaveProfile(); } }
         public static int Tips { get => Profile.tips; set { Profile.tips = value; SaveProfile(); } }
         public static int MixWins { get => Profile.mixWins; set { Profile.mixWins = value; SaveProfile(); } }
+
+        /// <summary>Hints in the bank (see <see cref="HintBank"/>). A save without one starts with the manifest's hintStart.</summary>
+        public static int HintBank
+        {
+            get
+            {
+                if (Profile.hintBank < 0) { Profile.hintBank = Mathf.Max(0, GameData.Rules.hintStart); SaveProfile(); }
+                return Profile.hintBank;
+            }
+        }
+        public static int ExpertCredit => Mathf.Max(0, Profile.expertCredit);
+        public static void SetHintBank(int bank, int credit)
+        {
+            Profile.hintBank = Mathf.Max(0, bank);
+            Profile.expertCredit = Mathf.Max(0, credit);
+            SaveProfile();
+        }
         /// <summary>Bit in <see cref="Tips"/>: the "each lamp needs its own colour" lesson.</summary>
         public const int TipColours = 1;
         /// <summary>Bit in <see cref="Tips"/> for the lesson on one mixed colour (3 purple, 5 orange, 6 green).</summary>

@@ -58,6 +58,7 @@ namespace CircuitCube.Game
         string _levelCheck = "";   // the level's check from its data file (empty for generated levels)
         CubeBoardView _board;
         int _moves, _hintsLeft, _hintsUsed, _undosLeft, _undosUsed;
+        int _adHints;   // hints from a rewarded ad in this level (bank levels only)
         /// <summary>Rotation of every tile when the level started, to count the fewest taps to the finished board.</summary>
         int[] _startRot = new int[0];
         /// <summary>Time spent playing the level: stops while a card or Lumi's note is open, the app is in the background or an ad shows.</summary>
@@ -304,7 +305,7 @@ namespace CircuitCube.Game
             if (_state != State.Playing || _level == null || _cheat || InFtue || _weeklySlot > 0) return;
             int serial = GameData.SerialAt(_group, _level.Number);
             if (serial <= 0) return;
-            var ip = new InProgress { serial = serial, position = _level.Number, check = _levelCheck, moves = _moves, hintsUsed = _hintsUsed, undosUsed = _undosUsed, seconds = _playSeconds, taps = _tapsWhole ? new List<int>(_taps) : new List<int>() };
+            var ip = new InProgress { serial = serial, position = _level.Number, check = _levelCheck, moves = _moves, hintsUsed = _hintsUsed, adHints = _adHints, undosUsed = _undosUsed, seconds = _playSeconds, taps = _tapsWhole ? new List<int>(_taps) : new List<int>() };
             var sb = new System.Text.StringBuilder(_level.Tiles.Length);
             for (int i = 0; i < _level.Tiles.Length; i++)
             {
@@ -332,6 +333,7 @@ namespace CircuitCube.Game
             else _tapsWhole = false;
             _hintsUsed = ip.hintsUsed;
             _hintsLeft = Mathf.Max(0, HintsPerLevel - _hintsUsed);
+            _adHints = ip.adHints;
             _undosUsed = ip.undosUsed;
             _undosLeft = Mathf.Max(0, UndosPerLevel - _undosUsed);
         }
@@ -667,6 +669,7 @@ namespace CircuitCube.Game
             _moves = 0;
             _hintsUsed = 0;
             _hintsLeft = HintsPerLevel;
+            _adHints = 0;
             _undosUsed = 0;
             _undosLeft = UndosPerLevel;
             _undo.Clear();
@@ -1023,17 +1026,18 @@ namespace CircuitCube.Game
                 _shownSecond = sec;
                 hud.Status.SetText(_statusFmt, _moves, sec / 60, sec % 60);
             }
-            if (_hintsLeft != _shownHints)
+            int hints = HintBadge();
+            if (hints != _shownHints)
             {
-                _shownHints = _hintsLeft;
-                hud.HintCount.text = Num(_hintsLeft);
+                _shownHints = hints;
+                hud.HintCount.text = hints == AdBadge ? Loc.T("AD") : Num(hints);
             }
             if (_undosLeft != _shownUndos)
             {
                 _shownUndos = _undosLeft;
                 if (hud.UndoCount != null) hud.UndoCount.text = Num(_undosLeft);
             }
-            hud.HintButton.interactable = _hintsLeft > 0;
+            hud.HintButton.interactable = CanHint;
             hud.UndoButton.interactable = _undosLeft > 0 && _undo.Count > 0;
             int lit = _board.LitLamps, total = _board.TotalLamps;
             if (lit == _shownLit && total == _shownTotal) return;
@@ -1131,12 +1135,34 @@ namespace CircuitCube.Game
             + "When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\n"
             + "Solve it with as few wasted moves as you can for three stars."), Loc.T("Got it"), null);
 
-        /// <summary>Fix one wrong tile. Each hint costs a rewarded ad; a level allows <see cref="HintsPerLevel"/> of them.</summary>
+        /// <summary>Real levels take hints from the <see cref="HintBank"/>; the tutorial and the weekly challenge keep their own count.</summary>
+        bool BankHints => !InFtue && _weeklySlot == 0;
+
+        bool AdHintLeft => _adHints < GameData.Rules.hintAdsPerLevel;
+
+        bool CanHint => BankHints ? HintBank.Count > 0 || AdHintLeft : _hintsLeft > 0;
+
+        /// <summary>The hint button's badge: the hints in hand, or <see cref="AdBadge"/> when the next one comes from an ad.</summary>
+        const int AdBadge = -2;
+        int HintBadge()
+        {
+            if (!BankHints) return _hintsLeft;
+            int bank = HintBank.Count;
+            return bank > 0 ? bank : AdHintLeft ? AdBadge : 0;
+        }
+
+        /// <summary>
+        /// Fix one wrong tile. Real levels spend a hint from the bank; with the bank empty a rewarded ad gives one,
+        /// once a level (hintAdsPerLevel). The tutorial's hints are free.
+        /// </summary>
         void UseHint()
         {
-            if (_state != State.Playing || _busy || _hintsLeft <= 0 || CardOpen || !HasHintTile()) return;
-            if (FtueFreeHelp) { DoHint(); return; }
-            WithAd(AdPlacement.Hint, DoHint);
+            if (_state != State.Playing || _busy || CardOpen || !HasHintTile()) return;
+            if (FtueFreeHelp) { if (_hintsLeft > 0) DoHint("free"); return; }
+            if (!BankHints) { if (_hintsLeft > 0) WithAd(AdPlacement.Hint, () => DoHint("ad")); return; }
+            if (HintBank.Spend()) { DoHint("bank"); return; }
+            if (!AdHintLeft) return;
+            WithAd(AdPlacement.Hint, () => { _adHints++; DoHint("ad"); });
         }
 
         bool HasHintTile()
@@ -1145,9 +1171,9 @@ namespace CircuitCube.Game
             return false;
         }
 
-        void DoHint()
+        void DoHint(string source)
         {
-            if (_state != State.Playing || _hintsLeft <= 0) return;
+            if (_state != State.Playing || !BankHints && _hintsLeft <= 0) return;
             var candidates = new List<int>();
             var visibleFirst = new List<int>();
             Vector3 toCam = (Cam.transform.position - _board.transform.position).normalized;
@@ -1165,10 +1191,11 @@ namespace CircuitCube.Game
             int turns = Circuit.TapsToSolve(tile);
             tile.Rot += turns;
             tile.Locked = true;
-            _hintsLeft--;
+            if (!BankHints) _hintsLeft--;
             _hintsUsed++;
             GameAudio.Play(Sfx.Hint);
-            if (!InFtue) GameAnalytics.Log("hint_used", ("shape", GameData.Group(_group).id), ("level", _level.Number), ("left", _hintsLeft));
+            if (!InFtue) GameAnalytics.Log("hint_used", ("shape", GameData.Group(_group).id), ("level", _level.Number),
+                ("left", BankHints ? HintBank.Count : _hintsLeft), ("source", source));
             _board.AnimateRotation(pick, turns, 0.3f);
             bool solved = _board.Refresh();
             LessonHinted();
@@ -1211,7 +1238,11 @@ namespace CircuitCube.Game
             var wasOpen = new bool[GameData.GroupCount];
             for (int g = 0; g < wasOpen.Length; g++) wasOpen[g] = CubeSave.GroupOpen(g);
             bool real = !_cheat && !InFtue;
+            // a level won at Expert for the first time counts towards a free hint
+            bool firstExpert = real && LevelScore.IsExpert(points) && !LevelScore.IsExpert(CubeSave.Points(_group, _level.Number));
             if (real) { CubeSave.Complete(_group, _level.Number, points); CloudSave.MarkDirty(); }
+            bool earnedHint = firstExpert && HintBank.AddExpert();
+            if (earnedHint) GameAnalytics.Log("hint_earned", ("bank", HintBank.Count));
             if (real) SubmitExpertWin(points);
             if (real && MixFormula(_level.Colors) != null) CubeSave.MixWins++;
             int newGroup = -1;
@@ -1259,7 +1290,10 @@ namespace CircuitCube.Game
                 r.Stars.gameObject.SetActive(!expert);
                 if (!word && UI.Fx != null && UI.Fx.Word != null) UI.Fx.Word.gameObject.SetActive(false);
                 // the stars say how well it went; the points and hint rule stay behind the scenes
-                r.Body.text = unlocksNext ? Loc.F("New shape unlocked: {0}!", Loc.T(GameData.Group(newGroup).name)) : "";
+                string body = unlocksNext ? Loc.F("New shape unlocked: {0}!", Loc.T(GameData.Group(newGroup).name)) : "";
+                string hintNote = earnedHint ? Loc.T("+1 hint for your Expert wins!")
+                    : firstExpert && HintBank.Credit < HintBank.PerHint ? Loc.F("Expert {0} / {1} towards a free hint", HintBank.Credit, HintBank.PerHint) : "";
+                r.Body.text = body.Length > 0 && hintNote.Length > 0 ? body + "\n" + hintNote : body + hintNote;
                 // stars already in the air fill the row as they land; without them the row fills at once
                 if (_starsInFlight == 0 && !expert) r.Stars.SetPoints(points);
                 r.PrimaryLabel.text = Loc.T("Next level");
