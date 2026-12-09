@@ -55,6 +55,7 @@ namespace CircuitCube.EditorTools
             Ui130Ftue();
             Ui140Score();
             BuildRanks();
+            ShapeTrialUi();
             FitLabels();
             Debug.Log("[CircuitCube] UI V2 built.");
         }

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace CircuitCube.Game
 {
-    public enum AdPlacement { Hint, Undo }
+    public enum AdPlacement { Hint, Undo, Trial }
 
     /// <summary>
     /// AdMob rewarded ads in front of a hint or an undo, with Google's consent form (UMP) first.
@@ -22,7 +22,7 @@ namespace CircuitCube.Game
         /// <summary>An ad is on screen.</summary>
         public static bool Showing { get; private set; }
 
-        static readonly AdPlacement[] Placements = { AdPlacement.Hint, AdPlacement.Undo };
+        static readonly AdPlacement[] Placements = { AdPlacement.Hint, AdPlacement.Undo, AdPlacement.Trial };
         static readonly Dictionary<AdPlacement, RewardedAd> Loaded = new Dictionary<AdPlacement, RewardedAd>();
         static readonly Dictionary<AdPlacement, bool> Loading = new Dictionary<AdPlacement, bool>();
         static readonly Dictionary<AdPlacement, float> RetryAt = new Dictionary<AdPlacement, float>();
@@ -179,7 +179,7 @@ namespace CircuitCube.Game
         /// </summary>
         public static void Show(AdPlacement placement, Action granted, Action declined)
         {
-            string name = placement == AdPlacement.Hint ? "hint" : "undo";
+            string name = placement == AdPlacement.Hint ? "hint" : placement == AdPlacement.Undo ? "undo" : "trial";
             Loaded.TryGetValue(placement, out var ad);
             bool off = !AdsGate.On;   // switched off in the content manifest, for everyone or for this device (closed test)
             if (off || SkipAds || ad == null || !ad.CanShowAd())

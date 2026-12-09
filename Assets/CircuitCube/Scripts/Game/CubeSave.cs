@@ -46,6 +46,8 @@ namespace CircuitCube.Game
         public int hintBank = -1;
         /// <summary>First-time Expert wins counted towards the next hint.</summary>
         public int expertCredit;
+        /// <summary>Shape trials started (a rewarded ad watched): shape id and trial levels won in it.</summary>
+        public List<GroupSeen> trials = new List<GroupSeen>();
         public List<string> seenShapes = new List<string>();
         public List<GroupSeen> seenLevels = new List<GroupSeen>();   // level count of each group the player last saw
     }
@@ -376,6 +378,23 @@ namespace CircuitCube.Game
             }
         }
         public static int ExpertCredit => Mathf.Max(0, Profile.expertCredit);
+
+        /// <summary>Trial levels won in a shape, or -1 when its trial was never started.</summary>
+        public static int TrialWon(int group)
+        {
+            string id = GameData.GroupId(group);
+            var e = Profile.trials?.Find(x => x.id == id);
+            return e != null ? e.levels : -1;
+        }
+        public static void SetTrialWon(int group, int won)
+        {
+            if (Profile.trials == null) Profile.trials = new List<GroupSeen>();
+            string id = GameData.GroupId(group);
+            var e = Profile.trials.Find(x => x.id == id);
+            if (e == null) Profile.trials.Add(e = new GroupSeen { id = id });
+            e.levels = Mathf.Max(0, won);
+            SaveProfile();
+        }
         public static void SetHintBank(int bank, int credit)
         {
             Profile.hintBank = Mathf.Max(0, bank);

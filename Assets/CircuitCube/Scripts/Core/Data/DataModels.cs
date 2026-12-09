@@ -50,6 +50,9 @@ namespace CircuitCube.Core
         // wins add one up to hintMax; with none left a rewarded ad gives one, hintAdsPerLevel times a level.
         // hintsPerLevel now only limits the tutorial levels
         public int hintStart = 3, hintMax = 10, expertsPerHint = 10, hintAdsPerLevel = 1;
+        // shape trial (ShapeTrial): after trialAfterLevels levels beaten in the shape before it, one rewarded ad lets the
+        // player play the first trialLevels levels of the next locked shape, once; wins there count for nothing. 0 = off
+        public int trialLevels = 3, trialAfterLevels = 10;
         // each undo costs a rewarded ad; a level allows this many
         public int undosPerLevel = 5;
         // 1 = a hint or an undo plays a rewarded ad first; 0 = free for everyone (closed test);

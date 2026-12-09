@@ -122,8 +122,8 @@ namespace CircuitCube.Game
                 if (_state != State.Playing || _busy || CardOpen) return;
                 if (InFtue) { StartFtueLevel(_ftue, false); return; }
                 if (_weeklySlot > 0) { StartWeekly(_group, _weeklySlot); return; }
-                LogRestart();
-                StartLevel(_group, _level.Number);
+                if (!InTrial) LogRestart();
+                ReplayLevel();
             });
             hud.HintButton.onClick.AddListener(UseHint);
             hud.UndoButton.onClick.AddListener(Undo);
@@ -135,7 +135,7 @@ namespace CircuitCube.Game
 
             var r = UI.Result;
             r.Primary.onClick.AddListener(NextLevel);
-            r.SecondaryA.onClick.AddListener(() => { if (InFtue) StartFtueLevel(_ftue, false); else StartLevel(_group, _level.Number); });
+            r.SecondaryA.onClick.AddListener(() => { if (InFtue) StartFtueLevel(_ftue, false); else ReplayLevel(); });
             r.SecondaryB.onClick.AddListener(ShowHome);
             UI.Tip.Primary.onClick.AddListener(CloseTip);
 
@@ -152,7 +152,7 @@ namespace CircuitCube.Game
             var st = UI.Settings;
             st.Close.onClick.AddListener(CloseSettings);
             st.Resume.onClick.AddListener(CloseSettings);
-            st.Restart.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); if (InFtue) StartFtueLevel(_ftue, false); else if (_weeklySlot > 0) StartWeekly(_group, _weeklySlot); else { LogRestart(); StartLevel(_group, _level.Number); } });
+            st.Restart.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); if (InFtue) StartFtueLevel(_ftue, false); else if (_weeklySlot > 0) StartWeekly(_group, _weeklySlot); else { if (!InTrial) LogRestart(); ReplayLevel(); } });
             st.Home.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); SaveInProgress(); ShowHome(); });
             st.ThemePicked += SetTheme;
             st.ZoomButtonsChanged += UpdateZoomPanel;
@@ -428,7 +428,7 @@ namespace CircuitCube.Game
             h.GroupFill.anchorMax = new Vector2(info.endless ? 1f : Mathf.Clamp01(CubeSave.Beaten(g) / (float)total), h.GroupFill.anchorMax.y);
             var icon = GroupIcon(g);
             if (icon != null) h.GroupIcon.sprite = icon;
-            bool anyNew = false;
+            bool anyNew = ShapeTrial.Waiting();   // a shape trial to take or finish also lights the dot
             for (int i = 0; i < GameData.GroupCount; i++) anyNew |= CubeSave.HasNewLevels(i);
             if (h.ShapesBadge != null) h.ShapesBadge.SetActive(anyNew);
             FillHomeRanks();
@@ -463,6 +463,7 @@ namespace CircuitCube.Game
                 else card.Set(IconIndex(g), Loc.T(info.name), Loc.T(info.blurb), open, info.endless ? CubeSave.Beaten(g) : Mathf.Min(CubeSave.Beaten(g), total),
                     total, info.endless, hint, () => ShowLevels(group));
                 card.SetNew(CubeSave.HasNewLevels(g));
+                SetTrialCard(card, g);
             }
             HideRest(s.List, next);
         }
@@ -597,7 +598,7 @@ namespace CircuitCube.Game
             {
                 case State.Weekly: ShowHome(); break;
                 case State.Playing: if (!_busy) OpenSettings(true); break;
-                case State.Won: if (_weeklySlot > 0) ShowWeekly(_weekGroup); else ShowLevels(_group); break;
+                case State.Won: if (_weeklySlot > 0) ShowWeekly(_weekGroup); else if (InTrial) ShowShapes(); else ShowLevels(_group); break;
                 case State.Levels: ShowShapes(); break;
                 case State.Shapes: ShowHome(); break;
                 default: Application.Quit(); break;
@@ -607,6 +608,7 @@ namespace CircuitCube.Game
         void NextLevel()
         {
             if (InFtue) { CloseCards(); ClearNotes(); FtueNext(); return; }
+            if (InTrial) { TrialNext(); return; }
             if (_unlockedGroup >= 0)
             {
                 // offer the new shape first; "Later" comes back here with the offer cleared
@@ -637,9 +639,11 @@ namespace CircuitCube.Game
         void StartLevel(int group, int number) => StartLevel(group, number, false);
 
         /// <param name="cheat">Debug menu: play any level of any group without unlocking it first.</param>
-        void StartLevel(int group, int number, bool cheat)
+        /// <param name="trial">A shape trial level (ShapeTrial): played like a cheat level (nothing saved), its own analytics.</param>
+        void StartLevel(int group, int number, bool cheat, bool trial = false)
         {
             QuitAttempt();
+            _trialGroup = trial ? group : -1;
             int max = GameData.MaxLevel(group);
             if (cheat) number = Mathf.Clamp(number, 1, max);
             else
@@ -648,7 +652,7 @@ namespace CircuitCube.Game
                 number = Mathf.Clamp(Mathf.Min(number, CubeSave.Unlocked(group)), 1, max);
             }
             _group = group;
-            CubeSave.CurrentGroup = group;
+            if (!trial) CubeSave.CurrentGroup = group;   // a trial keeps Home on the player's own shape
             _tw.Clear();
             _ftue = 0;
             _weeklySlot = 0;
@@ -680,7 +684,7 @@ namespace CircuitCube.Game
             if (!cheat) RestoreInProgress();
             CrashReports.SetLevel(GameData.Group(group).id, number);
             _zoomLogged = false;
-            GameAnalytics.Log("level_start", LevelParams(("resumed", _moves > 0)));
+            if (!trial) GameAnalytics.Log("level_start", LevelParams(("resumed", _moves > 0)));
             if (!cheat) _attempt.Begin(GameData.Group(group).id, number, GameData.SerialAt(group, number), GameData.RevAt(group, number), ContentVersion);
             _busy = false;
             _state = State.Playing;
@@ -692,7 +696,7 @@ namespace CircuitCube.Game
 
             var hud = UI.Hud;
             hud.Show();
-            hud.Title.text = Loc.Upper(Loc.T(GameData.Group(group).name)) + "  " + number;
+            hud.Title.text = HudTitle();
             hud.Tip.text = (group == 0 && number <= 3) || !CubeSave.SeenHowTo ? Loc.T("Drag to turn the shape  ·  Tap a tile to rotate it") : "";
             // the first levels with mixed colours spell the mixes out
             string mixes = CubeSave.MixWins < MixFormulaWins ? MixFormula(_level.Colors) : null;
@@ -1244,6 +1248,7 @@ namespace CircuitCube.Game
             bool earnedHint = firstExpert && HintBank.AddExpert();
             if (earnedHint) GameAnalytics.Log("hint_earned", ("bank", HintBank.Count));
             if (real) SubmitExpertWin(points);
+            if (InTrial) TrialWon();
             if (real && MixFormula(_level.Colors) != null) CubeSave.MixWins++;
             int newGroup = -1;
             for (int g = 0; g < wasOpen.Length && newGroup < 0; g++) if (!wasOpen[g] && CubeSave.GroupOpen(g)) newGroup = g;
@@ -1293,6 +1298,7 @@ namespace CircuitCube.Game
                 string body = unlocksNext ? Loc.F("New shape unlocked: {0}!", Loc.T(GameData.Group(newGroup).name)) : "";
                 string hintNote = earnedHint ? Loc.T("+1 hint for your Expert wins!")
                     : firstExpert && HintBank.Credit < HintBank.PerHint ? Loc.F("Expert {0} / {1} towards a free hint", HintBank.Credit, HintBank.PerHint) : "";
+                if (hintNote.Length == 0) hintNote = real ? TrialNudge() : TrialResultNote();
                 r.Body.text = body.Length > 0 && hintNote.Length > 0 ? body + "\n" + hintNote : body + hintNote;
                 // stars already in the air fill the row as they land; without them the row fills at once
                 if (_starsInFlight == 0 && !expert) r.Stars.SetPoints(points);

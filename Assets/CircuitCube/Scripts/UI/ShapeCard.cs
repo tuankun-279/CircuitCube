@@ -24,7 +24,28 @@ namespace CircuitCube.UI
         [Tooltip("\"New levels\" pill, shown when levels were added since the player last opened the group.")]
         public GameObject NewBadge;
 
+        [Tooltip("Locked card: the button that starts or continues the shape trial (in place of the blurb).")]
+        public Button TrialButton;
+        public TMP_Text TrialLabel;
+
         public void SetNew(bool on) { if (NewBadge != null) NewBadge.SetActive(on); }
+
+        /// <summary>
+        /// The shape trial on a locked card: <paramref name="button"/> shows the trial button with that text in place of
+        /// the blurb; otherwise <paramref name="note"/>, when given, replaces the blurb (what to do to unlock the trial).
+        /// </summary>
+        public void SetTrial(string button, string note, Action onTap)
+        {
+            bool on = !string.IsNullOrEmpty(button) && TrialButton != null;
+            if (TrialButton != null)
+            {
+                TrialButton.gameObject.SetActive(on);
+                TrialButton.onClick.RemoveAllListeners();
+                if (on) { TrialLabel.text = button; TrialButton.onClick.AddListener(() => onTap?.Invoke()); }
+            }
+            Blurb.gameObject.SetActive(!on);
+            if (!on && !string.IsNullOrEmpty(note)) Blurb.text = note;
+        }
 
         /// <summary>The V2 group icon for a group's icon id, in the current theme.</summary>
         public Sprite IconFor(string id)

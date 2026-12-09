@@ -517,6 +517,7 @@ namespace CircuitCube.Game
 
         string HudTitle() => _weeklySlot > 0
             ? Loc.T("WEEKLY") + "  ·  " + Loc.Upper(Loc.T(GameData.Group(_group).name)) + "  " + _weeklySlot
+            : InTrial ? Loc.Upper(Loc.T(GameData.Group(_group).name)) + " · " + Loc.F("TRY {0}/{1}", _level.Number, ShapeTrial.Levels)
             : Loc.Upper(Loc.T(GameData.Group(_group).name)) + "  " + _level.Number;
 
         /// <summary>Play a level of the week: no hints, no undo, the clock and the moves are the score.</summary>

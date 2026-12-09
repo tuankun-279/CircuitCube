@@ -22,22 +22,27 @@ namespace CircuitCube.Game
         [Header("Android rewarded ad units")]
         public string AndroidHint = "";
         public string AndroidUndo = "";
+        [Tooltip("Shape trial (play the next shape early). Empty: the hint unit is used.")]
+        public string AndroidTrial = "";
 
         [Header("iOS rewarded ad units")]
         public string IosHint = "";
         public string IosUndo = "";
+        public string IosTrial = "";
 
         public string UnitFor(AdPlacement placement)
         {
 #if UNITY_IOS
-            string real = placement == AdPlacement.Hint ? IosHint : IosUndo;
+            string real = placement == AdPlacement.Hint ? IosHint : placement == AdPlacement.Undo ? IosUndo : Or(IosTrial, IosHint);
             string test = TestRewardedIos;
 #else
-            string real = placement == AdPlacement.Hint ? AndroidHint : AndroidUndo;
+            string real = placement == AdPlacement.Hint ? AndroidHint : placement == AdPlacement.Undo ? AndroidUndo : Or(AndroidTrial, AndroidHint);
             string test = TestRewardedAndroid;
 #endif
             return UseTestAds || string.IsNullOrEmpty(real) ? test : real;
         }
+
+        static string Or(string a, string b) => string.IsNullOrEmpty(a) ? b : a;
 
         public static AdsConfig Load()
         {
