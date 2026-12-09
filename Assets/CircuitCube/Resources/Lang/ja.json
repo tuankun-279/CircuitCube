@@ -1,0 +1,1063 @@
+{
+ "code": "ja",
+ "name": "日本語",
+ "rev": 1,
+ "items": [
+  {
+   "k": "Level complete",
+   "v": "レベルクリア"
+  },
+  {
+   "k": "Level {0} / {1}",
+   "v": "レベル {0} / {1}"
+  },
+  {
+   "k": "Level {0}",
+   "v": "レベル {0}"
+  },
+  {
+   "k": "LEVEL {0}",
+   "v": "レベル {0}"
+  },
+  {
+   "k": "Now turn the tiles until every lamp lights up",
+   "v": "タイルを回して、すべてのランプを点けましょう"
+  },
+  {
+   "k": "Drag to spin the shape and see its other sides",
+   "v": "ドラッグで形を回して、ほかの面を見よう"
+  },
+  {
+   "k": "Stuck? Tap the bulb for a free hint",
+   "v": "困ったら、電球をタップで無料ヒント"
+  },
+  {
+   "k": "Each lamp needs power of its own colour. This one needs {0}...",
+   "v": "ランプは同じ色の電気で点きます。これは{0}が必要です..."
+  },
+  {
+   "k": "...and this one needs {0}. Join each lamp to a source of its colour",
+   "v": "...こっちは{0}が必要です。各ランプを同じ色の電源につなごう"
+  },
+  {
+   "k": "Colours mix! This is {0} power...",
+   "v": "色は混ざります！これは{0}の電気..."
+  },
+  {
+   "k": "...and this is {0} power",
+   "v": "...そしてこれが{0}の電気"
+  },
+  {
+   "k": "A {0} lamp needs both on the same wire",
+   "v": "{0}のランプは、両方を同じ線に通すと点きます"
+  },
+  {
+   "k": "This is a power source",
+   "v": "これは電源です"
+  },
+  {
+   "k": "Turn the tiles so the wires carry its power to every lamp",
+   "v": "タイルを回して、線でどのランプにも電気を届けよう"
+  },
+  {
+   "k": "A lamp is lit! Light every lamp to finish the level",
+   "v": "ランプが点いた！すべて点けるとクリアです"
+  },
+  {
+   "k": "Drag to spin the shape and find the other tiles",
+   "v": "ドラッグで形を回して、ほかのタイルを探そう"
+  },
+  {
+   "k": "Keep turning tiles until every lamp lights up",
+   "v": "すべてのランプが点くまでタイルを回そう"
+  },
+  {
+   "k": "Tap this tile to turn it",
+   "v": "このタイルをタップして回そう"
+  },
+  {
+   "k": "Red",
+   "v": "赤"
+  },
+  {
+   "k": "Blue",
+   "v": "青"
+  },
+  {
+   "k": "Yellow",
+   "v": "黄"
+  },
+  {
+   "k": "Purple",
+   "v": "紫"
+  },
+  {
+   "k": "Orange",
+   "v": "オレンジ"
+  },
+  {
+   "k": "Green",
+   "v": "緑"
+  },
+  {
+   "k": "White",
+   "v": "白"
+  },
+  {
+   "k": "None",
+   "v": "なし"
+  },
+  {
+   "k": "Loading levels...",
+   "v": "レベルを読み込み中..."
+  },
+  {
+   "k": "Update ready",
+   "v": "アップデート準備完了"
+  },
+  {
+   "k": "A new version of Circuit Cube has been downloaded. Restart now to finish updating; your progress is kept.",
+   "v": "Circuit Cube の新しいバージョンをダウンロードしました。今すぐ再起動すると更新が完了します。進行状況は引き継がれます。"
+  },
+  {
+   "k": "Restart",
+   "v": "再起動"
+  },
+  {
+   "k": "Play",
+   "v": "プレイ"
+  },
+  {
+   "k": "Restart now",
+   "v": "今すぐ再起動"
+  },
+  {
+   "k": "Beat level {0} of {1}",
+   "v": "{1}のレベル{0}をクリア"
+  },
+  {
+   "k": "Collect {0} stars ({1} / {0})",
+   "v": "星を{0}個集めよう ({1} / {0})"
+  },
+  {
+   "k": "{0} of them in {1} ({2} / {0})",
+   "v": "うち{0}個は{1}で ({2} / {0})"
+  },
+  {
+   "k": "or beat level {0} of {1}",
+   "v": "またはレベル {0} / {1} をクリア"
+  },
+  {
+   "k": "NEW SHAPE UNLOCKED",
+   "v": "新しい形が解放されました"
+  },
+  {
+   "k": "More levels need the internet",
+   "v": "続きのレベルにはネットが必要です"
+  },
+  {
+   "k": "Levels arrive ten at a time. Connect to the internet and open the game again to unlock the next ones.",
+   "v": "レベルは10個ずつ届きます。インターネットに接続してゲームを開き直すと、次のレベルが解放されます。"
+  },
+  {
+   "k": "OK",
+   "v": "OK"
+  },
+  {
+   "k": "Drag to turn the shape  ·  Tap a tile to rotate it",
+   "v": "ドラッグで形を回す  ·  タップでタイルを回す"
+  },
+  {
+   "k": "New shape: {0}",
+   "v": "新しい形：{0}"
+  },
+  {
+   "k": "The rules are the same: turn tiles until every lamp gets exactly its colour.",
+   "v": "ルールは同じです。すべてのランプが自分の色の電気を受けるまで、タイルを回しましょう。"
+  },
+  {
+   "k": "Let's go",
+   "v": "始めよう"
+  },
+  {
+   "k": "Colours mix!",
+   "v": "色が混ざる！"
+  },
+  {
+   "k": "When two power sources share one wire, their colours combine.\n\nRed + Blue = Purple\nRed + Yellow = Orange\nBlue + Yellow = Green\n\nA lamp lights only when it gets exactly its colour.",
+   "v": "2つの電源が同じ線を通ると、色が混ざります。\n\n赤 + 青 = 紫\n赤 + 黄 = オレンジ\n青 + 黄 = 緑\n\nランプは、ぴったり自分の色の電気を受けたときだけ点きます。"
+  },
+  {
+   "k": "Got it",
+   "v": "わかった"
+  },
+  {
+   "k": "New levels are here",
+   "v": "新しいレベルが届きました"
+  },
+  {
+   "k": "Fresh levels just arrived while you were playing. Your progress and stars are kept.",
+   "v": "プレイ中に新しいレベルが届きました。進行状況と星はそのままです。"
+  },
+  {
+   "k": "Nice",
+   "v": "いいね"
+  },
+  {
+   "k": "Update to play more",
+   "v": "更新して続きをプレイ"
+  },
+  {
+   "k": "New levels are out, and they need the latest version of Circuit Cube. Update the game to play them.",
+   "v": "新しいレベルが登場しました。遊ぶには Circuit Cube の最新バージョンが必要です。ゲームを更新してください。"
+  },
+  {
+   "k": "Update",
+   "v": "更新"
+  },
+  {
+   "k": "MOVES",
+   "v": "手数"
+  },
+  {
+   "k": "PAR",
+   "v": "基準"
+  },
+  {
+   "k": "lamps lit",
+   "v": "点灯中のランプ"
+  },
+  {
+   "k": "How to play",
+   "v": "遊び方"
+  },
+  {
+   "k": "Drag to turn the shape. Tap a tile to rotate it.\n\nConnect every lamp to a power source of its colour. When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\nSolve it with as few wasted moves as you can for three stars.",
+   "v": "ドラッグで形を回します。タイルをタップすると、そのタイルが回ります。\n\nすべてのランプを同じ色の電源につなぎましょう。2つの電源が同じ線を通ると色が混ざります：赤 + 青 = 紫、赤 + 黄 = オレンジ、青 + 黄 = 緑。\n\nむだな手を減らしてクリアすると、星3つです。"
+  },
+  {
+   "k": "A hint turns one tile the right way. Each level has {0}",
+   "v": "ヒントは、タイル1枚を正しい向きに回します。各レベルで{0}回使えます"
+  },
+  {
+   "k": "New shape unlocked: {0}!",
+   "v": "新しい形が解放されました：{0}！"
+  },
+  {
+   "k": "Next level",
+   "v": "次のレベル"
+  },
+  {
+   "k": "Version {0} ({1})",
+   "v": "バージョン {0} ({1})"
+  },
+  {
+   "k": "Version {0}",
+   "v": "バージョン {0}"
+  },
+  {
+   "k": "Paused",
+   "v": "一時停止"
+  },
+  {
+   "k": "Settings",
+   "v": "設定"
+  },
+  {
+   "k": "{0} beaten",
+   "v": "{0} クリア"
+  },
+  {
+   "k": "star",
+   "v": "星"
+  },
+  {
+   "k": "stars",
+   "v": "星"
+  },
+  {
+   "k": "Shapes",
+   "v": "形"
+  },
+  {
+   "k": "Sound",
+   "v": "サウンド"
+  },
+  {
+   "k": "Undo",
+   "v": "元に戻す"
+  },
+  {
+   "k": "Zoom out",
+   "v": "縮小"
+  },
+  {
+   "k": "Replay",
+   "v": "もう一度"
+  },
+  {
+   "k": "Home",
+   "v": "ホーム"
+  },
+  {
+   "k": "Connect the light",
+   "v": "光をつなごう"
+  },
+  {
+   "k": "Music",
+   "v": "音楽"
+  },
+  {
+   "k": "<u>Privacy options</u>",
+   "v": "<u>プライバシー設定</u>"
+  },
+  {
+   "k": "THEME",
+   "v": "テーマ"
+  },
+  {
+   "k": "Vibration",
+   "v": "振動"
+  },
+  {
+   "k": "Moves",
+   "v": "手数"
+  },
+  {
+   "k": "Levels",
+   "v": "レベル"
+  },
+  {
+   "k": "Skip",
+   "v": "スキップ"
+  },
+  {
+   "k": "Resume",
+   "v": "再開"
+  },
+  {
+   "k": "Progress",
+   "v": "進行状況"
+  },
+  {
+   "k": "Play now",
+   "v": "今すぐプレイ"
+  },
+  {
+   "k": "Light",
+   "v": "ライト"
+  },
+  {
+   "k": "System",
+   "v": "システム"
+  },
+  {
+   "k": "Dark",
+   "v": "ダーク"
+  },
+  {
+   "k": "Par",
+   "v": "基準"
+  },
+  {
+   "k": "<sprite name=\"clock\" tint=1> Time",
+   "v": "<sprite name=\"clock\" tint=1> タイム"
+  },
+  {
+   "k": "Tip",
+   "v": "ヒント"
+  },
+  {
+   "k": "Later",
+   "v": "あとで"
+  },
+  {
+   "k": "Lamps",
+   "v": "ランプ"
+  },
+  {
+   "k": "EXPERT",
+   "v": "エキスパート"
+  },
+  {
+   "k": "LANGUAGE",
+   "v": "言語"
+  },
+  {
+   "k": "Language",
+   "v": "言語"
+  },
+  {
+   "k": "Moonbase",
+   "v": "ムーンベース"
+  },
+  {
+   "k": "Pyramid",
+   "v": "ピラミッド"
+  },
+  {
+   "k": "Star Gem",
+   "v": "スタージェム"
+  },
+  {
+   "k": "Planet",
+   "v": "プラネット"
+  },
+  {
+   "k": "Galaxy",
+   "v": "ギャラクシー"
+  },
+  {
+   "k": "Nebula",
+   "v": "ネビュラ"
+  },
+  {
+   "k": "Six square faces. Wires wrap over every edge of the base.",
+   "v": "6つの正方形の面。線は基地のすべての辺をまたぎます。"
+  },
+  {
+   "k": "Four triangle faces. One tap turns a tile a third of a turn.",
+   "v": "4つの三角形の面。1タップでタイルが3分の1回転します。"
+  },
+  {
+   "k": "Eight triangle faces, four meeting at every point.",
+   "v": "8つの三角形の面。各頂点に4つの面が集まります。"
+  },
+  {
+   "k": "A world of pentagons and hexagons. Six ways out of most tiles.",
+   "v": "五角形と六角形の世界。ほとんどのタイルに6つの出口があります。"
+  },
+  {
+   "k": "Twelve pentagon faces, cut finer and finer, up to 132 tiles.",
+   "v": "12個の五角形の面を細かく分割。最大132枚のタイル。"
+  },
+  {
+   "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
+   "v": "ステーション、タワー、誰も見たことのない形。毎レベル新しい形が登場し、終わりはありません。"
+  },
+  {
+   "k": "Brilliant!",
+   "v": "すばらしい！"
+  },
+  {
+   "k": "Flawless!",
+   "v": "完璧！"
+  },
+  {
+   "k": "Genius!",
+   "v": "天才！"
+  },
+  {
+   "k": "Unstoppable!",
+   "v": "止まらない！"
+  },
+  {
+   "k": "Legendary!",
+   "v": "伝説級！"
+  },
+  {
+   "k": "On fire!",
+   "v": "絶好調！"
+  },
+  {
+   "k": "Shining!",
+   "v": "輝いてる！"
+  },
+  {
+   "k": "Amazing!",
+   "v": "すごい！"
+  },
+  {
+   "k": "Great run!",
+   "v": "いい流れ！"
+  },
+  {
+   "k": "Great job!",
+   "v": "お見事！"
+  },
+  {
+   "k": "Well played!",
+   "v": "ナイスプレイ！"
+  },
+  {
+   "k": "Smooth!",
+   "v": "スムーズ！"
+  },
+  {
+   "k": "Well done!",
+   "v": "よくできました！"
+  },
+  {
+   "k": "Good job!",
+   "v": "いいね！"
+  },
+  {
+   "k": "Keep going!",
+   "v": "その調子！"
+  },
+  {
+   "k": "Take your time, the circuit will click.",
+   "v": "ゆっくりでOK。回路はきっとつながります。"
+  },
+  {
+   "k": "Try one colour at a time.",
+   "v": "色を1つずつ試してみよう。"
+  },
+  {
+   "k": "Spin the shape for a fresh look.",
+   "v": "形を回して、別の角度から見てみよう。"
+  },
+  {
+   "k": "Stuck? A hint lights the way.",
+   "v": "困ったらヒントで道が開けます。"
+  },
+  {
+   "k": "That's it!",
+   "v": "それだ！"
+  },
+  {
+   "k": "Nice!",
+   "v": "ナイス！"
+  },
+  {
+   "k": "Lit!",
+   "v": "点いた！"
+  },
+  {
+   "k": "Almost there!",
+   "v": "あと少し！"
+  },
+  {
+   "k": "Just a few more!",
+   "v": "あとちょっと！"
+  },
+  {
+   "k": "{0} done!",
+   "v": "{0}完了！"
+  },
+  {
+   "k": "Rate Circuit Cube",
+   "v": "Circuit Cube を評価"
+  },
+  {
+   "k": "Welcome to Circuit Cube! I'm {0}. Let me show you how to play!",
+   "v": "Circuit Cube へようこそ！私は{0}です。遊び方を教えますね！"
+  },
+  {
+   "k": "Tap to continue",
+   "v": "タップして続ける"
+  },
+  {
+   "k": "Tap to continue ›",
+   "v": "次へ ›"
+  },
+  {
+   "k": "Skip tutorial",
+   "v": "チュートリアルをスキップ"
+  },
+  {
+   "k": "TUTORIAL {0} / {1}",
+   "v": "チュートリアル {0} / {1}"
+  },
+  {
+   "k": "TUTORIAL · {0} / {1}",
+   "v": "チュートリアル · {0} / {1}"
+  },
+  {
+   "k": "This is a <b>power source</b>.",
+   "v": "これは<b>電源</b>です。"
+  },
+  {
+   "k": "This is a <b>lamp</b>. Connect power to it to light it up!",
+   "v": "これは<b>ランプ</b>です。電気をつないで点けましょう！"
+  },
+  {
+   "k": "Tap this tile to <b>turn</b> it.",
+   "v": "このタイルをタップして<b>回し</b>ましょう。"
+  },
+  {
+   "k": "Great! The lamp is on. You win!",
+   "v": "やった！ランプが点きました。クリアです！"
+  },
+  {
+   "k": "This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!",
+   "v": "このバーは、色ごとの<b>点灯したランプの数</b>を表します。青は1/2です！"
+  },
+  {
+   "k": "Turn this tile to send power <b>to the side</b>.",
+   "v": "このタイルを回して、電気を<b>横の面</b>へ送りましょう。"
+  },
+  {
+   "k": "The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.",
+   "v": "最後のランプは横の面にあります。<b>画面をドラッグ</b>して形を回しましょう。"
+  },
+  {
+   "k": "Now you can see it! Tap this tile.",
+   "v": "見えましたね！このタイルをタップ。"
+  },
+  {
+   "k": "Blue 2/2! <b>Light every lamp</b> to win.",
+   "v": "青 2/2！<b>すべてのランプを点ける</b>とクリアです。"
+  },
+  {
+   "k": "Turned the wrong one? Press <b>Undo</b> to put it back.",
+   "v": "間違えて回した？<b>元に戻す</b>を押せば戻せます。"
+  },
+  {
+   "k": "Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.",
+   "v": "困ったら<b>電球</b>をタップ。タイル1枚を正しい向きに回してあげます。"
+  },
+  {
+   "k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
+   "v": "「元に戻す」とヒントは<b>手数に数えません</b>。ただし、使うとエキスパートにはなれません！"
+  },
+  {
+   "k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
+   "v": "1手1手が大事です。<b>星3つ</b>には、各タイルを必要な分だけ回しましょう。"
+  },
+  {
+   "k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
+   "v": "むだな手なし、「元に戻す」もヒントも使わない。あなたは<b>エキスパート</b>です！"
+  },
+  {
+   "k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
+   "v": "ランプは<b>同じ色</b>の電気でだけ点きます。赤の電気が赤いランプを点けました。"
+  },
+  {
+   "k": "The Blue lamp needs Blue power. Turn this tile!",
+   "v": "青いランプには青の電気が必要です。このタイルを回して！"
+  },
+  {
+   "k": "Each colour has <b>its own counter</b> on the lamp bar.",
+   "v": "ランプバーには、色ごとに<b>専用のカウンター</b>があります。"
+  },
+  {
+   "k": "Colours can <b>mix</b>! This is Red power…",
+   "v": "色は<b>混ざります</b>！これは赤の電気…"
+  },
+  {
+   "k": "…and this is Blue power.",
+   "v": "…そしてこれが青の電気です。"
+  },
+  {
+   "k": "The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.",
+   "v": "<b>紫</b>のランプには両方が必要です。このタイルを回して1本の線にまとめましょう：赤 + 青 = 紫。"
+  },
+  {
+   "k": "The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!",
+   "v": "混ぜ方は<b>いつもランプバーに表示</b>されます。忘れたらここを見てね！"
+  },
+  {
+   "k": "TUTORIAL COMPLETE · {0} / {0}",
+   "v": "チュートリアル完了 · {0} / {0}"
+  },
+  {
+   "k": "Ready to play?",
+   "v": "準備はいい？"
+  },
+  {
+   "k": "Moonbase is waiting for you to light it up!",
+   "v": "ムーンベースがあなたの点灯を待っています！"
+  },
+  {
+   "k": "I'm ready!",
+   "v": "準備OK！"
+  },
+  {
+   "k": "Replay tutorial",
+   "v": "チュートリアルをもう一度"
+  },
+  {
+   "k": "Zoom buttons",
+   "v": "ズームボタン"
+  },
+  {
+   "k": "On an emulator: press + / − or scroll the mouse wheel to zoom",
+   "v": "エミュレーターでは + / − を押すか、マウスホイールでズームできます"
+  },
+  {
+   "k": "Ranks",
+   "v": "ランキング"
+  },
+  {
+   "k": "Weekly Challenge",
+   "v": "ウィークリーチャレンジ"
+  },
+  {
+   "k": "NEW",
+   "v": "新着"
+  },
+  {
+   "k": "Ends in",
+   "v": "終了まで"
+  },
+  {
+   "k": "Solved",
+   "v": "クリア済み"
+  },
+  {
+   "k": "Total rank",
+   "v": "総合順位"
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. Replay as you like, but the clock never resets.",
+   "v": "ヒントも「元に戻す」もなし。手数が少ない順、同じなら速い順で勝ちです。何度でも挑戦できますが、タイマーはリセットされません。"
+  },
+  {
+   "k": "Easy",
+   "v": "かんたん"
+  },
+  {
+   "k": "Medium",
+   "v": "ふつう"
+  },
+  {
+   "k": "Hard",
+   "v": "むずかしい"
+  },
+  {
+   "k": "Leaderboard",
+   "v": "ランキング"
+  },
+  {
+   "k": "Leaderboards",
+   "v": "ランキング"
+  },
+  {
+   "k": "This week",
+   "v": "今週"
+  },
+  {
+   "k": "All-time",
+   "v": "通算"
+  },
+  {
+   "k": "Total",
+   "v": "合計"
+  },
+  {
+   "k": "L1",
+   "v": "L1"
+  },
+  {
+   "k": "L2",
+   "v": "L2"
+  },
+  {
+   "k": "L3",
+   "v": "L3"
+  },
+  {
+   "k": "PLAYER",
+   "v": "プレイヤー"
+  },
+  {
+   "k": "TIME",
+   "v": "タイム"
+  },
+  {
+   "k": "Most Expert levels, then fewest moves, then time. Never resets.",
+   "v": "エキスパート数が多い順、次に手数が少ない順、次にタイム。リセットされません。"
+  },
+  {
+   "k": "Solved!",
+   "v": "クリア！"
+  },
+  {
+   "k": "NEW BEST",
+   "v": "自己ベスト更新"
+  },
+  {
+   "k": "Time",
+   "v": "タイム"
+  },
+  {
+   "k": "Try again",
+   "v": "もう一度"
+  },
+  {
+   "k": "All levels",
+   "v": "全レベル"
+  },
+  {
+   "k": "Your name on the boards",
+   "v": "ランキングに載る名前"
+  },
+  {
+   "k": "Shown next to your scores. Letters, numbers and _ only, up to 20. A #tag is added so names stay unique.",
+   "v": "スコアの横に表示されます。文字・数字・_ のみ、20文字まで。名前が重ならないよう、#タグが付きます。"
+  },
+  {
+   "k": "Name",
+   "v": "名前"
+  },
+  {
+   "k": "Your name",
+   "v": "あなたの名前"
+  },
+  {
+   "k": "Save",
+   "v": "保存"
+  },
+  {
+   "k": "Not now",
+   "v": "今はしない"
+  },
+  {
+   "k": "You",
+   "v": "あなた"
+  },
+  {
+   "k": "Player",
+   "v": "プレイヤー"
+  },
+  {
+   "k": "solve all 3",
+   "v": "3つともクリア"
+  },
+  {
+   "k": "not solved",
+   "v": "未クリア"
+  },
+  {
+   "k": "YOUR {0}",
+   "v": "あなたの{0}"
+  },
+  {
+   "k": "Loading...",
+   "v": "読み込み中..."
+  },
+  {
+   "k": "No weekly challenge right now. A new set comes every week.",
+   "v": "今はウィークリーチャレンジがありません。毎週新しいセットが届きます。"
+  },
+  {
+   "k": "Can't reach the boards right now. Your scores are saved and post when you're back online.",
+   "v": "ランキングに接続できません。スコアは保存され、オンラインに戻ると送信されます。"
+  },
+  {
+   "k": "Offline",
+   "v": "オフライン"
+  },
+  {
+   "k": "offline",
+   "v": "オフライン"
+  },
+  {
+   "k": "No scores yet. Solve this level to be the first!",
+   "v": "まだスコアがありません。このレベルをクリアして一番乗りしよう！"
+  },
+  {
+   "k": "No Expert levels on this board yet.",
+   "v": "このランキングには、まだエキスパートのレベルがありません。"
+  },
+  {
+   "k": "{0} Expert",
+   "v": "エキスパート{0}"
+  },
+  {
+   "k": "of {0} · {1} moves · {2}",
+   "v": "{0}レベル中 · {1}手 · {2}"
+  },
+  {
+   "k": "of {0}",
+   "v": "{0}人中"
+  },
+  {
+   "k": "No Expert levels yet",
+   "v": "エキスパートはまだありません"
+  },
+  {
+   "k": "{0} {1} / {2} solved",
+   "v": "{0} {1} / {2} クリア"
+  },
+  {
+   "k": "ends in {0}",
+   "v": "あと{0}"
+  },
+  {
+   "k": "Week of {0} · new set every {1} {2}",
+   "v": "{0}の週 · 新セットは毎週{1} {2}"
+  },
+  {
+   "k": "Monday",
+   "v": "月曜日"
+  },
+  {
+   "k": "Tuesday",
+   "v": "火曜日"
+  },
+  {
+   "k": "Wednesday",
+   "v": "水曜日"
+  },
+  {
+   "k": "Thursday",
+   "v": "木曜日"
+  },
+  {
+   "k": "Friday",
+   "v": "金曜日"
+  },
+  {
+   "k": "Saturday",
+   "v": "土曜日"
+  },
+  {
+   "k": "Sunday",
+   "v": "日曜日"
+  },
+  {
+   "k": "No weekly challenge right now",
+   "v": "ウィークリーチャレンジはありません"
+  },
+  {
+   "k": "Solve all {0} to get on the {1} total board. Locked shapes join the challenge once you unlock them.",
+   "v": "{0}個すべてをクリアすると、{1}の総合ランキングに載ります。ロック中の形は、解放するとチャレンジに加わります。"
+  },
+  {
+   "k": "{0} moves",
+   "v": "{0}手"
+  },
+  {
+   "k": "Not solved yet",
+   "v": "まだ未クリア"
+  },
+  {
+   "k": "WEEKLY",
+   "v": "ウィークリー"
+  },
+  {
+   "k": "This week's levels are not here yet",
+   "v": "今週のレベルはまだ届いていません"
+  },
+  {
+   "k": "Connect to the internet and open the game again to download them.",
+   "v": "インターネットに接続してゲームを開き直すと、ダウンロードされます。"
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. The clock never resets.",
+   "v": "ヒントも「元に戻す」もなし。手数が少ない順、同じなら速い順で勝ちです。タイマーはリセットされません。"
+  },
+  {
+   "k": "was {0}",
+   "v": "前回 {0}"
+  },
+  {
+   "k": "Saved. Your score posts when you're back online.",
+   "v": "保存しました。オンラインに戻るとスコアが送信されます。"
+  },
+  {
+   "k": "Posting your score...",
+   "v": "スコアを送信中..."
+  },
+  {
+   "k": "of {0} players",
+   "v": "{0}人中"
+  },
+  {
+   "k": "Up {0} places",
+   "v": "{0}ランクアップ"
+  },
+  {
+   "k": "Your rank is kept",
+   "v": "順位は維持されます"
+  },
+  {
+   "k": "Signed in with Google Play Games. Your rank follows you to a new phone.",
+   "v": "Google Play ゲームにログイン中。機種変更しても順位を引き継げます。"
+  },
+  {
+   "k": "Not signed in to Google Play Games: your name and rank stay on this phone.",
+   "v": "Google Play ゲームにログインしていません。名前と順位はこの端末にだけ保存されます。"
+  },
+  {
+   "k": "Name not saved",
+   "v": "名前を保存できませんでした"
+  },
+  {
+   "k": "Can't reach the boards right now. Try again when you're back online.",
+   "v": "ランキングに接続できません。オンラインに戻ってからもう一度お試しください。"
+  },
+  {
+   "k": "Rename",
+   "v": "名前を変更"
+  },
+  {
+   "k": "No renames left",
+   "v": "変更回数がありません"
+  },
+  {
+   "k": "1 free rename left",
+   "v": "無料で変更できるのは残り1回"
+  },
+  {
+   "k": "{0} free renames left",
+   "v": "無料で変更できるのは残り{0}回"
+  },
+  {
+   "k": "You have used your free rename.",
+   "v": "無料の名前変更はすでに使用しました。"
+  },
+  {
+   "k": "That name looks like the game's team. Try another.",
+   "v": "ゲーム運営チームと紛らわしい名前です。別の名前にしてください。"
+  },
+  {
+   "k": "Type a name first.",
+   "v": "先に名前を入力してください。"
+  },
+  {
+   "k": "This name isn't allowed. Try another.",
+   "v": "この名前は使えません。別の名前にしてください。"
+  },
+  {
+   "k": "Choose a new name",
+   "v": "新しい名前を選ぶ"
+  },
+  {
+   "k": "Your name was reset after a report. Pick a new one for the boards.",
+   "v": "通報を受けて名前がリセットされました。ランキング用の新しい名前を選んでください。"
+  },
+  {
+   "k": "By continuing you agree to the <u>Terms</u>",
+   "v": "続行すると<u>利用規約</u>に同意したことになります"
+  },
+  {
+   "k": "Terms",
+   "v": "利用規約"
+  },
+  {
+   "k": "Delete my data",
+   "v": "データを削除"
+  },
+  {
+   "k": "Report this name?",
+   "v": "この名前を通報しますか？"
+  },
+  {
+   "k": "Our team checks every report. A name that breaks the Terms is reset.",
+   "v": "運営チームがすべての通報を確認します。規約に違反する名前はリセットされます。"
+  },
+  {
+   "k": "Report",
+   "v": "通報"
+  },
+  {
+   "k": "Cancel",
+   "v": "キャンセル"
+  },
+  {
+   "k": "Thanks for the report",
+   "v": "通報ありがとうございます"
+  },
+  {
+   "k": "Our team will check this name.",
+   "v": "運営チームがこの名前を確認します。"
+  },
+  {
+   "k": "Report not sent",
+   "v": "通報を送信できませんでした"
+  }
+ ]
+}
