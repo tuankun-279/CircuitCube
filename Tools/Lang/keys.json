@@ -256,6 +256,14 @@
   "vi": "Xem quảng cáo · chơi thử {0} màn"
  },
  {
+  "en": "Try {0} levels",
+  "vi": "Chơi thử {0} màn"
+ },
+ {
+  "en": "New levels",
+  "vi": "Màn mới"
+ },
+ {
   "en": "Continue trial · {0} / {1}",
   "vi": "Chơi thử tiếp · {0} / {1}"
  },

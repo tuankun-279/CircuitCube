@@ -28,7 +28,7 @@ namespace CircuitCube.Game
             switch (ShapeTrial.StateOf(g))
             {
                 case ShapeTrial.Kind.Offer:
-                    card.SetTrial(Loc.F("Watch an ad · play {0} levels", ShapeTrial.Levels), null, () => OfferTrial(g));
+                    card.SetTrial(Loc.F("Try {0} levels", ShapeTrial.Levels), null, () => OfferTrial(g), AdsGate.On);   // the AD badge marks the ad
                     break;
                 case ShapeTrial.Kind.Playing:
                     card.SetTrial(Loc.F("Continue trial · {0} / {1}", CubeSave.TrialWon(g), ShapeTrial.Levels), null,
