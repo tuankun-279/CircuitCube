@@ -1,0 +1,1063 @@
+{
+ "code": "ko",
+ "name": "한국어",
+ "rev": 1,
+ "items": [
+  {
+   "k": "Level complete",
+   "v": "레벨 클리어"
+  },
+  {
+   "k": "Level {0} / {1}",
+   "v": "레벨 {0} / {1}"
+  },
+  {
+   "k": "Level {0}",
+   "v": "레벨 {0}"
+  },
+  {
+   "k": "LEVEL {0}",
+   "v": "레벨 {0}"
+  },
+  {
+   "k": "Now turn the tiles until every lamp lights up",
+   "v": "이제 모든 램프가 켜질 때까지 타일을 돌려 보세요"
+  },
+  {
+   "k": "Drag to spin the shape and see its other sides",
+   "v": "드래그해서 도형을 돌리고 다른 면을 확인해요"
+  },
+  {
+   "k": "Stuck? Tap the bulb for a free hint",
+   "v": "막혔나요? 전구를 눌러 무료 힌트를 받으세요"
+  },
+  {
+   "k": "Each lamp needs power of its own colour. This one needs {0}...",
+   "v": "램프마다 같은 색 전기가 필요해요. 이 램프는 {0}이 필요해요..."
+  },
+  {
+   "k": "...and this one needs {0}. Join each lamp to a source of its colour",
+   "v": "...그리고 이 램프는 {0}이 필요해요. 램프마다 같은 색 전원에 연결하세요"
+  },
+  {
+   "k": "Colours mix! This is {0} power...",
+   "v": "색은 섞여요! 이건 {0} 전기예요..."
+  },
+  {
+   "k": "...and this is {0} power",
+   "v": "...그리고 이건 {0} 전기예요"
+  },
+  {
+   "k": "A {0} lamp needs both on the same wire",
+   "v": "{0} 램프는 두 전기가 같은 선에 있어야 켜져요"
+  },
+  {
+   "k": "This is a power source",
+   "v": "이건 전원이에요"
+  },
+  {
+   "k": "Turn the tiles so the wires carry its power to every lamp",
+   "v": "타일을 돌려서 선이 모든 램프에 전기를 전달하게 하세요"
+  },
+  {
+   "k": "A lamp is lit! Light every lamp to finish the level",
+   "v": "램프가 켜졌어요! 모든 램프를 켜면 레벨 클리어예요"
+  },
+  {
+   "k": "Drag to spin the shape and find the other tiles",
+   "v": "드래그해서 도형을 돌리고 나머지 타일을 찾아보세요"
+  },
+  {
+   "k": "Keep turning tiles until every lamp lights up",
+   "v": "모든 램프가 켜질 때까지 계속 타일을 돌려요"
+  },
+  {
+   "k": "Tap this tile to turn it",
+   "v": "이 타일을 눌러 돌려 보세요"
+  },
+  {
+   "k": "Red",
+   "v": "빨강"
+  },
+  {
+   "k": "Blue",
+   "v": "파랑"
+  },
+  {
+   "k": "Yellow",
+   "v": "노랑"
+  },
+  {
+   "k": "Purple",
+   "v": "보라"
+  },
+  {
+   "k": "Orange",
+   "v": "주황"
+  },
+  {
+   "k": "Green",
+   "v": "초록"
+  },
+  {
+   "k": "White",
+   "v": "하양"
+  },
+  {
+   "k": "None",
+   "v": "없음"
+  },
+  {
+   "k": "Loading levels...",
+   "v": "레벨 불러오는 중..."
+  },
+  {
+   "k": "Update ready",
+   "v": "업데이트 준비 완료"
+  },
+  {
+   "k": "A new version of Circuit Cube has been downloaded. Restart now to finish updating; your progress is kept.",
+   "v": "Circuit Cube 새 버전을 내려받았어요. 지금 다시 시작하면 업데이트가 끝나요. 진행 상황은 그대로 유지돼요."
+  },
+  {
+   "k": "Restart",
+   "v": "다시 시작"
+  },
+  {
+   "k": "Play",
+   "v": "플레이"
+  },
+  {
+   "k": "Restart now",
+   "v": "지금 다시 시작"
+  },
+  {
+   "k": "Beat level {0} of {1}",
+   "v": "{1} {0}레벨 클리어"
+  },
+  {
+   "k": "Collect {0} stars ({1} / {0})",
+   "v": "별 {0}개 모으기 ({1} / {0})"
+  },
+  {
+   "k": "{0} of them in {1} ({2} / {0})",
+   "v": "그중 {0}개는 {1}에서 ({2} / {0})"
+  },
+  {
+   "k": "or beat level {0} of {1}",
+   "v": "또는 {1}개 중 {0}번째 레벨 클리어"
+  },
+  {
+   "k": "NEW SHAPE UNLOCKED",
+   "v": "새 도형 해제"
+  },
+  {
+   "k": "More levels need the internet",
+   "v": "더 많은 레벨은 인터넷이 필요해요"
+  },
+  {
+   "k": "Levels arrive ten at a time. Connect to the internet and open the game again to unlock the next ones.",
+   "v": "레벨은 10개씩 도착해요. 인터넷에 연결하고 게임을 다시 열면 다음 레벨이 열려요."
+  },
+  {
+   "k": "OK",
+   "v": "확인"
+  },
+  {
+   "k": "Drag to turn the shape  ·  Tap a tile to rotate it",
+   "v": "드래그로 도형 돌리기  ·  눌러서 타일 돌리기"
+  },
+  {
+   "k": "New shape: {0}",
+   "v": "새 도형: {0}"
+  },
+  {
+   "k": "The rules are the same: turn tiles until every lamp gets exactly its colour.",
+   "v": "규칙은 같아요. 모든 램프가 자기 색 전기를 받을 때까지 타일을 돌리세요."
+  },
+  {
+   "k": "Let's go",
+   "v": "시작해요"
+  },
+  {
+   "k": "Colours mix!",
+   "v": "색이 섞여요!"
+  },
+  {
+   "k": "When two power sources share one wire, their colours combine.\n\nRed + Blue = Purple\nRed + Yellow = Orange\nBlue + Yellow = Green\n\nA lamp lights only when it gets exactly its colour.",
+   "v": "전원 두 개가 한 선을 함께 쓰면 색이 섞여요.\n\n빨강 + 파랑 = 보라\n빨강 + 노랑 = 주황\n파랑 + 노랑 = 초록\n\n램프는 자기 색 전기를 정확히 받아야만 켜져요."
+  },
+  {
+   "k": "Got it",
+   "v": "알겠어요"
+  },
+  {
+   "k": "New levels are here",
+   "v": "새 레벨이 도착했어요"
+  },
+  {
+   "k": "Fresh levels just arrived while you were playing. Your progress and stars are kept.",
+   "v": "플레이하는 동안 새 레벨이 도착했어요. 진행 상황과 별은 그대로예요."
+  },
+  {
+   "k": "Nice",
+   "v": "좋아요"
+  },
+  {
+   "k": "Update to play more",
+   "v": "업데이트하고 계속하기"
+  },
+  {
+   "k": "New levels are out, and they need the latest version of Circuit Cube. Update the game to play them.",
+   "v": "새 레벨이 나왔어요. 하려면 Circuit Cube 최신 버전이 필요해요. 게임을 업데이트하세요."
+  },
+  {
+   "k": "Update",
+   "v": "업데이트"
+  },
+  {
+   "k": "MOVES",
+   "v": "이동 수"
+  },
+  {
+   "k": "PAR",
+   "v": "기준"
+  },
+  {
+   "k": "lamps lit",
+   "v": "켜진 램프"
+  },
+  {
+   "k": "How to play",
+   "v": "게임 방법"
+  },
+  {
+   "k": "Drag to turn the shape. Tap a tile to rotate it.\n\nConnect every lamp to a power source of its colour. When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\nSolve it with as few wasted moves as you can for three stars.",
+   "v": "드래그해서 도형을 돌려요. 타일을 누르면 그 타일이 돌아가요.\n\n모든 램프를 같은 색 전원에 연결하세요. 전원 두 개가 한 선을 함께 쓰면 색이 섞여요: 빨강 + 파랑 = 보라, 빨강 + 노랑 = 주황, 파랑 + 노랑 = 초록.\n\n쓸데없는 이동을 줄여서 풀면 별 세 개를 받아요."
+  },
+  {
+   "k": "A hint turns one tile the right way. Each level has {0}",
+   "v": "힌트는 타일 하나를 올바른 방향으로 돌려 줘요. 레벨마다 {0}번 쓸 수 있어요"
+  },
+  {
+   "k": "New shape unlocked: {0}!",
+   "v": "새 도형 해제: {0}!"
+  },
+  {
+   "k": "Next level",
+   "v": "다음 레벨"
+  },
+  {
+   "k": "Version {0} ({1})",
+   "v": "버전 {0} ({1})"
+  },
+  {
+   "k": "Version {0}",
+   "v": "버전 {0}"
+  },
+  {
+   "k": "Paused",
+   "v": "일시정지"
+  },
+  {
+   "k": "Settings",
+   "v": "설정"
+  },
+  {
+   "k": "{0} beaten",
+   "v": "{0} 클리어"
+  },
+  {
+   "k": "star",
+   "v": "별"
+  },
+  {
+   "k": "stars",
+   "v": "별"
+  },
+  {
+   "k": "Shapes",
+   "v": "도형"
+  },
+  {
+   "k": "Sound",
+   "v": "소리"
+  },
+  {
+   "k": "Undo",
+   "v": "되돌리기"
+  },
+  {
+   "k": "Zoom out",
+   "v": "축소"
+  },
+  {
+   "k": "Replay",
+   "v": "다시 하기"
+  },
+  {
+   "k": "Home",
+   "v": "홈"
+  },
+  {
+   "k": "Connect the light",
+   "v": "빛을 이어 주세요"
+  },
+  {
+   "k": "Music",
+   "v": "음악"
+  },
+  {
+   "k": "<u>Privacy options</u>",
+   "v": "<u>개인정보 옵션</u>"
+  },
+  {
+   "k": "THEME",
+   "v": "테마"
+  },
+  {
+   "k": "Vibration",
+   "v": "진동"
+  },
+  {
+   "k": "Moves",
+   "v": "이동 수"
+  },
+  {
+   "k": "Levels",
+   "v": "레벨"
+  },
+  {
+   "k": "Skip",
+   "v": "건너뛰기"
+  },
+  {
+   "k": "Resume",
+   "v": "계속하기"
+  },
+  {
+   "k": "Progress",
+   "v": "진행 상황"
+  },
+  {
+   "k": "Play now",
+   "v": "지금 플레이"
+  },
+  {
+   "k": "Light",
+   "v": "밝게"
+  },
+  {
+   "k": "System",
+   "v": "시스템"
+  },
+  {
+   "k": "Dark",
+   "v": "어둡게"
+  },
+  {
+   "k": "Par",
+   "v": "기준"
+  },
+  {
+   "k": "<sprite name=\"clock\" tint=1> Time",
+   "v": "<sprite name=\"clock\" tint=1> 시간"
+  },
+  {
+   "k": "Tip",
+   "v": "팁"
+  },
+  {
+   "k": "Later",
+   "v": "나중에"
+  },
+  {
+   "k": "Lamps",
+   "v": "램프"
+  },
+  {
+   "k": "EXPERT",
+   "v": "전문가"
+  },
+  {
+   "k": "LANGUAGE",
+   "v": "언어"
+  },
+  {
+   "k": "Language",
+   "v": "언어"
+  },
+  {
+   "k": "Moonbase",
+   "v": "달 기지"
+  },
+  {
+   "k": "Pyramid",
+   "v": "피라미드"
+  },
+  {
+   "k": "Star Gem",
+   "v": "별 보석"
+  },
+  {
+   "k": "Planet",
+   "v": "행성"
+  },
+  {
+   "k": "Galaxy",
+   "v": "은하"
+  },
+  {
+   "k": "Nebula",
+   "v": "성운"
+  },
+  {
+   "k": "Six square faces. Wires wrap over every edge of the base.",
+   "v": "정사각형 면 여섯 개. 선이 기지의 모든 모서리를 넘어가요."
+  },
+  {
+   "k": "Four triangle faces. One tap turns a tile a third of a turn.",
+   "v": "삼각형 면 네 개. 한 번 누르면 타일이 3분의 1바퀴 돌아요."
+  },
+  {
+   "k": "Eight triangle faces, four meeting at every point.",
+   "v": "삼각형 면 여덟 개, 꼭짓점마다 네 면이 만나요."
+  },
+  {
+   "k": "A world of pentagons and hexagons. Six ways out of most tiles.",
+   "v": "오각형과 육각형의 세계. 대부분의 타일에 출구가 여섯 개예요."
+  },
+  {
+   "k": "Twelve pentagon faces, cut finer and finer, up to 132 tiles.",
+   "v": "오각형 면 열두 개를 점점 잘게 나눠, 타일이 최대 132개예요."
+  },
+  {
+   "k": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
+   "v": "정거장, 탑, 아무도 본 적 없는 도형. 레벨마다 새로운 도형이 끝없이 나와요."
+  },
+  {
+   "k": "Brilliant!",
+   "v": "훌륭해요!"
+  },
+  {
+   "k": "Flawless!",
+   "v": "완벽해요!"
+  },
+  {
+   "k": "Genius!",
+   "v": "천재예요!"
+  },
+  {
+   "k": "Unstoppable!",
+   "v": "멈출 수 없어요!"
+  },
+  {
+   "k": "Legendary!",
+   "v": "전설이에요!"
+  },
+  {
+   "k": "On fire!",
+   "v": "불타오르네요!"
+  },
+  {
+   "k": "Shining!",
+   "v": "빛나요!"
+  },
+  {
+   "k": "Amazing!",
+   "v": "대단해요!"
+  },
+  {
+   "k": "Great run!",
+   "v": "좋은 흐름!"
+  },
+  {
+   "k": "Great job!",
+   "v": "잘했어요!"
+  },
+  {
+   "k": "Well played!",
+   "v": "멋진 플레이!"
+  },
+  {
+   "k": "Smooth!",
+   "v": "매끄러워요!"
+  },
+  {
+   "k": "Well done!",
+   "v": "잘했어요!"
+  },
+  {
+   "k": "Good job!",
+   "v": "좋아요!"
+  },
+  {
+   "k": "Keep going!",
+   "v": "계속 가요!"
+  },
+  {
+   "k": "Take your time, the circuit will click.",
+   "v": "천천히 해요. 회로는 곧 이어질 거예요."
+  },
+  {
+   "k": "Try one colour at a time.",
+   "v": "색을 하나씩 해 보세요."
+  },
+  {
+   "k": "Spin the shape for a fresh look.",
+   "v": "도형을 돌려 다른 쪽을 보세요."
+  },
+  {
+   "k": "Stuck? A hint lights the way.",
+   "v": "막혔나요? 힌트가 길을 밝혀 줘요."
+  },
+  {
+   "k": "That's it!",
+   "v": "바로 그거예요!"
+  },
+  {
+   "k": "Nice!",
+   "v": "좋아요!"
+  },
+  {
+   "k": "Lit!",
+   "v": "켜졌어요!"
+  },
+  {
+   "k": "Almost there!",
+   "v": "거의 다 왔어요!"
+  },
+  {
+   "k": "Just a few more!",
+   "v": "조금만 더!"
+  },
+  {
+   "k": "{0} done!",
+   "v": "{0} 완료!"
+  },
+  {
+   "k": "Rate Circuit Cube",
+   "v": "Circuit Cube 평가하기"
+  },
+  {
+   "k": "Welcome to Circuit Cube! I'm {0}. Let me show you how to play!",
+   "v": "Circuit Cube에 오신 걸 환영해요! 저는 {0}예요. 플레이 방법을 알려 드릴게요!"
+  },
+  {
+   "k": "Tap to continue",
+   "v": "눌러서 계속"
+  },
+  {
+   "k": "Tap to continue ›",
+   "v": "다음 ›"
+  },
+  {
+   "k": "Skip tutorial",
+   "v": "튜토리얼 건너뛰기"
+  },
+  {
+   "k": "TUTORIAL {0} / {1}",
+   "v": "튜토리얼 {0} / {1}"
+  },
+  {
+   "k": "TUTORIAL · {0} / {1}",
+   "v": "튜토리얼 · {0} / {1}"
+  },
+  {
+   "k": "This is a <b>power source</b>.",
+   "v": "이건 <b>전원</b>이에요."
+  },
+  {
+   "k": "This is a <b>lamp</b>. Connect power to it to light it up!",
+   "v": "이건 <b>램프</b>예요. 전기를 연결해서 켜 보세요!"
+  },
+  {
+   "k": "Tap this tile to <b>turn</b> it.",
+   "v": "이 타일을 눌러 <b>돌려</b> 보세요."
+  },
+  {
+   "k": "Great! The lamp is on. You win!",
+   "v": "좋아요! 램프가 켜졌어요. 클리어!"
+  },
+  {
+   "k": "This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!",
+   "v": "이 막대는 색마다 <b>켜진 램프 수</b>를 보여 줘요. 파랑은 1/2예요!"
+  },
+  {
+   "k": "Turn this tile to send power <b>to the side</b>.",
+   "v": "이 타일을 돌려 전기를 <b>옆면</b>으로 보내세요."
+  },
+  {
+   "k": "The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.",
+   "v": "마지막 램프는 옆면에 있어요. <b>화면을 가로질러 드래그</b>해서 도형을 돌리세요."
+  },
+  {
+   "k": "Now you can see it! Tap this tile.",
+   "v": "이제 보이죠! 이 타일을 누르세요."
+  },
+  {
+   "k": "Blue 2/2! <b>Light every lamp</b> to win.",
+   "v": "파랑 2/2! <b>모든 램프를 켜면</b> 클리어예요."
+  },
+  {
+   "k": "Turned the wrong one? Press <b>Undo</b> to put it back.",
+   "v": "잘못 돌렸나요? <b>되돌리기</b>를 눌러 원래대로 하세요."
+  },
+  {
+   "k": "Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.",
+   "v": "막혔나요? <b>전구</b>를 누르면 타일 하나를 올바르게 돌려 줄게요."
+  },
+  {
+   "k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
+   "v": "되돌리기와 힌트는 <b>이동 수에 포함되지 않아요</b>. 하지만 쓰면 전문가는 못 돼요!"
+  },
+  {
+   "k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
+   "v": "한 번 한 번이 중요해요. <b>별 3개</b>를 받으려면 타일을 필요한 만큼만 돌리세요."
+  },
+  {
+   "k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
+   "v": "쓸데없는 이동도, 되돌리기도, 힌트도 없이: 당신은 <b>전문가</b>예요!"
+  },
+  {
+   "k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
+   "v": "램프는 <b>자기 색</b> 전기로만 켜져요. 빨강 전기가 빨강 램프를 켰어요."
+  },
+  {
+   "k": "The Blue lamp needs Blue power. Turn this tile!",
+   "v": "파랑 램프에는 파랑 전기가 필요해요. 이 타일을 돌리세요!"
+  },
+  {
+   "k": "Each colour has <b>its own counter</b> on the lamp bar.",
+   "v": "램프 막대에는 색마다 <b>전용 카운터</b>가 있어요."
+  },
+  {
+   "k": "Colours can <b>mix</b>! This is Red power…",
+   "v": "색은 <b>섞일</b> 수 있어요! 이건 빨강 전기…"
+  },
+  {
+   "k": "…and this is Blue power.",
+   "v": "…그리고 이건 파랑 전기예요."
+  },
+  {
+   "k": "The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.",
+   "v": "<b>보라</b> 램프에는 둘 다 필요해요. 이 타일을 돌려 한 선에 모으세요: 빨강 + 파랑 = 보라."
+  },
+  {
+   "k": "The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!",
+   "v": "섞는 방법은 <b>언제나 램프 막대에 표시돼요</b>. 잊어버리면 여기를 보세요!"
+  },
+  {
+   "k": "TUTORIAL COMPLETE · {0} / {0}",
+   "v": "튜토리얼 완료 · {0} / {0}"
+  },
+  {
+   "k": "Ready to play?",
+   "v": "플레이할 준비 됐나요?"
+  },
+  {
+   "k": "Moonbase is waiting for you to light it up!",
+   "v": "달 기지가 불을 밝혀 줄 당신을 기다려요!"
+  },
+  {
+   "k": "I'm ready!",
+   "v": "준비됐어요!"
+  },
+  {
+   "k": "Replay tutorial",
+   "v": "튜토리얼 다시 보기"
+  },
+  {
+   "k": "Zoom buttons",
+   "v": "확대/축소 버튼"
+  },
+  {
+   "k": "On an emulator: press + / − or scroll the mouse wheel to zoom",
+   "v": "에뮬레이터에서는 + / − 를 누르거나 마우스 휠로 확대/축소해요"
+  },
+  {
+   "k": "Ranks",
+   "v": "순위"
+  },
+  {
+   "k": "Weekly Challenge",
+   "v": "주간 챌린지"
+  },
+  {
+   "k": "NEW",
+   "v": "신규"
+  },
+  {
+   "k": "Ends in",
+   "v": "종료까지"
+  },
+  {
+   "k": "Solved",
+   "v": "클리어"
+  },
+  {
+   "k": "Total rank",
+   "v": "종합 순위"
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. Replay as you like, but the clock never resets.",
+   "v": "힌트도 되돌리기도 없어요. 이동 수가 적은 순, 같으면 빠른 순으로 이겨요. 얼마든지 다시 해도 되지만 시간은 초기화되지 않아요."
+  },
+  {
+   "k": "Easy",
+   "v": "쉬움"
+  },
+  {
+   "k": "Medium",
+   "v": "보통"
+  },
+  {
+   "k": "Hard",
+   "v": "어려움"
+  },
+  {
+   "k": "Leaderboard",
+   "v": "리더보드"
+  },
+  {
+   "k": "Leaderboards",
+   "v": "리더보드"
+  },
+  {
+   "k": "This week",
+   "v": "이번 주"
+  },
+  {
+   "k": "All-time",
+   "v": "전체 기간"
+  },
+  {
+   "k": "Total",
+   "v": "합계"
+  },
+  {
+   "k": "L1",
+   "v": "L1"
+  },
+  {
+   "k": "L2",
+   "v": "L2"
+  },
+  {
+   "k": "L3",
+   "v": "L3"
+  },
+  {
+   "k": "PLAYER",
+   "v": "플레이어"
+  },
+  {
+   "k": "TIME",
+   "v": "시간"
+  },
+  {
+   "k": "Most Expert levels, then fewest moves, then time. Never resets.",
+   "v": "전문가 레벨이 많은 순, 이동 수가 적은 순, 시간 순. 초기화되지 않아요."
+  },
+  {
+   "k": "Solved!",
+   "v": "클리어!"
+  },
+  {
+   "k": "NEW BEST",
+   "v": "최고 기록"
+  },
+  {
+   "k": "Time",
+   "v": "시간"
+  },
+  {
+   "k": "Try again",
+   "v": "다시 도전"
+  },
+  {
+   "k": "All levels",
+   "v": "모든 레벨"
+  },
+  {
+   "k": "Your name on the boards",
+   "v": "리더보드에 표시될 이름"
+  },
+  {
+   "k": "Shown next to your scores. Letters, numbers and _ only, up to 20. A #tag is added so names stay unique.",
+   "v": "점수 옆에 표시돼요. 글자, 숫자, _ 만 가능하고 최대 20자예요. 이름이 겹치지 않도록 #태그가 붙어요."
+  },
+  {
+   "k": "Name",
+   "v": "이름"
+  },
+  {
+   "k": "Your name",
+   "v": "내 이름"
+  },
+  {
+   "k": "Save",
+   "v": "저장"
+  },
+  {
+   "k": "Not now",
+   "v": "나중에"
+  },
+  {
+   "k": "You",
+   "v": "나"
+  },
+  {
+   "k": "Player",
+   "v": "플레이어"
+  },
+  {
+   "k": "solve all 3",
+   "v": "3개 모두 클리어"
+  },
+  {
+   "k": "not solved",
+   "v": "미클리어"
+  },
+  {
+   "k": "YOUR {0}",
+   "v": "내 {0}"
+  },
+  {
+   "k": "Loading...",
+   "v": "불러오는 중..."
+  },
+  {
+   "k": "No weekly challenge right now. A new set comes every week.",
+   "v": "지금은 주간 챌린지가 없어요. 매주 새 세트가 나와요."
+  },
+  {
+   "k": "Can't reach the boards right now. Your scores are saved and post when you're back online.",
+   "v": "지금은 리더보드에 연결할 수 없어요. 점수는 저장돼 있고 온라인이 되면 전송돼요."
+  },
+  {
+   "k": "Offline",
+   "v": "오프라인"
+  },
+  {
+   "k": "offline",
+   "v": "오프라인"
+  },
+  {
+   "k": "No scores yet. Solve this level to be the first!",
+   "v": "아직 점수가 없어요. 이 레벨을 클리어해서 1등이 되세요!"
+  },
+  {
+   "k": "No Expert levels on this board yet.",
+   "v": "이 리더보드에는 아직 전문가 레벨이 없어요."
+  },
+  {
+   "k": "{0} Expert",
+   "v": "전문가 {0}"
+  },
+  {
+   "k": "of {0} · {1} moves · {2}",
+   "v": "{0}레벨 중 · {1}번 이동 · {2}"
+  },
+  {
+   "k": "of {0}",
+   "v": "{0}명 중"
+  },
+  {
+   "k": "No Expert levels yet",
+   "v": "아직 전문가 레벨 없음"
+  },
+  {
+   "k": "{0} {1} / {2} solved",
+   "v": "{0} {1} / {2} 클리어"
+  },
+  {
+   "k": "ends in {0}",
+   "v": "{0} 후 종료"
+  },
+  {
+   "k": "Week of {0} · new set every {1} {2}",
+   "v": "{0} 주간 · 새 세트는 매주 {1} {2}"
+  },
+  {
+   "k": "Monday",
+   "v": "월요일"
+  },
+  {
+   "k": "Tuesday",
+   "v": "화요일"
+  },
+  {
+   "k": "Wednesday",
+   "v": "수요일"
+  },
+  {
+   "k": "Thursday",
+   "v": "목요일"
+  },
+  {
+   "k": "Friday",
+   "v": "금요일"
+  },
+  {
+   "k": "Saturday",
+   "v": "토요일"
+  },
+  {
+   "k": "Sunday",
+   "v": "일요일"
+  },
+  {
+   "k": "No weekly challenge right now",
+   "v": "지금은 주간 챌린지가 없어요"
+  },
+  {
+   "k": "Solve all {0} to get on the {1} total board. Locked shapes join the challenge once you unlock them.",
+   "v": "{0}개를 모두 클리어하면 {1} 종합 리더보드에 올라요. 잠긴 도형은 해제하면 챌린지에 포함돼요."
+  },
+  {
+   "k": "{0} moves",
+   "v": "{0}번 이동"
+  },
+  {
+   "k": "Not solved yet",
+   "v": "아직 클리어 못 함"
+  },
+  {
+   "k": "WEEKLY",
+   "v": "주간"
+  },
+  {
+   "k": "This week's levels are not here yet",
+   "v": "이번 주 레벨이 아직 없어요"
+  },
+  {
+   "k": "Connect to the internet and open the game again to download them.",
+   "v": "인터넷에 연결하고 게임을 다시 열면 내려받아요."
+  },
+  {
+   "k": "No hints, no undo. Fewest moves wins, then fastest time. The clock never resets.",
+   "v": "힌트도 되돌리기도 없어요. 이동 수가 적은 순, 같으면 빠른 순으로 이겨요. 시간은 초기화되지 않아요."
+  },
+  {
+   "k": "was {0}",
+   "v": "이전 {0}"
+  },
+  {
+   "k": "Saved. Your score posts when you're back online.",
+   "v": "저장했어요. 온라인이 되면 점수가 전송돼요."
+  },
+  {
+   "k": "Posting your score...",
+   "v": "점수 전송 중..."
+  },
+  {
+   "k": "of {0} players",
+   "v": "{0}명 중"
+  },
+  {
+   "k": "Up {0} places",
+   "v": "{0}계단 상승"
+  },
+  {
+   "k": "Your rank is kept",
+   "v": "순위가 유지돼요"
+  },
+  {
+   "k": "Signed in with Google Play Games. Your rank follows you to a new phone.",
+   "v": "Google Play 게임에 로그인했어요. 새 휴대폰에서도 순위가 이어져요."
+  },
+  {
+   "k": "Not signed in to Google Play Games: your name and rank stay on this phone.",
+   "v": "Google Play 게임에 로그인하지 않았어요. 이름과 순위는 이 휴대폰에만 남아요."
+  },
+  {
+   "k": "Name not saved",
+   "v": "이름을 저장하지 못했어요"
+  },
+  {
+   "k": "Can't reach the boards right now. Try again when you're back online.",
+   "v": "지금은 리더보드에 연결할 수 없어요. 온라인이 되면 다시 시도하세요."
+  },
+  {
+   "k": "Rename",
+   "v": "이름 변경"
+  },
+  {
+   "k": "No renames left",
+   "v": "변경 횟수 없음"
+  },
+  {
+   "k": "1 free rename left",
+   "v": "무료 이름 변경 1번 남음"
+  },
+  {
+   "k": "{0} free renames left",
+   "v": "무료 이름 변경 {0}번 남음"
+  },
+  {
+   "k": "You have used your free rename.",
+   "v": "무료 이름 변경을 이미 사용했어요."
+  },
+  {
+   "k": "That name looks like the game's team. Try another.",
+   "v": "게임 운영팀처럼 보이는 이름이에요. 다른 이름을 써 보세요."
+  },
+  {
+   "k": "Type a name first.",
+   "v": "먼저 이름을 입력하세요."
+  },
+  {
+   "k": "This name isn't allowed. Try another.",
+   "v": "사용할 수 없는 이름이에요. 다른 이름을 써 보세요."
+  },
+  {
+   "k": "Choose a new name",
+   "v": "새 이름 선택"
+  },
+  {
+   "k": "Your name was reset after a report. Pick a new one for the boards.",
+   "v": "신고로 이름이 초기화됐어요. 리더보드에 쓸 새 이름을 골라 주세요."
+  },
+  {
+   "k": "By continuing you agree to the <u>Terms</u>",
+   "v": "계속하면 <u>약관</u>에 동의하는 거예요"
+  },
+  {
+   "k": "Terms",
+   "v": "약관"
+  },
+  {
+   "k": "Delete my data",
+   "v": "내 데이터 삭제"
+  },
+  {
+   "k": "Report this name?",
+   "v": "이 이름을 신고할까요?"
+  },
+  {
+   "k": "Our team checks every report. A name that breaks the Terms is reset.",
+   "v": "운영팀이 모든 신고를 확인해요. 약관을 어긴 이름은 초기화돼요."
+  },
+  {
+   "k": "Report",
+   "v": "신고"
+  },
+  {
+   "k": "Cancel",
+   "v": "취소"
+  },
+  {
+   "k": "Thanks for the report",
+   "v": "신고해 주셔서 감사해요"
+  },
+  {
+   "k": "Our team will check this name.",
+   "v": "운영팀이 이 이름을 확인할게요."
+  },
+  {
+   "k": "Report not sent",
+   "v": "신고를 보내지 못했어요"
+  }
+ ]
+}
