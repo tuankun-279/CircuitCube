@@ -119,6 +119,7 @@ namespace CircuitCube.Game
             { "Lamps", "Đèn" },
             { "EXPERT", "CHUYÊN GIA" },
             { "LANGUAGE", "NGÔN NGỮ" },
+            { "Language", "Ngôn ngữ" },
             { "Moonbase", "Trạm Mặt Trăng" },
             { "Pyramid", "Kim Tự Tháp" },
             { "Star Gem", "Ngọc Sao" },

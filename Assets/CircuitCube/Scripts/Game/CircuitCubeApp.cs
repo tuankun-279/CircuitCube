@@ -588,7 +588,7 @@ namespace CircuitCube.Game
 
         void Back()
         {
-            if (UI.Settings.gameObject.activeSelf) { CloseSettings(); return; }
+            if (UI.Settings.gameObject.activeSelf) { if (!UI.Settings.CloseLanguageSheet()) CloseSettings(); return; }
             if (UI.Tip.gameObject.activeSelf) { CloseTip(); return; }
             if (UI.Report != null && UI.Report.gameObject.activeSelf) { CloseReport(); return; }
             if (UI.NameSheet != null && UI.NameSheet.gameObject.activeSelf) { CloseNameSheet(); return; }

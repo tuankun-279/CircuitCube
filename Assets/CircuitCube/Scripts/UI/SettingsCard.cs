@@ -23,8 +23,12 @@ namespace CircuitCube.UI
         public SwitchToggle ZoomButtons;
         [Tooltip("Volume sliders (0..1) for effects and music; when set they replace the Sound and Music switches.")]
         public Slider SoundVolume, MusicVolume;
-        [Tooltip("Language buttons in order: English, Vietnamese.")]
+        [Tooltip("Language buttons in the order of Loc.Languages (English, Vietnamese, German, French, Spanish, Italian, Portuguese, Japanese, Korean).")]
         public Button[] LanguageButtons = new Button[0];
+        [Tooltip("1.6.0: one button that shows the current language and opens the language sheet (replaces LanguageButtons).")]
+        public Button LanguagePick;
+        public TMP_Text LanguageValue;
+        public LanguageSheet LanguageSheet;
         [Tooltip("Theme buttons in order: system, light, dark.")]
         public Button[] ThemeButtons = new Button[3];
         public GameObject PauseActions;
@@ -67,10 +71,23 @@ namespace CircuitCube.UI
                 MusicVolume.onValueChanged.AddListener(v => { CubeSave.Settings.musicVolume = v; CubeSave.Settings.music = v > 0.001f; });
                 AddRelease(MusicVolume, CubeSave.SaveSettings);
             }
-            for (int i = 0; i < LanguageButtons.Length; i++)
+            for (int i = 0; i < LanguageButtons.Length && i < Loc.Languages.Length; i++)
             {
                 string lang = Loc.Languages[i];
                 LanguageButtons[i].onClick.AddListener(() => { Loc.Set(lang); ShowLanguage(); });
+            }
+            if (LanguagePick != null && LanguageSheet != null)
+            {
+                LanguagePick.onClick.AddListener(OpenLanguageSheet);
+                if (LanguageSheet.Backdrop != null) LanguageSheet.Backdrop.onClick.AddListener(() => CloseLanguageSheet());
+                for (int i = 0; i < LanguageSheet.Items.Length && i < Loc.Languages.Length; i++)
+                {
+                    string lang = Loc.Languages[i];
+                    var label = LanguageSheet.Items[i].GetComponentInChildren<TMP_Text>(true);
+                    if (label != null) label.text = Loc.Names[i];
+                    LanguageSheet.Items[i].onClick.AddListener(() => { Loc.Set(lang); ShowLanguage(); CloseLanguageSheet(); });
+                }
+                LanguageSheet.gameObject.SetActive(false);
             }
             Vibration.Changed += on => { CubeSave.Settings.vibration = on; CubeSave.SaveSettings(); };
             if (ZoomButtons != null) ZoomButtons.Changed += on => { CubeSave.Settings.zoomButtons = on ? 1 : 0; CubeSave.SaveSettings(); ZoomButtonsChanged?.Invoke(); };
@@ -109,6 +126,7 @@ namespace CircuitCube.UI
             if (Music != null) Music.Set(s.music);
             if (SoundVolume != null) SoundVolume.SetValueWithoutNotify(s.sound ? s.soundVolume : 0f);
             if (MusicVolume != null) MusicVolume.SetValueWithoutNotify(s.music ? s.musicVolume : 0f);
+            CloseLanguageSheet();
             ShowLanguage();
             Vibration.Set(s.vibration);
             if (ZoomButtons != null) ZoomButtons.Set(Emulator.ZoomButtonsOn);
@@ -128,7 +146,29 @@ namespace CircuitCube.UI
             trigger.triggers.Add(entry);
         }
 
-        void ShowLanguage() => Highlight(LanguageButtons, Array.IndexOf(Loc.Languages, Loc.Current));
+        void ShowLanguage()
+        {
+            int pick = Array.IndexOf(Loc.Languages, Loc.Current);
+            Highlight(LanguageButtons, pick);
+            if (LanguageValue != null && pick >= 0) LanguageValue.text = Loc.Names[pick];
+            if (LanguageSheet != null) Highlight(LanguageSheet.Items, pick);
+        }
+
+        void OpenLanguageSheet()
+        {
+            if (LanguageSheet == null) return;
+            ShowLanguage();
+            LanguageSheet.gameObject.SetActive(true);
+            LanguageSheet.transform.SetAsLastSibling();
+        }
+
+        /// <summary>Closes the language sheet; false when it was not open (Back then closes the whole card).</summary>
+        public bool CloseLanguageSheet()
+        {
+            if (LanguageSheet == null || !LanguageSheet.gameObject.activeSelf) return false;
+            LanguageSheet.gameObject.SetActive(false);
+            return true;
+        }
 
         void ShowTheme(string mode) => Highlight(ThemeButtons, Mathf.Max(0, Array.IndexOf(Modes, mode)));
 

@@ -30,6 +30,54 @@ dmvl
 occho
 oc_cho
 
+# German
+scheisse
+scheiße
+hurensohn
+fotze
+wichser
+arschloch
+schlampe
+# French
+putain
+connard
+salope
+encule
+enculé
+niquer
+nique_ta
+# Spanish
+mierda
+cabron
+cabrón
+gilipollas
+pendejo
+hijodeputa
+joder
+# Italian
+cazzo
+vaffanculo
+stronzo
+puttana
+minchia
+troia
+# Portuguese
+caralho
+buceta
+viado
+foder
+filhodaputa
+# Japanese
+ちんこ
+まんこ
+ちんぽ
+死ね
+# Korean
+씨발
+시발
+병신
+개새끼
+존나
 [words]
 # English
 dick
@@ -55,6 +103,23 @@ cl
 deo
 cmm
 cc
+# German
+fick
+# French
+pute
+bite
+con
+# Spanish and Portuguese
+puta
+coño
+merda
+porra
+# Italian
+culo
+# Japanese
+しね
+# Korean
+좆
 
 [reserved]
 admin
