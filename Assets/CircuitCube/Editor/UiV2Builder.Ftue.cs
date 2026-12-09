@@ -367,6 +367,65 @@ namespace CircuitCube.EditorTools
         }
 
         /// <summary>XUẤT SẮC in the result card (7 letters, slots from the mockup) and its flying letters in the effect layer.</summary>
+        /// <summary>
+        /// Version 1.6.0 Expert words for the new languages (art approved by the owner on 2026-12-09): PROFI, EXPERTO,
+        /// ESPERTO, 達人 and 고수, cut by ArtRef/tools/cut_expert_words.py. French and Portuguese keep EXPERT.
+        /// Safe to run again.
+        /// </summary>
+        [MenuItem("Tools/Circuit Cube/Art V2/Build 1.6.0 Expert Words")]
+        public static void Ui160ExpertWords()
+        {
+            var root = PrefabUtility.LoadPrefabContents(UiPrefab);
+            try
+            {
+                var ui = root.GetComponent<UIRoot>();
+                var sets = new System.Collections.Generic.List<ResultFx.WordSet>();
+                foreach (var (lang, xs) in ExpertWords) sets.Add(BuildExpertWord(ui, lang, xs));
+                ui.Fx.Words = sets.ToArray();
+                PrefabUtility.SaveAsPrefabAsset(root, UiPrefab);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CircuitCube] 1.6.0 Expert words built.");
+        }
+
+        // letter centres in canvas units from the word centre, as cut_expert_words.py prints them
+        static readonly (string, float[])[] ExpertWords =
+        {
+            ("de", new[] { -164.1f, -63.1f, 35.6f, 133.3f, 196.4f }),
+            ("es", new[] { -237.0f, -153.7f, -73.5f, 2.2f, 83.6f, 156.9f, 234.5f }),
+            ("it", new[] { -235.0f, -152.4f, -72.9f, 2.5f, 83.5f, 155.5f, 232.5f }),
+            ("ja", new[] { -64.0f, 68.6f }),
+            ("ko", new[] { -65.1f, 63.2f }),
+        };
+
+        static ResultFx.WordSet BuildExpertWord(UIRoot ui, string lang, float[] xs)
+        {
+            int n = xs.Length;
+            var fx = ui.Fx;
+            var panel = (RectTransform)ui.Result.transform.Find("Panel");
+            var w = Fresh(panel, "ExpertWord_" + lang, TopC, TopC, Half, new Vector2(0, -348), new Vector2(700, 160));
+            var set = new ResultFx.WordSet { Lang = lang, Word = w, Letters = new Image[n], Fly = new Image[n], Hot = new Image[n] };
+            for (int i = 0; i < n; i++)
+            {
+                set.Letters[i] = Exact(w, "L" + i, Half, Half, Half, new Vector2(xs[i], 0), LetterSize, "expert_" + lang + "_" + i);
+                set.Letters[i].preserveAspect = true;
+            }
+            var mask = Fresh(w, "ShineMask", Half, Half, Half, new Vector2(0, -5), new Vector2(650, 157));
+            mask.gameObject.AddComponent<RectMask2D>();
+            set.Shine = Exact(mask, "Shine", Half, Half, Half, new Vector2(-400, 0), new Vector2(168, 157), "fx_word_shine").rectTransform;
+            w.gameObject.SetActive(false);
+
+            var layer = fx.Layer;
+            for (int i = 0; i < n; i++)
+            {
+                set.Fly[i] = Hidden(Exact(layer, "Fly_" + lang + i, Half, Half, Half, Vector2.zero, LetterSize, "expert_" + lang + "_" + i));
+                set.Hot[i] = Exact(set.Fly[i].transform, "Hot", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "expert_" + lang + "_" + i + "_hot");
+            }
+            foreach (var g in layer.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            return set;
+        }
+
         static void BuildVietnameseWord(UIRoot ui)
         {
             // letter centres measured from the mockup word (ArtRef/tools/render_mockup_word_vi.py), canvas units

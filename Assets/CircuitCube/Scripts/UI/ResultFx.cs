@@ -45,6 +45,19 @@ namespace CircuitCube.UI
         public Image[] WordLettersVi = new Image[7], FlyLettersVi = new Image[7], HotLettersVi = new Image[7];
         public RectTransform ShineVi;
 
+        /// <summary>The Expert word of one more language (1.6.0: PROFI, EXPERTO, ESPERTO, 達人, 고수).</summary>
+        [Serializable]
+        public sealed class WordSet
+        {
+            [Tooltip("Loc language code: de, es, it, ja, ko.")]
+            public string Lang;
+            public RectTransform Word, Shine;
+            public Image[] Letters = new Image[0], Fly = new Image[0], Hot = new Image[0];
+        }
+
+        [Header("Other languages (the rest use the English word)")]
+        public WordSet[] Words = new WordSet[0];
+
         [Header("Burst")]
         public Image Core, Ring;
         public Image[] Sparks = new Image[0];
@@ -70,24 +83,30 @@ namespace CircuitCube.UI
 
         RectTransform _wordEn, _shineEn;
         Image[] _wordEnLetters, _flyEn, _hotEn;
-        bool _vi;
+        string _lang = "en";
 
         /// <summary>
-        /// The word for the game's language: the English letters or the Vietnamese ones (the fields above then point
-        /// at that set). Call before an Expert effect.
+        /// The word for the game's language (<paramref name="lang"/> is a Loc code): XUẤT SẮC for vi, a
+        /// <see cref="Words"/> set where there is one, EXPERT for the rest. The Word and letter fields above then point
+        /// at that set. Call before an Expert effect.
         /// </summary>
-        public void SelectWord(bool vietnamese)
+        public void SelectWord(string lang)
         {
             if (_wordEn == null) { _wordEn = Word; _shineEn = Shine; _wordEnLetters = WordLetters; _flyEn = FlyLetters; _hotEn = HotLetters; }
-            if (WordVi == null) vietnamese = false;
-            if (vietnamese == _vi) return;
+            WordSet set = null;
+            if (lang == "vi" && WordVi != null)
+                set = new WordSet { Lang = "vi", Word = WordVi, Shine = ShineVi, Letters = WordLettersVi, Fly = FlyLettersVi, Hot = HotLettersVi };
+            else
+                foreach (var w in Words) if (w != null && w.Lang == lang && w.Word != null) { set = w; break; }
+            string key = set != null ? set.Lang : "en";
+            if (key == _lang) return;
             HideAll();
-            _vi = vietnamese;
-            Word = vietnamese ? WordVi : _wordEn;
-            Shine = vietnamese ? ShineVi : _shineEn;
-            WordLetters = vietnamese ? WordLettersVi : _wordEnLetters;
-            FlyLetters = vietnamese ? FlyLettersVi : _flyEn;
-            HotLetters = vietnamese ? HotLettersVi : _hotEn;
+            _lang = key;
+            Word = set != null ? set.Word : _wordEn;
+            Shine = set != null ? set.Shine : _shineEn;
+            WordLetters = set != null ? set.Letters : _wordEnLetters;
+            FlyLetters = set != null ? set.Fly : _flyEn;
+            HotLetters = set != null ? set.Hot : _hotEn;
         }
         Coroutine _shineLoop;
 
@@ -103,6 +122,7 @@ namespace CircuitCube.UI
             foreach (var g in Each()) if (g != null) g.gameObject.SetActive(false);
             if (Word != null) Word.gameObject.SetActive(false);
             if (WordVi != null) WordVi.gameObject.SetActive(false);
+            foreach (var w in Words) if (w != null && w.Word != null) w.Word.gameObject.SetActive(false);
             if (_wordEn != null) _wordEn.gameObject.SetActive(false);
             if (Praise != null) Praise.gameObject.SetActive(false);
             if (Shine != null) Shine.gameObject.SetActive(false);
@@ -113,6 +133,7 @@ namespace CircuitCube.UI
         {
             foreach (var x in FlyLetters) yield return x;
             foreach (var x in FlyLettersVi) yield return x;
+            foreach (var w in Words) if (w != null) foreach (var x in w.Fly) yield return x;
             foreach (var x in Pings) yield return x;
             foreach (var x in WordLetters) yield return x;
             yield return Core; yield return Ring;
@@ -348,6 +369,10 @@ namespace CircuitCube.UI
         // each letter rides out with a piece of the box (mockup angles, CSS degrees, y down)
         static readonly float[] LetterAngles = { -150f, -110f, -70f, -30f, 200f, -10f };
         static readonly float[] LetterAnglesVi = { -155f, -125f, -95f, -65f, -35f, 200f, -10f };
+        static readonly float[] LetterAngles5 = { -150f, -105f, -60f, 200f, -15f };
+        static readonly float[] LetterAngles2 = { -130f, -50f };
+
+        static float[] AnglesFor(int n) => n >= 7 ? LetterAnglesVi : n == 6 ? LetterAngles : n >= 3 ? LetterAngles5 : LetterAngles2;
 
         /// <summary>
         /// The mockup's flight, key for key: from a point 40 px off the blast, 28 % of the time out 115 px
@@ -362,7 +387,7 @@ namespace CircuitCube.UI
             img.gameObject.SetActive(true);
             if (hot != null) hot.gameObject.SetActive(true);
             SetAlpha(img, 1f);
-            var angles = _vi ? LetterAnglesVi : LetterAngles;
+            var angles = AnglesFor(FlyLetters.Length);
             float a = angles[i % angles.Length] * Mathf.Deg2Rad;
             var dir = new Vector2(Mathf.Cos(a), -Mathf.Sin(a));
             Vector2 start = core + dir * MockupPx(40f), burst = start + dir * MockupPx(115f);

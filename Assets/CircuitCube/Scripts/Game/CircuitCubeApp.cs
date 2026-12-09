@@ -1238,7 +1238,7 @@ namespace CircuitCube.Game
             }
             ResetZoom(true);   // the box breaks open in the framed view, so the stars fly from its centre
             int points = PointsFor();
-            if (UI.Fx != null) UI.Fx.SelectWord(Loc.Vietnamese);   // XUẤT SẮC in Vietnamese
+            if (UI.Fx != null) UI.Fx.SelectWord(Loc.Current);   // XUẤT SẮC, PROFI, 達人... by language
             var fx = UI.Fx != null && !InFtue ? StreakFor(points) : (LevelScore.IsExpert(points) ? WinFx.Expert : WinFx.Stars);
             var wasOpen = new bool[GameData.GroupCount];
             for (int g = 0; g < wasOpen.Length; g++) wasOpen[g] = CubeSave.GroupOpen(g);
