@@ -24,7 +24,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 # does not exist yet (a new environment) gets its Start moved forward by whole periods of its schedule (a day, or a
 # week when the schedule names a weekday), so its resets keep the same time of day and weekday.
 $existing = @()
-$list = ugs leaderboards list -e $Env -j 2>$null | Out-String
+# --limit: the CLI lists 10 boards by default, and a board missing from the list would be redeployed as new
+$list = ugs leaderboards list -e $Env --limit 100 -j 2>$null | Out-String
 if ($LASTEXITCODE -eq 0 -and $list.Trim().StartsWith("{")) { $existing = @(($list | ConvertFrom-Json).Leaderboards | ForEach-Object { $_.Id }) }
 $stage = Join-Path $root "Build\Deploy"
 if (Test-Path $stage) { Remove-Item -Recurse -Force $stage }
