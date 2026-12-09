@@ -455,7 +455,7 @@ namespace CircuitCube.Game
             if (WeekWindow(out var opens, out _))
             {
                 var local = opens.ToLocalTime();
-                string day = Loc.Vietnamese ? local.Day + "/" + local.Month : local.ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture);
+                string day = Loc.ShortDate(local);
                 w.Subtitle.text = Loc.F("Week of {0} · new set every {1} {2}", day, Loc.T(local.DayOfWeek.ToString()), local.ToString("HH:mm"));
             }
             else w.Subtitle.text = Loc.T("No weekly challenge right now");

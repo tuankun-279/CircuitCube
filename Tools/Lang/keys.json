@@ -1,0 +1,1058 @@
+[
+ {
+  "en": "Level complete",
+  "vi": "Hoàn thành màn"
+ },
+ {
+  "en": "Level {0} / {1}",
+  "vi": "Màn {0} / {1}"
+ },
+ {
+  "en": "Level {0}",
+  "vi": "Màn {0}"
+ },
+ {
+  "en": "LEVEL {0}",
+  "vi": "MÀN {0}"
+ },
+ {
+  "en": "Now turn the tiles until every lamp lights up",
+  "vi": "Giờ hãy xoay các ô cho đến khi mọi đèn đều sáng"
+ },
+ {
+  "en": "Drag to spin the shape and see its other sides",
+  "vi": "Kéo để xoay khối và xem các mặt khác"
+ },
+ {
+  "en": "Stuck? Tap the bulb for a free hint",
+  "vi": "Bí rồi? Chạm bóng đèn để được gợi ý miễn phí"
+ },
+ {
+  "en": "Each lamp needs power of its own colour. This one needs {0}...",
+  "vi": "Mỗi đèn cần nguồn điện đúng màu của nó. Đèn này cần màu {0}..."
+ },
+ {
+  "en": "...and this one needs {0}. Join each lamp to a source of its colour",
+  "vi": "...còn đèn này cần màu {0}. Nối mỗi đèn với nguồn cùng màu"
+ },
+ {
+  "en": "Colours mix! This is {0} power...",
+  "vi": "Màu có thể pha! Đây là nguồn màu {0}..."
+ },
+ {
+  "en": "...and this is {0} power",
+  "vi": "...và đây là nguồn màu {0}"
+ },
+ {
+  "en": "A {0} lamp needs both on the same wire",
+  "vi": "Đèn màu {0} cần cả hai nguồn trên cùng một dây"
+ },
+ {
+  "en": "This is a power source",
+  "vi": "Đây là nguồn điện"
+ },
+ {
+  "en": "Turn the tiles so the wires carry its power to every lamp",
+  "vi": "Xoay các ô để dây dẫn điện tới mọi bóng đèn"
+ },
+ {
+  "en": "A lamp is lit! Light every lamp to finish the level",
+  "vi": "Một đèn đã sáng! Thắp sáng mọi đèn để qua màn"
+ },
+ {
+  "en": "Drag to spin the shape and find the other tiles",
+  "vi": "Kéo để xoay khối và tìm các ô còn lại"
+ },
+ {
+  "en": "Keep turning tiles until every lamp lights up",
+  "vi": "Tiếp tục xoay ô cho đến khi mọi đèn đều sáng"
+ },
+ {
+  "en": "Tap this tile to turn it",
+  "vi": "Chạm vào ô này để xoay nó"
+ },
+ {
+  "en": "Red",
+  "vi": "Đỏ"
+ },
+ {
+  "en": "Blue",
+  "vi": "Xanh dương"
+ },
+ {
+  "en": "Yellow",
+  "vi": "Vàng"
+ },
+ {
+  "en": "Purple",
+  "vi": "Tím"
+ },
+ {
+  "en": "Orange",
+  "vi": "Cam"
+ },
+ {
+  "en": "Green",
+  "vi": "Xanh lá"
+ },
+ {
+  "en": "White",
+  "vi": "Trắng"
+ },
+ {
+  "en": "None",
+  "vi": "Không"
+ },
+ {
+  "en": "Loading levels...",
+  "vi": "Đang tải màn chơi..."
+ },
+ {
+  "en": "Update ready",
+  "vi": "Bản cập nhật đã sẵn sàng"
+ },
+ {
+  "en": "A new version of Circuit Cube has been downloaded. Restart now to finish updating; your progress is kept.",
+  "vi": "Phiên bản mới của Circuit Cube đã tải xong. Khởi động lại để hoàn tất cập nhật; tiến độ của bạn vẫn được giữ."
+ },
+ {
+  "en": "Restart",
+  "vi": "Chơi lại"
+ },
+ {
+  "en": "Play",
+  "vi": "Chơi"
+ },
+ {
+  "en": "Restart now",
+  "vi": "Khởi động lại"
+ },
+ {
+  "en": "Beat level {0} of {1}",
+  "vi": "Qua màn {0} của {1}"
+ },
+ {
+  "en": "Collect {0} stars ({1} / {0})",
+  "vi": "Cần {0} sao ({1} / {0})"
+ },
+ {
+  "en": "{0} of them in {1} ({2} / {0})",
+  "vi": "{0} sao ở {1} ({2} / {0})"
+ },
+ {
+  "en": "or beat level {0} of {1}",
+  "vi": "hoặc qua màn {0} của {1}"
+ },
+ {
+  "en": "NEW SHAPE UNLOCKED",
+  "vi": "MỞ KHOÁ KHỐI MỚI"
+ },
+ {
+  "en": "More levels need the internet",
+  "vi": "Cần mạng để có thêm màn"
+ },
+ {
+  "en": "Levels arrive ten at a time. Connect to the internet and open the game again to unlock the next ones.",
+  "vi": "Màn chơi được tải mỗi lần mười màn. Hãy kết nối mạng và mở lại game để mở các màn tiếp theo."
+ },
+ {
+  "en": "OK",
+  "vi": "OK"
+ },
+ {
+  "en": "Drag to turn the shape  ·  Tap a tile to rotate it",
+  "vi": "Kéo để xoay khối  ·  Chạm một ô để xoay ô"
+ },
+ {
+  "en": "New shape: {0}",
+  "vi": "Khối mới: {0}"
+ },
+ {
+  "en": "The rules are the same: turn tiles until every lamp gets exactly its colour.",
+  "vi": "Luật vẫn như cũ: xoay các ô cho đến khi mỗi đèn nhận đúng màu của nó."
+ },
+ {
+  "en": "Let's go",
+  "vi": "Chơi thôi"
+ },
+ {
+  "en": "Colours mix!",
+  "vi": "Pha màu!"
+ },
+ {
+  "en": "When two power sources share one wire, their colours combine.\n\nRed + Blue = Purple\nRed + Yellow = Orange\nBlue + Yellow = Green\n\nA lamp lights only when it gets exactly its colour.",
+  "vi": "Khi hai nguồn điện chung một dây, màu của chúng pha với nhau.\n\nĐỏ + Xanh dương = Tím\nĐỏ + Vàng = Cam\nXanh dương + Vàng = Xanh lá\n\nĐèn chỉ sáng khi nhận đúng màu của nó."
+ },
+ {
+  "en": "Got it",
+  "vi": "Đã hiểu"
+ },
+ {
+  "en": "New levels are here",
+  "vi": "Có màn chơi mới"
+ },
+ {
+  "en": "Fresh levels just arrived while you were playing. Your progress and stars are kept.",
+  "vi": "Màn chơi mới vừa được tải về trong lúc bạn chơi. Tiến độ và số sao của bạn vẫn được giữ."
+ },
+ {
+  "en": "Nice",
+  "vi": "Tuyệt"
+ },
+ {
+  "en": "Update to play more",
+  "vi": "Cập nhật để chơi tiếp"
+ },
+ {
+  "en": "New levels are out, and they need the latest version of Circuit Cube. Update the game to play them.",
+  "vi": "Đã có màn chơi mới, cần phiên bản Circuit Cube mới nhất. Hãy cập nhật game để chơi."
+ },
+ {
+  "en": "Update",
+  "vi": "Cập nhật"
+ },
+ {
+  "en": "MOVES",
+  "vi": "LƯỢT"
+ },
+ {
+  "en": "PAR",
+  "vi": "CHUẨN"
+ },
+ {
+  "en": "lamps lit",
+  "vi": "đèn sáng"
+ },
+ {
+  "en": "How to play",
+  "vi": "Cách chơi"
+ },
+ {
+  "en": "Drag to turn the shape. Tap a tile to rotate it.\n\nConnect every lamp to a power source of its colour. When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\nSolve it with as few wasted moves as you can for three stars.",
+  "vi": "Kéo để xoay khối. Chạm một ô để xoay ô đó.\n\nNối mỗi đèn với nguồn điện cùng màu. Khi hai nguồn chung một dây, màu sẽ pha: Đỏ + Xanh dương = Tím, Đỏ + Vàng = Cam, Xanh dương + Vàng = Xanh lá.\n\nGiải với càng ít lượt thừa càng tốt để được ba sao."
+ },
+ {
+  "en": "A hint turns one tile the right way. Each level has {0}",
+  "vi": "Mỗi gợi ý xoay đúng một ô. Mỗi màn có {0} gợi ý"
+ },
+ {
+  "en": "New shape unlocked: {0}!",
+  "vi": "Đã mở khoá khối mới: {0}!"
+ },
+ {
+  "en": "Next level",
+  "vi": "Màn tiếp"
+ },
+ {
+  "en": "Version {0} ({1})",
+  "vi": "Phiên bản {0} ({1})"
+ },
+ {
+  "en": "Version {0}",
+  "vi": "Phiên bản {0}"
+ },
+ {
+  "en": "Paused",
+  "vi": "Tạm dừng"
+ },
+ {
+  "en": "Settings",
+  "vi": "Cài đặt"
+ },
+ {
+  "en": "{0} beaten",
+  "vi": "Đã qua {0}"
+ },
+ {
+  "en": "star",
+  "vi": "sao"
+ },
+ {
+  "en": "stars",
+  "vi": "sao"
+ },
+ {
+  "en": "Shapes",
+  "vi": "Khối"
+ },
+ {
+  "en": "Sound",
+  "vi": "Âm thanh"
+ },
+ {
+  "en": "Undo",
+  "vi": "Hoàn tác"
+ },
+ {
+  "en": "Zoom out",
+  "vi": "Thu nhỏ"
+ },
+ {
+  "en": "Replay",
+  "vi": "Chơi lại"
+ },
+ {
+  "en": "Home",
+  "vi": "Trang chủ"
+ },
+ {
+  "en": "Connect the light",
+  "vi": "Nối dây cho đèn sáng"
+ },
+ {
+  "en": "Music",
+  "vi": "Nhạc"
+ },
+ {
+  "en": "<u>Privacy options</u>",
+  "vi": "<u>Tuỳ chọn quyền riêng tư</u>"
+ },
+ {
+  "en": "THEME",
+  "vi": "GIAO DIỆN"
+ },
+ {
+  "en": "Vibration",
+  "vi": "Rung"
+ },
+ {
+  "en": "Moves",
+  "vi": "Lượt"
+ },
+ {
+  "en": "Levels",
+  "vi": "Màn chơi"
+ },
+ {
+  "en": "Skip",
+  "vi": "Bỏ qua"
+ },
+ {
+  "en": "Resume",
+  "vi": "Tiếp tục"
+ },
+ {
+  "en": "Progress",
+  "vi": "Tiến độ"
+ },
+ {
+  "en": "Play now",
+  "vi": "Chơi ngay"
+ },
+ {
+  "en": "Light",
+  "vi": "Sáng"
+ },
+ {
+  "en": "System",
+  "vi": "Hệ thống"
+ },
+ {
+  "en": "Dark",
+  "vi": "Tối"
+ },
+ {
+  "en": "Par",
+  "vi": "Chuẩn"
+ },
+ {
+  "en": "<sprite name=\"clock\" tint=1> Time",
+  "vi": "<sprite name=\"clock\" tint=1> Thời gian"
+ },
+ {
+  "en": "Tip",
+  "vi": "Mẹo"
+ },
+ {
+  "en": "Later",
+  "vi": "Để sau"
+ },
+ {
+  "en": "Lamps",
+  "vi": "Đèn"
+ },
+ {
+  "en": "EXPERT",
+  "vi": "CHUYÊN GIA"
+ },
+ {
+  "en": "LANGUAGE",
+  "vi": "NGÔN NGỮ"
+ },
+ {
+  "en": "Language",
+  "vi": "Ngôn ngữ"
+ },
+ {
+  "en": "Moonbase",
+  "vi": "Trạm Mặt Trăng"
+ },
+ {
+  "en": "Pyramid",
+  "vi": "Kim Tự Tháp"
+ },
+ {
+  "en": "Star Gem",
+  "vi": "Ngọc Sao"
+ },
+ {
+  "en": "Planet",
+  "vi": "Hành Tinh"
+ },
+ {
+  "en": "Galaxy",
+  "vi": "Thiên Hà"
+ },
+ {
+  "en": "Nebula",
+  "vi": "Tinh Vân"
+ },
+ {
+  "en": "Six square faces. Wires wrap over every edge of the base.",
+  "vi": "Sáu mặt vuông. Dây dẫn vắt qua mọi cạnh của trạm."
+ },
+ {
+  "en": "Four triangle faces. One tap turns a tile a third of a turn.",
+  "vi": "Bốn mặt tam giác. Mỗi lần chạm xoay ô một phần ba vòng."
+ },
+ {
+  "en": "Eight triangle faces, four meeting at every point.",
+  "vi": "Tám mặt tam giác, bốn mặt gặp nhau ở mỗi đỉnh."
+ },
+ {
+  "en": "A world of pentagons and hexagons. Six ways out of most tiles.",
+  "vi": "Một thế giới ngũ giác và lục giác. Hầu hết các ô có sáu lối ra."
+ },
+ {
+  "en": "Twelve pentagon faces, cut finer and finer, up to 132 tiles.",
+  "vi": "Mười hai mặt ngũ giác, chia ngày càng nhỏ, tới 132 ô."
+ },
+ {
+  "en": "Stations, towers and shapes nobody has seen. A new one every level, never ends.",
+  "vi": "Trạm, tháp và những khối chưa ai thấy. Mỗi màn một khối mới, không bao giờ hết."
+ },
+ {
+  "en": "Brilliant!",
+  "vi": "Xuất sắc!"
+ },
+ {
+  "en": "Flawless!",
+  "vi": "Hoàn hảo!"
+ },
+ {
+  "en": "Genius!",
+  "vi": "Thiên tài!"
+ },
+ {
+  "en": "Unstoppable!",
+  "vi": "Không thể cản!"
+ },
+ {
+  "en": "Legendary!",
+  "vi": "Huyền thoại!"
+ },
+ {
+  "en": "On fire!",
+  "vi": "Bùng nổ!"
+ },
+ {
+  "en": "Shining!",
+  "vi": "Sáng chói!"
+ },
+ {
+  "en": "Amazing!",
+  "vi": "Quá đỉnh!"
+ },
+ {
+  "en": "Great run!",
+  "vi": "Phong độ!"
+ },
+ {
+  "en": "Great job!",
+  "vi": "Tuyệt lắm!"
+ },
+ {
+  "en": "Well played!",
+  "vi": "Hay lắm!"
+ },
+ {
+  "en": "Smooth!",
+  "vi": "Mượt mà!"
+ },
+ {
+  "en": "Well done!",
+  "vi": "Giỏi lắm!"
+ },
+ {
+  "en": "Good job!",
+  "vi": "Tốt lắm!"
+ },
+ {
+  "en": "Keep going!",
+  "vi": "Cố lên!"
+ },
+ {
+  "en": "Take your time, the circuit will click.",
+  "vi": "Cứ từ từ, mạch sẽ thông thôi."
+ },
+ {
+  "en": "Try one colour at a time.",
+  "vi": "Thử nối từng màu một xem sao."
+ },
+ {
+  "en": "Spin the shape for a fresh look.",
+  "vi": "Xoay khối nhìn mặt khác xem nào."
+ },
+ {
+  "en": "Stuck? A hint lights the way.",
+  "vi": "Bí quá thì dùng gợi ý nhé."
+ },
+ {
+  "en": "That's it!",
+  "vi": "Đúng rồi đó!"
+ },
+ {
+  "en": "Nice!",
+  "vi": "Hay!"
+ },
+ {
+  "en": "Lit!",
+  "vi": "Sáng rồi!"
+ },
+ {
+  "en": "Almost there!",
+  "vi": "Sắp xong rồi!"
+ },
+ {
+  "en": "Just a few more!",
+  "vi": "Còn chút xíu nữa!"
+ },
+ {
+  "en": "{0} done!",
+  "vi": "Xong màu {0}!"
+ },
+ {
+  "en": "Rate Circuit Cube",
+  "vi": "Đánh giá Circuit Cube"
+ },
+ {
+  "en": "Welcome to Circuit Cube! I'm {0}. Let me show you how to play!",
+  "vi": "Chào mừng bạn đến với Circuit Cube! Mình là {0}. Để mình chỉ bạn cách chơi nhé!"
+ },
+ {
+  "en": "Tap to continue",
+  "vi": "Chạm để tiếp tục"
+ },
+ {
+  "en": "Tap to continue ›",
+  "vi": "Tiếp ›"
+ },
+ {
+  "en": "Skip tutorial",
+  "vi": "Bỏ qua hướng dẫn"
+ },
+ {
+  "en": "TUTORIAL {0} / {1}",
+  "vi": "HƯỚNG DẪN {0} / {1}"
+ },
+ {
+  "en": "TUTORIAL · {0} / {1}",
+  "vi": "HƯỚNG DẪN · {0} / {1}"
+ },
+ {
+  "en": "This is a <b>power source</b>.",
+  "vi": "Đây là <b>nguồn điện</b>."
+ },
+ {
+  "en": "This is a <b>lamp</b>. Connect power to it to light it up!",
+  "vi": "Đây là <b>đèn</b>. Hãy nối điện tới để thắp sáng nó!"
+ },
+ {
+  "en": "Tap this tile to <b>turn</b> it.",
+  "vi": "Chạm vào ô này để <b>xoay</b> nó."
+ },
+ {
+  "en": "Great! The lamp is on. You win!",
+  "vi": "Tuyệt vời! Đèn sáng rồi. Bạn thắng!"
+ },
+ {
+  "en": "This bar shows <b>how many lamps are lit</b> for each colour. Blue is 1/2!",
+  "vi": "Nhìn thanh này để biết <b>đã thắp bao nhiêu đèn</b> mỗi màu. Xanh mới 1/2!"
+ },
+ {
+  "en": "Turn this tile to send power <b>to the side</b>.",
+  "vi": "Xoay ô này để dẫn điện <b>sang mặt bên</b>."
+ },
+ {
+  "en": "The last lamp is on the side. <b>Drag across the screen</b> to spin the shape.",
+  "vi": "Đèn còn lại ở mặt bên. <b>Kéo ngang màn hình</b> để xoay khối."
+ },
+ {
+  "en": "Now you can see it! Tap this tile.",
+  "vi": "Giờ thấy rõ rồi! Chạm xoay ô này."
+ },
+ {
+  "en": "Blue 2/2! <b>Light every lamp</b> to win.",
+  "vi": "Xanh 2/2! <b>Thắp đủ mọi đèn</b> là thắng."
+ },
+ {
+  "en": "Turned the wrong one? Press <b>Undo</b> to put it back.",
+  "vi": "Lỡ xoay nhầm? Bấm <b>Undo</b> để đưa ô về như cũ."
+ },
+ {
+  "en": "Stuck? Tap the <b>bulb</b> and I'll turn one tile the right way for you.",
+  "vi": "Bí quá? Chạm <b>bóng đèn</b>, mình sẽ xoay đúng một ô giúp bạn."
+ },
+ {
+  "en": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
+  "vi": "Undo và gợi ý <b>không tính vào số bước</b>. Nhưng đã dùng thì không đạt XUẤT SẮC đâu nhé!"
+ },
+ {
+  "en": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
+  "vi": "Mỗi lượt đều được tính. Chỉ xoay mỗi ô vừa đủ là được <b>3 sao</b>."
+ },
+ {
+  "en": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
+  "vi": "Không lượt thừa, không dùng Undo hay gợi ý: bạn đạt <b>XUẤT SẮC</b>!"
+ },
+ {
+  "en": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
+  "vi": "Mỗi đèn chỉ sáng với <b>điện cùng màu</b>. Đèn Đỏ đã sáng nhờ điện Đỏ."
+ },
+ {
+  "en": "The Blue lamp needs Blue power. Turn this tile!",
+  "vi": "Đèn Xanh cần điện Xanh. Xoay ô này nhé!"
+ },
+ {
+  "en": "Each colour has <b>its own counter</b> on the lamp bar.",
+  "vi": "Mỗi màu có <b>một ô đếm riêng</b> trên thanh đèn."
+ },
+ {
+  "en": "Colours can <b>mix</b>! This is Red power…",
+  "vi": "Màu có thể <b>pha trộn</b>! Đây là điện Đỏ…"
+ },
+ {
+  "en": "…and this is Blue power.",
+  "vi": "…và đây là điện Xanh."
+ },
+ {
+  "en": "The <b>Purple</b> lamp needs both. Turn this tile to join them on one wire: Red + Blue = Purple.",
+  "vi": "Đèn <b>Tím</b> cần cả hai. Xoay ô này để nối chung một dây: Đỏ + Xanh = Tím."
+ },
+ {
+  "en": "The mixing recipe is <b>always shown on the lamp bar</b>. Look here if you forget!",
+  "vi": "Công thức pha <b>luôn hiện trên thanh đèn</b>. Quên thì nhìn đây nhé!"
+ },
+ {
+  "en": "TUTORIAL COMPLETE · {0} / {0}",
+  "vi": "ĐÃ XONG {0} / {0} MÀN HƯỚNG DẪN"
+ },
+ {
+  "en": "Ready to play?",
+  "vi": "Sẵn sàng chơi chưa?"
+ },
+ {
+  "en": "Moonbase is waiting for you to light it up!",
+  "vi": "Moonbase đang chờ bạn thắp sáng!"
+ },
+ {
+  "en": "I'm ready!",
+  "vi": "Sẵn sàng!"
+ },
+ {
+  "en": "Replay tutorial",
+  "vi": "Xem lại hướng dẫn"
+ },
+ {
+  "en": "Zoom buttons",
+  "vi": "Nút thu phóng"
+ },
+ {
+  "en": "On an emulator: press + / − or scroll the mouse wheel to zoom",
+  "vi": "Trên giả lập: bấm + / − hoặc lăn chuột để phóng to khối"
+ },
+ {
+  "en": "Ranks",
+  "vi": "Xếp hạng"
+ },
+ {
+  "en": "Weekly Challenge",
+  "vi": "Thử thách tuần"
+ },
+ {
+  "en": "NEW",
+  "vi": "MỚI"
+ },
+ {
+  "en": "Ends in",
+  "vi": "Còn lại"
+ },
+ {
+  "en": "Solved",
+  "vi": "Đã giải"
+ },
+ {
+  "en": "Total rank",
+  "vi": "Hạng tổng"
+ },
+ {
+  "en": "No hints, no undo. Fewest moves wins, then fastest time. Replay as you like, but the clock never resets.",
+  "vi": "Không gợi ý, không hoàn tác. Ít nước đi nhất thắng, rồi đến nhanh nhất. Chơi lại thoải mái, nhưng đồng hồ không bao giờ về 0."
+ },
+ {
+  "en": "Easy",
+  "vi": "Dễ"
+ },
+ {
+  "en": "Medium",
+  "vi": "Vừa"
+ },
+ {
+  "en": "Hard",
+  "vi": "Khó"
+ },
+ {
+  "en": "Leaderboard",
+  "vi": "Bảng xếp hạng"
+ },
+ {
+  "en": "Leaderboards",
+  "vi": "Bảng xếp hạng"
+ },
+ {
+  "en": "This week",
+  "vi": "Tuần này"
+ },
+ {
+  "en": "All-time",
+  "vi": "Mọi thời đại"
+ },
+ {
+  "en": "Total",
+  "vi": "Tổng"
+ },
+ {
+  "en": "L1",
+  "vi": "M1"
+ },
+ {
+  "en": "L2",
+  "vi": "M2"
+ },
+ {
+  "en": "L3",
+  "vi": "M3"
+ },
+ {
+  "en": "PLAYER",
+  "vi": "NGƯỜI CHƠI"
+ },
+ {
+  "en": "TIME",
+  "vi": "THỜI GIAN"
+ },
+ {
+  "en": "Most Expert levels, then fewest moves, then time. Never resets.",
+  "vi": "Nhiều màn Chuyên gia nhất, rồi ít nước đi nhất, rồi thời gian. Không bao giờ đặt lại."
+ },
+ {
+  "en": "Solved!",
+  "vi": "Đã giải!"
+ },
+ {
+  "en": "NEW BEST",
+  "vi": "KỶ LỤC MỚI"
+ },
+ {
+  "en": "Time",
+  "vi": "Thời gian"
+ },
+ {
+  "en": "Try again",
+  "vi": "Thử lại"
+ },
+ {
+  "en": "All levels",
+  "vi": "Tất cả màn"
+ },
+ {
+  "en": "Your name on the boards",
+  "vi": "Tên của bạn trên bảng"
+ },
+ {
+  "en": "Shown next to your scores. Letters, numbers and _ only, up to 20. A #tag is added so names stay unique.",
+  "vi": "Hiện cạnh điểm của bạn. Chỉ chữ, số và _, tối đa 20 ký tự. Một #mã được thêm vào để tên không bị trùng."
+ },
+ {
+  "en": "Name",
+  "vi": "Tên"
+ },
+ {
+  "en": "Your name",
+  "vi": "Tên của bạn"
+ },
+ {
+  "en": "Save",
+  "vi": "Lưu"
+ },
+ {
+  "en": "Not now",
+  "vi": "Để sau"
+ },
+ {
+  "en": "You",
+  "vi": "Bạn"
+ },
+ {
+  "en": "Player",
+  "vi": "Người chơi"
+ },
+ {
+  "en": "solve all 3",
+  "vi": "giải đủ 3"
+ },
+ {
+  "en": "not solved",
+  "vi": "chưa giải"
+ },
+ {
+  "en": "YOUR {0}",
+  "vi": "{0} CỦA BẠN"
+ },
+ {
+  "en": "Loading...",
+  "vi": "Đang tải..."
+ },
+ {
+  "en": "No weekly challenge right now. A new set comes every week.",
+  "vi": "Hiện chưa có thử thách tuần. Mỗi tuần có một bộ mới."
+ },
+ {
+  "en": "Can't reach the boards right now. Your scores are saved and post when you're back online.",
+  "vi": "Chưa kết nối được bảng xếp hạng. Điểm của bạn đã được lưu và sẽ gửi khi có mạng."
+ },
+ {
+  "en": "Offline",
+  "vi": "Ngoại tuyến"
+ },
+ {
+  "en": "offline",
+  "vi": "ngoại tuyến"
+ },
+ {
+  "en": "No scores yet. Solve this level to be the first!",
+  "vi": "Chưa có điểm nào. Giải màn này để là người đầu tiên!"
+ },
+ {
+  "en": "No Expert levels on this board yet.",
+  "vi": "Bảng này chưa có màn Chuyên gia nào."
+ },
+ {
+  "en": "{0} Expert",
+  "vi": "{0} Chuyên gia"
+ },
+ {
+  "en": "of {0} · {1} moves · {2}",
+  "vi": "trên {0} · {1} nước · {2}"
+ },
+ {
+  "en": "of {0}",
+  "vi": "trên {0}"
+ },
+ {
+  "en": "No Expert levels yet",
+  "vi": "Chưa có màn Chuyên gia"
+ },
+ {
+  "en": "{0} {1} / {2} solved",
+  "vi": "{0} đã giải {1} / {2}"
+ },
+ {
+  "en": "ends in {0}",
+  "vi": "còn {0}"
+ },
+ {
+  "en": "Week of {0} · new set every {1} {2}",
+  "vi": "Tuần từ {0} · bộ mới mỗi {1} lúc {2}"
+ },
+ {
+  "en": "Monday",
+  "vi": "Thứ Hai"
+ },
+ {
+  "en": "Tuesday",
+  "vi": "Thứ Ba"
+ },
+ {
+  "en": "Wednesday",
+  "vi": "Thứ Tư"
+ },
+ {
+  "en": "Thursday",
+  "vi": "Thứ Năm"
+ },
+ {
+  "en": "Friday",
+  "vi": "Thứ Sáu"
+ },
+ {
+  "en": "Saturday",
+  "vi": "Thứ Bảy"
+ },
+ {
+  "en": "Sunday",
+  "vi": "Chủ Nhật"
+ },
+ {
+  "en": "No weekly challenge right now",
+  "vi": "Hiện chưa có thử thách tuần"
+ },
+ {
+  "en": "Solve all {0} to get on the {1} total board. Locked shapes join the challenge once you unlock them.",
+  "vi": "Giải đủ {0} màn để lên bảng tổng {1}. Các khối đang khóa sẽ vào thử thách khi bạn mở khóa chúng."
+ },
+ {
+  "en": "{0} moves",
+  "vi": "{0} nước"
+ },
+ {
+  "en": "Not solved yet",
+  "vi": "Chưa giải"
+ },
+ {
+  "en": "WEEKLY",
+  "vi": "THỬ THÁCH TUẦN"
+ },
+ {
+  "en": "This week's levels are not here yet",
+  "vi": "Màn của tuần này chưa tải về"
+ },
+ {
+  "en": "Connect to the internet and open the game again to download them.",
+  "vi": "Hãy kết nối mạng và mở lại trò chơi để tải về."
+ },
+ {
+  "en": "No hints, no undo. Fewest moves wins, then fastest time. The clock never resets.",
+  "vi": "Không gợi ý, không hoàn tác. Ít nước nhất thắng, rồi đến nhanh nhất. Đồng hồ không bao giờ về 0."
+ },
+ {
+  "en": "was {0}",
+  "vi": "trước {0}"
+ },
+ {
+  "en": "Saved. Your score posts when you're back online.",
+  "vi": "Đã lưu. Điểm sẽ được gửi khi bạn có mạng."
+ },
+ {
+  "en": "Posting your score...",
+  "vi": "Đang gửi điểm..."
+ },
+ {
+  "en": "of {0} players",
+  "vi": "trên {0} người chơi"
+ },
+ {
+  "en": "Up {0} places",
+  "vi": "Tăng {0} hạng"
+ },
+ {
+  "en": "Your rank is kept",
+  "vi": "Giữ nguyên hạng"
+ },
+ {
+  "en": "Signed in with Google Play Games. Your rank follows you to a new phone.",
+  "vi": "Đã đăng nhập Google Play Games. Hạng của bạn đi theo bạn sang điện thoại mới."
+ },
+ {
+  "en": "Not signed in to Google Play Games: your name and rank stay on this phone.",
+  "vi": "Chưa đăng nhập Google Play Games: tên và hạng chỉ lưu trên điện thoại này."
+ },
+ {
+  "en": "Name not saved",
+  "vi": "Chưa lưu được tên"
+ },
+ {
+  "en": "Can't reach the boards right now. Try again when you're back online.",
+  "vi": "Chưa kết nối được bảng xếp hạng. Hãy thử lại khi có mạng."
+ },
+ {
+  "en": "Rename",
+  "vi": "Đổi tên"
+ },
+ {
+  "en": "No renames left",
+  "vi": "Hết lượt đổi tên"
+ },
+ {
+  "en": "1 free rename left",
+  "vi": "Còn 1 lượt đổi tên miễn phí"
+ },
+ {
+  "en": "{0} free renames left",
+  "vi": "Còn {0} lượt đổi tên miễn phí"
+ },
+ {
+  "en": "You have used your free rename.",
+  "vi": "Bạn đã dùng lượt đổi tên miễn phí."
+ },
+ {
+  "en": "That name looks like the game's team. Try another.",
+  "vi": "Tên này giống tên đội ngũ của game. Hãy chọn tên khác."
+ },
+ {
+  "en": "Type a name first.",
+  "vi": "Hãy nhập tên trước."
+ },
+ {
+  "en": "This name isn't allowed. Try another.",
+  "vi": "Tên này không được dùng. Hãy chọn tên khác."
+ },
+ {
+  "en": "Choose a new name",
+  "vi": "Chọn tên mới"
+ },
+ {
+  "en": "Your name was reset after a report. Pick a new one for the boards.",
+  "vi": "Tên của bạn đã bị đặt lại sau một báo cáo. Hãy chọn tên mới cho bảng xếp hạng."
+ },
+ {
+  "en": "By continuing you agree to the <u>Terms</u>",
+  "vi": "Khi tiếp tục, bạn đồng ý với <u>Điều khoản</u>"
+ },
+ {
+  "en": "Terms",
+  "vi": "Điều khoản"
+ },
+ {
+  "en": "Delete my data",
+  "vi": "Xóa dữ liệu của tôi"
+ },
+ {
+  "en": "Report this name?",
+  "vi": "Báo cáo tên này?"
+ },
+ {
+  "en": "Our team checks every report. A name that breaks the Terms is reset.",
+  "vi": "Đội ngũ của game xem mọi báo cáo. Tên vi phạm Điều khoản sẽ bị đặt lại."
+ },
+ {
+  "en": "Report",
+  "vi": "Báo cáo"
+ },
+ {
+  "en": "Cancel",
+  "vi": "Hủy"
+ },
+ {
+  "en": "Thanks for the report",
+  "vi": "Cảm ơn bạn đã báo cáo"
+ },
+ {
+  "en": "Our team will check this name.",
+  "vi": "Đội ngũ của game sẽ xem tên này."
+ },
+ {
+  "en": "Report not sent",
+  "vi": "Chưa gửi được báo cáo"
+ }
+]

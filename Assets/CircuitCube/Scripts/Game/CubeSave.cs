@@ -17,7 +17,7 @@ namespace CircuitCube.Game
         public bool sound = true, music = true, vibration = true;
         public string theme = "system";
         public float soundVolume = 1f, musicVolume = 1f;   // 0..1, the sliders in Settings; 0 = muted
-        public string language = "";                        // "en", "vi"; empty = the phone's language
+        public string language = "";                        // a code of Loc.Languages; empty = the phone's language
         public int zoomButtons = -1;                        // zoom buttons in a level: -1 on emulators only, 0 off, 1 on
     }
     [Serializable] public class GroupUnlock { public string id; public bool unlocked; }
