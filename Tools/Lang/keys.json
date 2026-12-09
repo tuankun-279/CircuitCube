@@ -240,6 +240,62 @@
   "vi": "Đã mở khoá khối mới: {0}!"
  },
  {
+  "en": "+1 hint for your Expert wins!",
+  "vi": "+1 gợi ý nhờ các màn Xuất sắc!"
+ },
+ {
+  "en": "Expert {0} / {1} towards a free hint",
+  "vi": "Xuất sắc {0} / {1} để nhận gợi ý miễn phí"
+ },
+ {
+  "en": "AD",
+  "vi": "QC"
+ },
+ {
+  "en": "Watch an ad · play {0} levels",
+  "vi": "Xem quảng cáo · chơi thử {0} màn"
+ },
+ {
+  "en": "Continue trial · {0} / {1}",
+  "vi": "Chơi thử tiếp · {0} / {1}"
+ },
+ {
+  "en": "Beat {0} levels of {1} to try {2}",
+  "vi": "Thắng {0} màn {1} để chơi thử {2}"
+ },
+ {
+  "en": "TRY {0}/{1}",
+  "vi": "THỬ {0}/{1}"
+ },
+ {
+  "en": "New: try {0} now on the Shapes screen!",
+  "vi": "Mới: chơi thử {0} ngay ở màn Khối!"
+ },
+ {
+  "en": "{0} more levels to try {1}",
+  "vi": "Còn {0} màn nữa để chơi thử {1}"
+ },
+ {
+  "en": "Trial {0} / {1} · stars here do not count",
+  "vi": "Chơi thử {0} / {1} · sao ở đây không được tính"
+ },
+ {
+  "en": "{0}: trial complete",
+  "vi": "{0}: đã chơi thử xong"
+ },
+ {
+  "en": "Unlock {0} to keep playing it:",
+  "vi": "Mở khoá {0} để chơi tiếp:"
+ },
+ {
+  "en": "Play {0}",
+  "vi": "Chơi {0}"
+ },
+ {
+  "en": "Connect to the internet and try again.",
+  "vi": "Hãy kết nối mạng rồi thử lại."
+ },
+ {
   "en": "Next level",
   "vi": "Màn tiếp"
  },
@@ -550,6 +606,14 @@
  {
   "en": "Skip tutorial",
   "vi": "Bỏ qua hướng dẫn"
+ },
+ {
+  "en": "TUTORIAL",
+  "vi": "HƯỚNG DẪN"
+ },
+ {
+  "en": "No wasted moves, no help = <b>EXPERT</b>!",
+  "vi": "Không thừa lượt, không trợ giúp = <b>XUẤT SẮC</b>!"
  },
  {
   "en": "TUTORIAL {0} / {1}",
