@@ -1,7 +1,7 @@
 {
  "code": "ko",
  "name": "한국어",
- "rev": 3,
+ "rev": 4,
  "items": [
   {
    "k": "Level complete",
@@ -377,7 +377,7 @@
   },
   {
    "k": "EXPERT",
-   "v": "전문가"
+   "v": "고수"
   },
   {
    "k": "LANGUAGE",
@@ -609,7 +609,7 @@
   },
   {
    "k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
-   "v": "되돌리기와 힌트는 <b>이동 수에 포함되지 않아요</b>. 하지만 쓰면 전문가는 못 돼요!"
+   "v": "되돌리기와 힌트는 <b>이동 수에 포함되지 않아요</b>. 하지만 쓰면 고수는 못 돼요!"
   },
   {
    "k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
@@ -617,7 +617,7 @@
   },
   {
    "k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
-   "v": "쓸데없는 이동도, 되돌리기도, 힌트도 없이: 당신은 <b>전문가</b>예요!"
+   "v": "쓸데없는 이동도, 되돌리기도, 힌트도 없이: 당신은 <b>고수</b>예요!"
   },
   {
    "k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
@@ -757,7 +757,7 @@
   },
   {
    "k": "Most Expert levels, then fewest moves, then time. Never resets.",
-   "v": "전문가 레벨이 많은 순, 이동 수가 적은 순, 시간 순. 초기화되지 않아요."
+   "v": "고수 레벨이 많은 순, 이동 수가 적은 순, 시간 순. 초기화되지 않아요."
   },
   {
    "k": "Solved!",
@@ -849,11 +849,11 @@
   },
   {
    "k": "No Expert levels on this board yet.",
-   "v": "이 리더보드에는 아직 전문가 레벨이 없어요."
+   "v": "이 리더보드에는 아직 고수 레벨이 없어요."
   },
   {
    "k": "{0} Expert",
-   "v": "전문가 {0}"
+   "v": "고수 {0}"
   },
   {
    "k": "of {0} · {1} moves · {2}",
@@ -865,7 +865,7 @@
   },
   {
    "k": "No Expert levels yet",
-   "v": "아직 전문가 레벨 없음"
+   "v": "아직 고수 레벨 없음"
   },
   {
    "k": "{0} {1} / {2} solved",
@@ -1061,11 +1061,11 @@
   },
   {
    "k": "+1 hint for your Expert wins!",
-   "v": "전문가 클리어로 힌트 +1!"
+   "v": "고수 클리어로 힌트 +1!"
   },
   {
    "k": "Expert {0} / {1} towards a free hint",
-   "v": "전문가 {0} / {1} · 무료 힌트까지"
+   "v": "고수 {0} / {1} · 무료 힌트까지"
   },
   {
    "k": "AD",
@@ -1121,7 +1121,7 @@
   },
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
-   "v": "낭비한 턴 없이, 도움 없이 = <b>전문가</b>!"
+   "v": "낭비한 턴 없이, 도움 없이 = <b>고수</b>!"
   },
   {
    "k": "Try {0} levels",

@@ -1,7 +1,7 @@
 {
  "code": "ja",
  "name": "日本語",
- "rev": 3,
+ "rev": 4,
  "items": [
   {
    "k": "Level complete",
@@ -377,7 +377,7 @@
   },
   {
    "k": "EXPERT",
-   "v": "エキスパート"
+   "v": "達人"
   },
   {
    "k": "LANGUAGE",
@@ -609,7 +609,7 @@
   },
   {
    "k": "Undo and hints <b>don't count as moves</b>. But using them means no EXPERT!",
-   "v": "「元に戻す」とヒントは<b>手数に数えません</b>。ただし、使うとエキスパートにはなれません！"
+   "v": "「元に戻す」とヒントは<b>手数に数えません</b>。ただし、使うと達人にはなれません！"
   },
   {
    "k": "Every move counts. Turn each tile only as far as it needs for <b>3 stars</b>.",
@@ -617,7 +617,7 @@
   },
   {
    "k": "No wasted moves, no Undo or hints: you're an <b>EXPERT</b>!",
-   "v": "むだな手なし、「元に戻す」もヒントも使わない。あなたは<b>エキスパート</b>です！"
+   "v": "むだな手なし、「元に戻す」もヒントも使わない。あなたは<b>達人</b>です！"
   },
   {
    "k": "A lamp only lights with power of <b>its own colour</b>. Red power lit the Red lamp.",
@@ -757,7 +757,7 @@
   },
   {
    "k": "Most Expert levels, then fewest moves, then time. Never resets.",
-   "v": "エキスパート数が多い順、次に手数が少ない順、次にタイム。リセットされません。"
+   "v": "達人数が多い順、次に手数が少ない順、次にタイム。リセットされません。"
   },
   {
    "k": "Solved!",
@@ -849,11 +849,11 @@
   },
   {
    "k": "No Expert levels on this board yet.",
-   "v": "このランキングには、まだエキスパートのレベルがありません。"
+   "v": "このランキングには、まだ達人のレベルがありません。"
   },
   {
    "k": "{0} Expert",
-   "v": "エキスパート{0}"
+   "v": "達人{0}"
   },
   {
    "k": "of {0} · {1} moves · {2}",
@@ -865,7 +865,7 @@
   },
   {
    "k": "No Expert levels yet",
-   "v": "エキスパートはまだありません"
+   "v": "達人はまだありません"
   },
   {
    "k": "{0} {1} / {2} solved",
@@ -1061,11 +1061,11 @@
   },
   {
    "k": "+1 hint for your Expert wins!",
-   "v": "エキスパートクリアでヒント+1！"
+   "v": "達人クリアでヒント+1！"
   },
   {
    "k": "Expert {0} / {1} towards a free hint",
-   "v": "エキスパート {0} / {1} で無料ヒント"
+   "v": "達人 {0} / {1} で無料ヒント"
   },
   {
    "k": "AD",
@@ -1121,7 +1121,7 @@
   },
   {
    "k": "No wasted moves, no help = <b>EXPERT</b>!",
-   "v": "ムダな手なし、助けなし＝<b>エキスパート</b>！"
+   "v": "ムダな手なし、助けなし＝<b>達人</b>！"
   },
   {
    "k": "Try {0} levels",
