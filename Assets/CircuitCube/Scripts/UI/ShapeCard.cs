@@ -27,6 +27,8 @@ namespace CircuitCube.UI
         [Tooltip("Locked card: the button that starts or continues the shape trial (in place of the blurb).")]
         public Button TrialButton;
         public TMP_Text TrialLabel;
+        [Tooltip("Small AD badge on the trial button: shown when starting the trial plays a rewarded ad.")]
+        public GameObject TrialAd;
 
         public void SetNew(bool on) { if (NewBadge != null) NewBadge.SetActive(on); }
 
@@ -34,8 +36,9 @@ namespace CircuitCube.UI
         /// The shape trial on a locked card: <paramref name="button"/> shows the trial button with that text in place of
         /// the blurb; otherwise <paramref name="note"/>, when given, replaces the blurb (what to do to unlock the trial).
         /// </summary>
-        public void SetTrial(string button, string note, Action onTap)
+        public void SetTrial(string button, string note, Action onTap, bool ad = false)
         {
+            if (TrialAd != null) TrialAd.SetActive(ad && !string.IsNullOrEmpty(button));
             bool on = !string.IsNullOrEmpty(button) && TrialButton != null;
             if (TrialButton != null)
             {

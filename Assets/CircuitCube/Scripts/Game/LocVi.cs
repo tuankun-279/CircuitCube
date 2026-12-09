@@ -74,6 +74,8 @@ namespace CircuitCube.Game
             { "Expert {0} / {1} towards a free hint", "Xuất sắc {0} / {1} để nhận gợi ý miễn phí" },
             { "AD", "QC" },
             { "Watch an ad · play {0} levels", "Xem quảng cáo · chơi thử {0} màn" },
+            { "Try {0} levels", "Chơi thử {0} màn" },
+            { "New levels", "Màn mới" },
             { "Continue trial · {0} / {1}", "Chơi thử tiếp · {0} / {1}" },
             { "Beat {0} levels of {1} to try {2}", "Thắng {0} màn {1} để chơi thử {2}" },
             { "TRY {0}/{1}", "THỬ {0}/{1}" },
