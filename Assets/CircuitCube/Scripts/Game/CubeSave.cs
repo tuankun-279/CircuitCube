@@ -107,7 +107,7 @@ namespace CircuitCube.Game
             foreach (var p in new[] { path, path + ".bak" })
             {
                 try { if (File.Exists(p)) { var o = JsonUtility.FromJson<T>(File.ReadAllText(p)); if (o != null) return o; } }
-                catch (Exception e) { Debug.LogWarning("[CircuitCube] Save file " + p + " unreadable: " + e.Message); }
+                catch (Exception e) { Debug.LogWarning("[CircuitCube] Save file " + p + " unreadable: " + e.Message); CrashReports.Report(e, "save_read"); }
             }
             return null;
         }
@@ -298,7 +298,7 @@ namespace CircuitCube.Game
         public static void SaveWeeklyClocks()
         {
             try { WriteAtomic(WeeklyPath, JsonUtility.ToJson(WeeklyClocks)); }
-            catch (Exception e) { Debug.LogWarning("[CircuitCube] Weekly clocks not saved: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[CircuitCube] Weekly clocks not saved: " + e.Message); CrashReports.Report(e, "save_weekly"); }
         }
 
         // ---------------- profile ----------------

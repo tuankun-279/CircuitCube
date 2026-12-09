@@ -47,9 +47,9 @@ namespace CircuitCube.Game
             ReviewManager manager = null;
             PlayAsyncOperation<PlayReviewInfo, ReviewErrorCode> request = null;
             try { manager = new ReviewManager(); request = manager.RequestReviewFlow(); }
-            catch (Exception e) { Debug.LogWarning("[Review] " + e.Message); yield break; }
+            catch (Exception e) { Debug.LogWarning("[Review] " + e.Message); CrashReports.Report(e, "review"); yield break; }
             yield return request;
-            if (request.Error != ReviewErrorCode.NoError) { Debug.LogWarning("[Review] " + request.Error); yield break; }
+            if (request.Error != ReviewErrorCode.NoError) { Debug.LogWarning("[Review] " + request.Error); CrashReports.Problem("review", request.Error.ToString()); yield break; }
             var launch = manager.LaunchReviewFlow(request.GetResult());
             yield return launch;
             if (launch.Error != ReviewErrorCode.NoError) Debug.LogWarning("[Review] " + launch.Error);

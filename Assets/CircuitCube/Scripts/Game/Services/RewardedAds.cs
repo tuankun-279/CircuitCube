@@ -28,6 +28,9 @@ namespace CircuitCube.Game
         static readonly Dictionary<AdPlacement, float> RetryAt = new Dictionary<AdPlacement, float>();
         static readonly Dictionary<AdPlacement, int> Failures = new Dictionary<AdPlacement, int>();
         static AdsConfig _config;
+        // AdMob load error codes that are part of normal play
+        const int NetworkError = 2, NoFill = 3;
+        static float _nextIdleLoad;
         static bool _initStarted, _sdkStarted, _sdkReady, _consentChecked;
 
         /// <summary>The player's region needs a way to change the consent choice later (Settings shows the button).</summary>
@@ -60,13 +63,18 @@ namespace CircuitCube.Game
                     if (updateError != null)
                     {
                         Debug.LogWarning("[Ads] consent update failed: " + updateError.Message);
+                        CrashReports.Problem("ads_consent_update", updateError.ErrorCode + " " + updateError.Message);
                         _consentChecked = true;
                         StartSdk();
                         return;
                     }
                     ConsentForm.LoadAndShowConsentFormIfRequired(formError => MobileAdsEventExecutor.ExecuteInUpdate(() =>
                     {
-                        if (formError != null) Debug.LogWarning("[Ads] consent form failed: " + formError.Message);
+                        if (formError != null)
+                        {
+                            Debug.LogWarning("[Ads] consent form failed: " + formError.Message);
+                            CrashReports.Problem("ads_consent_form", formError.ErrorCode + " " + formError.Message);
+                        }
                         _consentChecked = true;
                         StartSdk();
                     }));
@@ -75,6 +83,7 @@ namespace CircuitCube.Game
             catch (Exception e)
             {
                 Debug.LogWarning("[Ads] init failed, hints and undos stay free: " + e.Message);
+                CrashReports.Report(e, "ads_init");
             }
         }
 
@@ -85,7 +94,11 @@ namespace CircuitCube.Game
             {
                 ConsentForm.ShowPrivacyOptionsForm(error => MobileAdsEventExecutor.ExecuteInUpdate(() =>
                 {
-                    if (error != null) Debug.LogWarning("[Ads] privacy options failed: " + error.Message);
+                    if (error != null)
+                    {
+                        Debug.LogWarning("[Ads] privacy options failed: " + error.Message);
+                        CrashReports.Problem("ads_privacy_options", error.ErrorCode + " " + error.Message);
+                    }
                     StartSdk();
                     done?.Invoke();
                 }));
@@ -93,6 +106,7 @@ namespace CircuitCube.Game
             catch (Exception e)
             {
                 Debug.LogWarning("[Ads] privacy options failed: " + e.Message);
+                CrashReports.Report(e, "ads_privacy_options");
                 done?.Invoke();
             }
         }
@@ -107,7 +121,7 @@ namespace CircuitCube.Game
             _sdkStarted = true;
             MobileAds.Initialize(status => MobileAdsEventExecutor.ExecuteInUpdate(() =>
             {
-                if (status == null) { Debug.LogWarning("[Ads] SDK failed to start"); _sdkStarted = false; return; }
+                if (status == null) { Debug.LogWarning("[Ads] SDK failed to start"); CrashReports.Problem("ads_sdk_start", "no status"); _sdkStarted = false; return; }
                 _sdkReady = true;
                 foreach (var p in Placements) Load(p);
             }));
@@ -119,16 +133,22 @@ namespace CircuitCube.Game
             if (!_sdkReady) return;
             float now = Time.realtimeSinceStartup;
             foreach (var p in Placements)
-                if (RetryAt.TryGetValue(p, out float at) && at > 0f && now >= at)
+            {
+                if (RetryAt.TryGetValue(p, out float at) && at > 0f)
                 {
+                    if (now < at) continue;
                     RetryAt[p] = 0f;
-                    Load(p);
                 }
+                else if (now < _nextIdleLoad) continue;   // AdsGate.On is not free: ask it every few seconds
+                // also starts the first load once the content turns ads on for this device
+                if (!Loaded.TryGetValue(p, out var have) || have == null) Load(p);
+            }
+            if (now >= _nextIdleLoad) _nextIdleLoad = now + 3f;
         }
 
         static void Load(AdPlacement p)
         {
-            if (!_sdkReady || _config == null) return;
+            if (!_sdkReady || _config == null || !AdsGate.On) return;   // no ad requests where no ad will be shown
             if (Loading.TryGetValue(p, out bool busy) && busy) return;
             if (Loaded.TryGetValue(p, out var have) && have != null && have.CanShowAd()) return;
             Loading[p] = true;
@@ -142,6 +162,10 @@ namespace CircuitCube.Game
                     Failures[p] = n;
                     RetryAt[p] = Time.realtimeSinceStartup + Mathf.Min(120f, 5f * Mathf.Pow(2f, n - 1));
                     Debug.LogWarning("[Ads] " + p + " failed to load: " + error);
+                    // no fill and no network are part of normal play; anything else (bad unit id, app id, internal
+                    // error, invalid request) is a setup bug worth seeing
+                    int code = error != null ? error.GetCode() : -1;
+                    if (code != NoFill && code != NetworkError) CrashReports.Problem("ads_load_" + p, code + " " + (error != null ? error.GetMessage() : "no ad"));
                     return;
                 }
                 Failures[p] = 0;
@@ -191,6 +215,7 @@ namespace CircuitCube.Game
             ad.OnAdFullScreenContentFailed += error => MobileAdsEventExecutor.ExecuteInUpdate(() =>
             {
                 Debug.LogWarning("[Ads] " + placement + " failed to show: " + error);
+                CrashReports.Problem("ads_show_" + placement, error != null ? error.GetCode() + " " + error.GetMessage() : "unknown");
                 Finish(true);
             });
             Showing = true;

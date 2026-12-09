@@ -76,7 +76,7 @@ namespace CircuitCube.Game
                 Directory.Delete(CacheRoot, true);
                 Debug.Log("[CircuitCube] The build has content v" + bundled.contentVersion + ", newer than the downloaded v" + have.contentVersion + ": downloads cleared.");
             }
-            catch (System.Exception e) { Debug.LogWarning("[CircuitCube] Could not compare the downloaded content: " + e.Message); }
+            catch (System.Exception e) { Debug.LogWarning("[CircuitCube] Could not compare the downloaded content: " + e.Message); CrashReports.Report(e, "content_compare"); }
         }
 
         static void BuildLegacy()
@@ -114,7 +114,7 @@ namespace CircuitCube.Game
             string txt = ReadText(relPath);
             if (string.IsNullOrEmpty(txt)) return null;
             try { return JsonUtility.FromJson<T>(txt); }
-            catch (System.ArgumentException e) { Debug.LogWarning("[CircuitCube] Bad data file " + relPath + ": " + e.Message); return null; }
+            catch (System.ArgumentException e) { Debug.LogWarning("[CircuitCube] Bad data file " + relPath + ": " + e.Message); CrashReports.Report(e, "data_file " + relPath); return null; }
         }
 
         public static string LevelPath(string group, int serial) => "levels/" + group + "/" + serial.ToString("D4") + ".json";

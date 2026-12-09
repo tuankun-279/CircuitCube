@@ -77,6 +77,7 @@ namespace CircuitCube.Game
         bool _pressed, _dragging, _overUi;
         Vector2 _pressPos, _lastPos;
         Vector2 _spin;
+        State _reportedState = (State)(-1);   // the screen last sent to Crashlytics
         float _dragThreshold;
         readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
         PointerEventData _ped;
@@ -161,9 +162,9 @@ namespace CircuitCube.Game
 
         void Start()
         {
+            CrashReports.Init();   // first, so errors while the rest starts are reported
             GameAnalytics.Init();
             SendLeftoverQuit();
-            CrashReports.Init();
             RewardedAds.Init();
             Loc.Changed += OnLanguageChanged;
             CloudSave.Init();
@@ -1391,6 +1392,8 @@ namespace CircuitCube.Game
         {
             RefitOnResize();
             float dt = Clock.Dt;
+            CrashReports.Tick();
+            if (_state != _reportedState) { _reportedState = _state; CrashReports.SetScreen(_state.ToString()); }
             RewardedAds.Tick();
             AppUpdates.Tick();
             CloudSave.Tick();
@@ -1405,7 +1408,8 @@ namespace CircuitCube.Game
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Back();
 
-            if (_board != null && !_pressed && _spin.sqrMagnitude > 0.01f && !_busy)
+            // the Home cube keeps turning while the screen is touched; in play a press holds the board still
+            if (_board != null && (!_pressed || _state == State.Home) && _spin.sqrMagnitude > 0.01f && !_busy)
             {
                 Rotate(_spin.x * dt, _spin.y * dt);
                 if (_state != State.Home) _spin *= Mathf.Exp(-4f * dt);
@@ -1544,7 +1548,11 @@ namespace CircuitCube.Game
             {
                 _pressed = false;
                 if (_overUi) return;
-                if (!_dragging) { _spin = Vector2.zero; TryTap(_lastPos); }
+                if (!_dragging)
+                {
+                    if (_state == State.Playing) _spin = Vector2.zero;   // a tap must not stop the Home cube
+                    TryTap(_lastPos);
+                }
                 else if (_spin.magnitude > 900f) _spin = _spin.normalized * 900f;
             }
         }

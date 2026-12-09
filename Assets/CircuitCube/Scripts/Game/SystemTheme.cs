@@ -25,6 +25,7 @@ namespace CircuitCube.Game
             catch (System.Exception e)
             {
                 Debug.LogWarning("[CircuitCube] Could not read the system theme: " + e.Message);
+                CrashReports.Report(e, "system_theme");
                 return true;
             }
 #else

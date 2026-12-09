@@ -161,7 +161,7 @@ namespace CircuitCube.Game
         static PendingFile LoadPending()
         {
             try { if (File.Exists(PendingPath)) return JsonUtility.FromJson<PendingFile>(File.ReadAllText(PendingPath)) ?? new PendingFile(); }
-            catch (Exception e) { Debug.LogWarning("[Ranks] pending unreadable: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Ranks] pending unreadable: " + e.Message); CrashReports.Report(e, "ranks_pending_read"); }
             return new PendingFile();
         }
 
@@ -172,7 +172,7 @@ namespace CircuitCube.Game
                 Directory.CreateDirectory(Path.GetDirectoryName(PendingPath));
                 File.WriteAllText(PendingPath, JsonUtility.ToJson(_pending));
             }
-            catch (Exception e) { Debug.LogWarning("[Ranks] pending not saved: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Ranks] pending not saved: " + e.Message); CrashReports.Report(e, "ranks_pending_save"); }
         }
 
         /// <summary>The top <paramref name="limit"/> rows of a board and the player's own row.</summary>
@@ -245,7 +245,7 @@ namespace CircuitCube.Game
                     if (!string.IsNullOrEmpty(code))
                     {
                         try { await auth.SignInWithGooglePlayGamesAsync(code); done = true; }
-                        catch (Exception e) { Debug.LogWarning("[Ranks] Play Games sign-in refused, anonymous instead: " + e.Message); }
+                        catch (Exception e) { Debug.LogWarning("[Ranks] Play Games sign-in refused, anonymous instead: " + e.Message); CrashReports.Report(e, "ranks_pgs_signin"); }
                     }
                     if (!done) await auth.SignInAnonymouslyAsync();
                 }
@@ -257,6 +257,7 @@ namespace CircuitCube.Game
             catch (Exception e)
             {
                 Debug.LogWarning("[Ranks] sign-in: " + e.Message);
+                CrashReports.Report(e, "ranks_signin");
                 _nextTry = Time.realtimeSinceStartup + RetrySeconds;
             }
             _signingIn = false;
@@ -295,6 +296,7 @@ namespace CircuitCube.Game
             {
                 _nextTry = Time.realtimeSinceStartup + RetrySeconds;
                 Debug.LogWarning("[Ranks] check-in: " + e.Message);
+                CrashReports.Report(e, "ranks_checkin");
             }
             _checkingIn = false;
         }
@@ -316,6 +318,7 @@ namespace CircuitCube.Game
             catch (Exception e)
             {
                 Debug.LogWarning("[Ranks] send: " + e.Message);
+                CrashReports.Report(e, "ranks_send");
                 _nextTry = Time.realtimeSinceStartup + RetrySeconds;
             }
             if (drop && _pending.runs.Count > 0 && _pending.runs[0] == run) { _pending.runs.RemoveAt(0); SavePending(); }
@@ -341,7 +344,7 @@ namespace CircuitCube.Game
                 catch (Exception) { page.Mine = null; }   // no score on this board yet
                 page.Ok = true;
             }
-            catch (Exception e) { Debug.LogWarning("[Ranks] board " + board + ": " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Ranks] board " + board + ": " + e.Message); CrashReports.Report(e, "ranks_board"); }
             done?.Invoke(page);
         }
 
@@ -362,6 +365,7 @@ namespace CircuitCube.Game
             catch (Exception e)
             {
                 Debug.LogWarning("[Ranks] rename: " + e.Message);
+                CrashReports.Report(e, "ranks_rename");
                 reply = new NameReply { error = "offline" };
             }
             done?.Invoke(reply);
@@ -380,7 +384,7 @@ namespace CircuitCube.Game
                 Name = reply;
                 NameChanged?.Invoke();
             }
-            catch (Exception e) { Debug.LogWarning("[Ranks] name state: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Ranks] name state: " + e.Message); CrashReports.Report(e, "ranks_name_state"); }
         }
 
         static async void ReportAsync(string playerId, string name, string board, Action<bool> done)
@@ -393,7 +397,7 @@ namespace CircuitCube.Game
                 ok = reply != null && reply.ok;
                 if (reply != null && !reply.ok) Debug.LogWarning("[Ranks] report refused: " + reply.error);
             }
-            catch (Exception e) { Debug.LogWarning("[Ranks] report: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[Ranks] report: " + e.Message); CrashReports.Report(e, "ranks_report"); }
             done?.Invoke(ok);
         }
 #endif

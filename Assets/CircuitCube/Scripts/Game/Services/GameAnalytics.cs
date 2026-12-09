@@ -62,6 +62,7 @@ namespace CircuitCube.Game
             _failed = true;
             Queue.Clear();
             Debug.LogWarning("[Analytics] off: " + why);
+            CrashReports.Problem("analytics", why);
         }
 
         /// <summary>Log an event. Values may be string, int, long, float, double or bool.</summary>
