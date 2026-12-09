@@ -16,10 +16,10 @@ TEAL, TEAL_DIM, CARD, TEXT = (70, 184, 198), (70, 184, 198, 90), (22, 28, 44, 23
 
 # Player-facing copy is Vietnamese (the game's language on the owner's device), so it lives in a locale file.
 COPY = json.loads((Path(__file__).resolve().parent / 'copy.vi.json').read_text(encoding='utf-8'))
-# one tutorial level played through (m1-m8: blue, spin, purple mix, Expert), then Undo and Hint from level 3;
+# one tutorial level played through (m1-m8: blue, spin, purple mix, Expert), then level 3 played through (extra tap, Undo, Hint);
 # frame, may continue (the step's task is done)
 FRAMES = [('m1', False), ('m2', True), ('m3', True), ('m4', False), ('m5', False), ('m6', True), ('m7', True),
-          ('m8', True), ('u1', False), ('h1', False)]
+          ('m8', True), ('n1', False), ('n2', False), ('n3', False), ('n4', True)]
 RESULT = 'm8'
 
 

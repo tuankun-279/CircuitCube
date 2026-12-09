@@ -8,8 +8,10 @@
     "m6": "6. Đã nối: chạm để tiếp tục",
     "m7": "7. Chỉ sáng hộp ghép màu",
     "m8": "8. Màn thưởng XUẤT SẮC + Lumi",
-    "u1": "Màn 3. Hoàn tác: chỉ sáng nút",
-    "h1": "Màn 3. Gợi ý: chỉ sáng nút"
+    "n1": "Màn 3. Bấm thử ô này (thừa 1 lượt)",
+    "n2": "Chỉ sáng Hoàn tác: bấm để trả lại",
+    "n3": "Chỉ sáng Gợi ý: bấm để xoay giúp",
+    "n4": "Đèn vàng sáng: chạm để tiếp tục"
   },
   "skip": "Bỏ qua  ›",
   "continue": "Chạm để tiếp tục",
