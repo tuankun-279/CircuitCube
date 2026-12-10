@@ -19,14 +19,14 @@
     },
     {
       "index": 3,
-      "version": 1,
-      "count": 6
+      "version": 2,
+      "count": 12
     }
   ],
   "enable": true,
   "endless": false,
   "icon": "dodeca",
   "id": "dodeca",
-  "levelCount": 306,
+  "levelCount": 312,
   "name": "Galaxy"
 }

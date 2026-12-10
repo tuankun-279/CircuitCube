@@ -2,9 +2,14 @@
   "version": 6,
   "cross": [
     {
-      "id": "cross-22",
+      "id": "cross-11",
+      "arm": 1,
+      "thick": 1
+    },
+    {
+      "id": "cross-21",
       "arm": 2,
-      "thick": 2
+      "thick": 1
     },
     {
       "id": "cross-31",
@@ -24,10 +29,6 @@
     {
       "id": "cube-4",
       "n": 4
-    },
-    {
-      "id": "cube-5",
-      "n": 5
     }
   ],
   "dodeca": [
@@ -59,10 +60,6 @@
     {
       "id": "geo-3",
       "n": 3
-    },
-    {
-      "id": "geo-4",
-      "n": 4
     }
   ],
   "octa": [
@@ -91,10 +88,6 @@
     {
       "id": "tetra-5",
       "n": 5
-    },
-    {
-      "id": "tetra-6",
-      "n": 6
     }
   ],
   "tower": [

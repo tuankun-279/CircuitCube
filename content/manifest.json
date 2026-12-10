@@ -72,11 +72,11 @@
       }
     }
   ],
-  "contentVersion": 16,
-  "cdn": "https://cdn.jsdelivr.net/gh/tuankun-279/CircuitCube@336ea341626031ab1733e420eea8407eeef9cf53/content/",
+  "contentVersion": 17,
+  "cdn": "",
   "challenge": {
-    "id": "2026-W49",
-    "start": "2026-12-03T00:00:00Z",
+    "id": "2026-W50",
+    "start": "2026-12-10T00:00:00Z",
     "days": 7,
     "groups": [
       "cube",
