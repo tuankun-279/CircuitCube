@@ -72,3 +72,7 @@ __pycache__/
 
 # players sync settings of this PC (ids, closed-test start)
 /Tools/LevelLab/players_sync.local.json
+
+# Local signing for release builds (Tools/Circuit Cube/Build)
+/signing.local.json
+/Builds/

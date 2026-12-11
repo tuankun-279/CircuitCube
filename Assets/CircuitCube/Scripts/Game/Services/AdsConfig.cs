@@ -39,7 +39,8 @@ namespace CircuitCube.Game
             string real = placement == AdPlacement.Hint ? AndroidHint : placement == AdPlacement.Undo ? AndroidUndo : Or(AndroidTrial, AndroidHint);
             string test = TestRewardedAndroid;
 #endif
-            return UseTestAds || string.IsNullOrEmpty(real) ? test : real;
+            // development builds (and the Editor) never show real ads, so testing cannot count as invalid traffic
+            return UseTestAds || Debug.isDebugBuild || string.IsNullOrEmpty(real) ? test : real;
         }
 
         static string Or(string a, string b) => string.IsNullOrEmpty(a) ? b : a;
