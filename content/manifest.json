@@ -8,7 +8,7 @@
     "hintsPerLevel": 3,
     "hintPenalty": 1,
     "undosPerLevel": 5,
-    "adsOn": 0,
+    "adsOn": 1,
     "adsTesters": "",
     "updateBelow": 0,
     "minScore": 3,
