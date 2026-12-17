@@ -73,7 +73,7 @@
     }
   ],
   "contentVersion": 18,
-  "cdn": "",
+  "cdn": "https://cdn.jsdelivr.net/gh/tuankun-279/CircuitCube@cd443ccaf0b0201479f63765fc7cfc52a41ca9b3/content/",
   "challenge": {
     "id": "2026-W51",
     "start": "2026-12-17T00:00:00Z",
