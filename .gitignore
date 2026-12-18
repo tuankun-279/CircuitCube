@@ -76,3 +76,7 @@ __pycache__/
 # Local signing for release builds (Tools/Circuit Cube/Build)
 /signing.local.json
 /Builds/
+
+# UMP consent test devices of this PC (hashed device ids, development builds only)
+/Assets/CircuitCube/Resources/UmpTestDevices.txt
+/Assets/CircuitCube/Resources/UmpTestDevices.txt.meta
