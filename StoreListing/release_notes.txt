@@ -1,18 +1,83 @@
 Release notes for Play Console (paste each block into its language; max 500 characters each).
-1.5.0 (version code 10), since 1.4.2 (9).
+1.6.0 (version code 11), since 1.5.0 (10).
 
 <en-US>
-• Pick your name for the leaderboards after the tutorial. Players from earlier versions keep their name and can rename once for free in Settings.
-• Names are checked: rude names and names that look like the game's team are not allowed.
-• Long-press a name on a leaderboard to report it. The team checks every report.
-• Settings now links to the Terms and to delete your data.
-• Fixed: some labels (Shapes, Progress) could stay in English in Vietnamese.
+• Hints now carry over. Start with 3, earn 1 per 10 EXPERT levels (no hint/undo), max 10.
+• Out of hints? Watch a video for one (once per level).
+• After 10 levels in a shape, watch a video to play the first 3 of the next locked shape.
+• New tutorial: one level, step by step, with pictures.
+• 9 languages now, incl. Vietnamese, German, Japanese and Portuguese. Change in Settings.
+• Fixes: home cube spins after a tap, name box not hidden by keyboard, better crash reports.
 </en-US>
 
 <vi-VN>
-• Chọn tên của bạn cho bảng xếp hạng sau phần hướng dẫn. Người chơi từ phiên bản cũ giữ nguyên tên và được đổi tên miễn phí 1 lần trong Cài đặt.
-• Tên được kiểm tra: tên thô tục hoặc giống tên đội ngũ trò chơi sẽ không được chấp nhận.
-• Nhấn giữ một tên trên bảng xếp hạng để báo cáo; đội ngũ xem xét mọi báo cáo.
-• Cài đặt có liên kết tới Điều khoản và mục Xóa dữ liệu của tôi.
-• Sửa lỗi: một số nhãn (Khối, Tiến độ) vẫn hiện tiếng Anh khi chơi bằng tiếng Việt.
+• Gợi ý giờ được giữ qua các màn. Bắt đầu 3, cứ 10 màn CHUYÊN GIA (không gợi ý/hoàn tác) được thêm 1, tối đa 10.
+• Hết gợi ý? Xem video để nhận 1 (mỗi màn 1 lần).
+• Chơi 10 màn một khối, xem 1 video để chơi 3 màn đầu của khối khóa kế tiếp.
+• Hướng dẫn mới: một màn từng bước, có hình ảnh.
+• Giờ có 9 ngôn ngữ, gồm Đức, Nhật, Hàn, Bồ Đào Nha. Đổi trong Cài đặt.
+• Sửa lỗi: khối ở màn hình chính vẫn xoay sau khi chạm, ô tên không bị bàn phím che, báo cáo sự cố tốt hơn.
 </vi-VN>
+
+<de-DE>
+• Tipps bleiben jetzt erhalten. Start mit 3, je 10 PROFI-Level (ohne Tipp/Undo) +1, max. 10.
+• Keine Tipps? Kurzes Video = 1 Tipp (1x pro Level).
+• Nach 10 Leveln einer Form: Video ansehen, erste 3 Level der nächsten spielen.
+• Neues Tutorial: ein Level Schritt für Schritt, mit Bildern.
+• Jetzt 9 Sprachen, u. a. Vietnamesisch. Ändern in den Einstellungen.
+• Fixes: Würfel im Startmenü dreht sich weiter, Namensfeld nicht hinter der Tastatur, bessere Absturzberichte.
+</de-DE>
+
+<es-ES>
+• Las pistas se conservan. Empiezas con 3, +1 por cada 10 niveles EXPERTO (sin pista ni deshacer), máx. 10.
+• ¿Sin pistas? Un vídeo corto = 1 pista (1 vez por nivel).
+• Tras 10 niveles de una forma, un vídeo da los 3 primeros de la siguiente.
+• Nuevo tutorial: un nivel paso a paso, con imágenes.
+• Ya en 9 idiomas, incl. vietnamita. Cámbialo en Ajustes.
+• Arreglos: el cubo de inicio gira tras un toque, el teclado no tapa el nombre, mejores informes de errores.
+</es-ES>
+
+<fr-FR>
+• Indices conservés. Départ avec 3, +1 tous les 10 niveaux EXPERT (sans indice/annulation), max 10.
+• Plus d'indices ? Une vidéo = 1 indice (1 fois par niveau).
+• Après 10 niveaux d'une forme, une vidéo donne les 3 premiers de la suivante.
+• Nouveau tutoriel : un niveau pas à pas, en images.
+• Désormais en 9 langues, dont le vietnamien. À changer dans Réglages.
+• Correctifs : le cube d'accueil tourne après un tap, le clavier ne cache plus le nom, meilleurs rapports de crash.
+</fr-FR>
+
+<it-IT>
+• Suggerimenti conservati. Parti con 3, +1 ogni 10 livelli ESPERTO (senza suggerimenti/annulla), max 10.
+• Finiti? Un video = 1 suggerimento (1 volta a livello).
+• Dopo 10 livelli di una forma, un video sblocca i primi 3 della successiva.
+• Nuovo tutorial: un livello passo passo, con immagini.
+• Ora in 9 lingue, tra cui vietnamita. Cambia in Impostazioni.
+• Correzioni: il cubo della home gira dopo un tocco, la tastiera non copre il nome, report di crash migliori.
+</it-IT>
+
+<ja-JP>
+• ヒントがレベルをまたいで持ち越せるように。最初は3個で、達人（ヒントなし・元に戻すなし）を10レベル達成するごとに1個もらえます（最大10個）。
+• ヒントがなくなったら、短い動画を見て1個ゲット（1レベルに1回）。
+• 1つの形で10レベル遊ぶと、動画1本で次のロック中の形の最初の3レベルを先に遊べます。
+• 新しいチュートリアル：1レベルをステップごとに、長い文章ではなく絵で説明。
+• 9言語に対応：英語、ベトナム語、ドイツ語、スペイン語、フランス語、イタリア語、日本語、韓国語、ポルトガル語。設定で変更できます。
+• 修正：ホーム画面のキューブがタップ後も回り続けます。名前入力欄がキーボードに隠れなくなりました。クラッシュ報告も改善。
+</ja-JP>
+
+<ko-KR>
+• 힌트가 이제 레벨을 넘어 이어져요. 처음엔 3개, 고수(힌트·되돌리기 없음) 10레벨마다 1개 추가, 최대 10개.
+• 힌트가 떨어졌나요? 짧은 영상을 보면 1개 받아요(레벨당 1회).
+• 한 도형에서 10레벨을 끝내면, 영상 1개로 다음 잠긴 도형의 첫 3레벨을 미리 해볼 수 있어요.
+• 새 튜토리얼: 긴 글 대신 그림으로 한 레벨을 단계별로 배워요.
+• 9개 언어 지원: 영어, 베트남어, 독일어, 스페인어, 프랑스어, 이탈리아어, 일본어, 한국어, 포르투갈어. 설정에서 바꿀 수 있어요.
+• 수정: 홈 화면 큐브가 탭 후에도 계속 돌아요. 이름 입력창이 키보드에 가려지지 않아요. 오류 보고도 개선.
+</ko-KR>
+
+<pt-BR>
+• As dicas se mantêm. Comece com 3 e ganhe +1 a cada 10 níveis EXPERT (sem dica nem desfazer), até 10.
+• Sem dicas? Um vídeo = 1 dica (1 vez por nível).
+• Após 10 níveis numa forma, um vídeo libera os 3 primeiros da próxima.
+• Novo tutorial: um nível passo a passo, com imagens.
+• Agora em 9 idiomas, incl. vietnamita. Mude em Configurações.
+• Correções: o cubo da tela inicial gira após um toque, o teclado não cobre o nome, relatórios de falhas melhores.
+</pt-BR>

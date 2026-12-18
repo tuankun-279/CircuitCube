@@ -58,6 +58,8 @@ namespace CircuitCube.Game
                 // a returning player who already answered can get ads while the consent info refreshes
                 if (ConsentInformation.CanRequestAds()) StartSdk();
                 var request = new ConsentRequestParameters { TagForUnderAgeOfConsent = false };
+                var debug = ConsentDebug.Settings();   // development builds only: show the form as in the EEA
+                if (debug != null) request.ConsentDebugSettings = debug;
                 ConsentInformation.Update(request, updateError => MobileAdsEventExecutor.ExecuteInUpdate(() =>
                 {
                     if (updateError != null)

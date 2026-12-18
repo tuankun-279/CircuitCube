@@ -99,6 +99,7 @@ There is no `ads.local.json` in this project.
   UseTestAds off. Ad unit ids are not secret.
 - Development builds and the Editor always use Google's test ads (`AdsConfig.UnitFor` checks `Debug.isDebugBuild`).
 - Whether ads show at all is a live switch (`adsOn`) on the server. It is separate from the build.
+- To test Google's EEA consent form on a phone with a Dev APK, see `docs/UMP-EEA-TEST.md`.
 
 ## Firebase config
 
