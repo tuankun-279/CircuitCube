@@ -1,0 +1,20 @@
+{
+  "labels": {
+    "m1": "1. Nối dây xanh: chỉ sáng đoạn dây",
+    "m2": "2. Đã nối: chạm để tiếp tục",
+    "m3": "3. Chỉ sáng bộ đếm đèn",
+    "m4": "4. Vuốt để xoay khối sang mặt bên",
+    "m5": "5. Trộn màu tím: chỉ sáng đoạn dây",
+    "m6": "6. Đã nối: chạm để tiếp tục",
+    "m7": "7. Chỉ sáng hộp ghép màu",
+    "m8": "13. Màn thưởng XUẤT SẮC + Lumi",
+    "p1": "8. Kéo lên để xem mặt trên",
+    "p2": "9. Bấm thử ô này (thừa 1 lượt)",
+    "p3": "10. Chỉ sáng Hoàn tác: bấm để trả lại",
+    "p4": "11. Chỉ sáng Gợi ý: bấm để xoay giúp",
+    "p5": "12. Đèn vàng sáng: chạm để tiếp tục"
+  },
+  "skip": "Bỏ qua  ›",
+  "continue": "Chạm để tiếp tục",
+  "expert_line": "Không thừa lượt, không trợ giúp\n= XUẤT SẮC!"
+}

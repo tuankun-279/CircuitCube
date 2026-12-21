@@ -58,6 +58,7 @@ namespace CircuitCube.Game
         string _levelCheck = "";   // the level's check from its data file (empty for generated levels)
         CubeBoardView _board;
         int _moves, _hintsLeft, _hintsUsed, _undosLeft, _undosUsed;
+        int _adHints;   // hints from a rewarded ad in this level (bank levels only)
         /// <summary>Rotation of every tile when the level started, to count the fewest taps to the finished board.</summary>
         int[] _startRot = new int[0];
         /// <summary>Time spent playing the level: stops while a card or Lumi's note is open, the app is in the background or an ad shows.</summary>
@@ -77,6 +78,7 @@ namespace CircuitCube.Game
         bool _pressed, _dragging, _overUi;
         Vector2 _pressPos, _lastPos;
         Vector2 _spin;
+        State _reportedState = (State)(-1);   // the screen last sent to Crashlytics
         float _dragThreshold;
         readonly List<RaycastResult> _uiHits = new List<RaycastResult>();
         PointerEventData _ped;
@@ -120,8 +122,8 @@ namespace CircuitCube.Game
                 if (_state != State.Playing || _busy || CardOpen) return;
                 if (InFtue) { StartFtueLevel(_ftue, false); return; }
                 if (_weeklySlot > 0) { StartWeekly(_group, _weeklySlot); return; }
-                LogRestart();
-                StartLevel(_group, _level.Number);
+                if (!InTrial) LogRestart();
+                ReplayLevel();
             });
             hud.HintButton.onClick.AddListener(UseHint);
             hud.UndoButton.onClick.AddListener(Undo);
@@ -133,7 +135,7 @@ namespace CircuitCube.Game
 
             var r = UI.Result;
             r.Primary.onClick.AddListener(NextLevel);
-            r.SecondaryA.onClick.AddListener(() => { if (InFtue) StartFtueLevel(_ftue, false); else StartLevel(_group, _level.Number); });
+            r.SecondaryA.onClick.AddListener(() => { if (InFtue) StartFtueLevel(_ftue, false); else ReplayLevel(); });
             r.SecondaryB.onClick.AddListener(ShowHome);
             UI.Tip.Primary.onClick.AddListener(CloseTip);
 
@@ -150,7 +152,7 @@ namespace CircuitCube.Game
             var st = UI.Settings;
             st.Close.onClick.AddListener(CloseSettings);
             st.Resume.onClick.AddListener(CloseSettings);
-            st.Restart.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); if (InFtue) StartFtueLevel(_ftue, false); else if (_weeklySlot > 0) StartWeekly(_group, _weeklySlot); else { LogRestart(); StartLevel(_group, _level.Number); } });
+            st.Restart.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); if (InFtue) StartFtueLevel(_ftue, false); else if (_weeklySlot > 0) StartWeekly(_group, _weeklySlot); else { if (!InTrial) LogRestart(); ReplayLevel(); } });
             st.Home.onClick.AddListener(() => { CloseSettings(); AppReview.Quit(); SaveInProgress(); ShowHome(); });
             st.ThemePicked += SetTheme;
             st.ZoomButtonsChanged += UpdateZoomPanel;
@@ -161,9 +163,9 @@ namespace CircuitCube.Game
 
         void Start()
         {
+            CrashReports.Init();   // first, so errors while the rest starts are reported
             GameAnalytics.Init();
             SendLeftoverQuit();
-            CrashReports.Init();
             RewardedAds.Init();
             Loc.Changed += OnLanguageChanged;
             CloudSave.Init();
@@ -303,7 +305,7 @@ namespace CircuitCube.Game
             if (_state != State.Playing || _level == null || _cheat || InFtue || _weeklySlot > 0) return;
             int serial = GameData.SerialAt(_group, _level.Number);
             if (serial <= 0) return;
-            var ip = new InProgress { serial = serial, position = _level.Number, check = _levelCheck, moves = _moves, hintsUsed = _hintsUsed, undosUsed = _undosUsed, seconds = _playSeconds, taps = _tapsWhole ? new List<int>(_taps) : new List<int>() };
+            var ip = new InProgress { serial = serial, position = _level.Number, check = _levelCheck, moves = _moves, hintsUsed = _hintsUsed, adHints = _adHints, undosUsed = _undosUsed, seconds = _playSeconds, taps = _tapsWhole ? new List<int>(_taps) : new List<int>() };
             var sb = new System.Text.StringBuilder(_level.Tiles.Length);
             for (int i = 0; i < _level.Tiles.Length; i++)
             {
@@ -331,6 +333,7 @@ namespace CircuitCube.Game
             else _tapsWhole = false;
             _hintsUsed = ip.hintsUsed;
             _hintsLeft = Mathf.Max(0, HintsPerLevel - _hintsUsed);
+            _adHints = ip.adHints;
             _undosUsed = ip.undosUsed;
             _undosLeft = Mathf.Max(0, UndosPerLevel - _undosUsed);
         }
@@ -354,6 +357,7 @@ namespace CircuitCube.Game
             if (UI.Boards != null) UI.Boards.gameObject.SetActive(false);
             if (UI.WeeklyResult != null) UI.WeeklyResult.gameObject.SetActive(false);
             if (UI.NameSheet != null) UI.NameSheet.gameObject.SetActive(false);
+            if (UI.Report != null) UI.Report.gameObject.SetActive(false);
             UI.Dim.SetActive(false);
             ResetCardRise();
             if (UI.Fx != null) UI.Fx.HideAll();
@@ -364,13 +368,15 @@ namespace CircuitCube.Game
         bool CardOpen => UI.Result.gameObject.activeSelf || UI.Tip.gameObject.activeSelf
                          || UI.Unlock.gameObject.activeSelf || UI.Settings.gameObject.activeSelf
                          || (UI.Boards != null && UI.Boards.gameObject.activeSelf) || (UI.WeeklyResult != null && UI.WeeklyResult.gameObject.activeSelf)
-                         || (UI.NameSheet != null && UI.NameSheet.gameObject.activeSelf);
+                         || (UI.NameSheet != null && UI.NameSheet.gameObject.activeSelf)
+                         || (UI.Report != null && UI.Report.gameObject.activeSelf);
 
         void OpenSettings(bool paused)
         {
             GameAudio.Play(Sfx.PanelOpen);
             UI.Dim.SetActive(true);
             UI.Settings.Open(paused);
+            FillSettingsName();
         }
 
         void CloseSettings()
@@ -422,7 +428,7 @@ namespace CircuitCube.Game
             h.GroupFill.anchorMax = new Vector2(info.endless ? 1f : Mathf.Clamp01(CubeSave.Beaten(g) / (float)total), h.GroupFill.anchorMax.y);
             var icon = GroupIcon(g);
             if (icon != null) h.GroupIcon.sprite = icon;
-            bool anyNew = false;
+            bool anyNew = ShapeTrial.Waiting();   // a shape trial to take or finish also lights the dot
             for (int i = 0; i < GameData.GroupCount; i++) anyNew |= CubeSave.HasNewLevels(i);
             if (h.ShapesBadge != null) h.ShapesBadge.SetActive(anyNew);
             FillHomeRanks();
@@ -457,6 +463,7 @@ namespace CircuitCube.Game
                 else card.Set(IconIndex(g), Loc.T(info.name), Loc.T(info.blurb), open, info.endless ? CubeSave.Beaten(g) : Mathf.Min(CubeSave.Beaten(g), total),
                     total, info.endless, hint, () => ShowLevels(group));
                 card.SetNew(CubeSave.HasNewLevels(g));
+                SetTrialCard(card, g);
             }
             HideRest(s.List, next);
         }
@@ -581,8 +588,9 @@ namespace CircuitCube.Game
 
         void Back()
         {
-            if (UI.Settings.gameObject.activeSelf) { CloseSettings(); return; }
+            if (UI.Settings.gameObject.activeSelf) { if (!UI.Settings.CloseLanguageSheet()) CloseSettings(); return; }
             if (UI.Tip.gameObject.activeSelf) { CloseTip(); return; }
+            if (UI.Report != null && UI.Report.gameObject.activeSelf) { CloseReport(); return; }
             if (UI.NameSheet != null && UI.NameSheet.gameObject.activeSelf) { CloseNameSheet(); return; }
             if (UI.Boards != null && UI.Boards.gameObject.activeSelf) { CloseBoards(); return; }
             if (UI.WeeklyResult != null && UI.WeeklyResult.gameObject.activeSelf) { ShowWeekly(_weekGroup); return; }
@@ -590,7 +598,7 @@ namespace CircuitCube.Game
             {
                 case State.Weekly: ShowHome(); break;
                 case State.Playing: if (!_busy) OpenSettings(true); break;
-                case State.Won: if (_weeklySlot > 0) ShowWeekly(_weekGroup); else ShowLevels(_group); break;
+                case State.Won: if (_weeklySlot > 0) ShowWeekly(_weekGroup); else if (InTrial) ShowShapes(); else ShowLevels(_group); break;
                 case State.Levels: ShowShapes(); break;
                 case State.Shapes: ShowHome(); break;
                 default: Application.Quit(); break;
@@ -600,6 +608,7 @@ namespace CircuitCube.Game
         void NextLevel()
         {
             if (InFtue) { CloseCards(); ClearNotes(); FtueNext(); return; }
+            if (InTrial) { TrialNext(); return; }
             if (_unlockedGroup >= 0)
             {
                 // offer the new shape first; "Later" comes back here with the offer cleared
@@ -630,9 +639,11 @@ namespace CircuitCube.Game
         void StartLevel(int group, int number) => StartLevel(group, number, false);
 
         /// <param name="cheat">Debug menu: play any level of any group without unlocking it first.</param>
-        void StartLevel(int group, int number, bool cheat)
+        /// <param name="trial">A shape trial level (ShapeTrial): played like a cheat level (nothing saved), its own analytics.</param>
+        void StartLevel(int group, int number, bool cheat, bool trial = false)
         {
             QuitAttempt();
+            _trialGroup = trial ? group : -1;
             int max = GameData.MaxLevel(group);
             if (cheat) number = Mathf.Clamp(number, 1, max);
             else
@@ -641,7 +652,7 @@ namespace CircuitCube.Game
                 number = Mathf.Clamp(Mathf.Min(number, CubeSave.Unlocked(group)), 1, max);
             }
             _group = group;
-            CubeSave.CurrentGroup = group;
+            if (!trial) CubeSave.CurrentGroup = group;   // a trial keeps Home on the player's own shape
             _tw.Clear();
             _ftue = 0;
             _weeklySlot = 0;
@@ -662,6 +673,7 @@ namespace CircuitCube.Game
             _moves = 0;
             _hintsUsed = 0;
             _hintsLeft = HintsPerLevel;
+            _adHints = 0;
             _undosUsed = 0;
             _undosLeft = UndosPerLevel;
             _undo.Clear();
@@ -672,7 +684,7 @@ namespace CircuitCube.Game
             if (!cheat) RestoreInProgress();
             CrashReports.SetLevel(GameData.Group(group).id, number);
             _zoomLogged = false;
-            GameAnalytics.Log("level_start", LevelParams(("resumed", _moves > 0)));
+            if (!trial) GameAnalytics.Log("level_start", LevelParams(("resumed", _moves > 0)));
             if (!cheat) _attempt.Begin(GameData.Group(group).id, number, GameData.SerialAt(group, number), GameData.RevAt(group, number), ContentVersion);
             _busy = false;
             _state = State.Playing;
@@ -684,7 +696,7 @@ namespace CircuitCube.Game
 
             var hud = UI.Hud;
             hud.Show();
-            hud.Title.text = Loc.Upper(Loc.T(GameData.Group(group).name)) + "  " + number;
+            hud.Title.text = HudTitle();
             hud.Tip.text = (group == 0 && number <= 3) || !CubeSave.SeenHowTo ? Loc.T("Drag to turn the shape  ·  Tap a tile to rotate it") : "";
             // the first levels with mixed colours spell the mixes out
             string mixes = CubeSave.MixWins < MixFormulaWins ? MixFormula(_level.Colors) : null;
@@ -1018,17 +1030,18 @@ namespace CircuitCube.Game
                 _shownSecond = sec;
                 hud.Status.SetText(_statusFmt, _moves, sec / 60, sec % 60);
             }
-            if (_hintsLeft != _shownHints)
+            int hints = HintBadge();
+            if (hints != _shownHints)
             {
-                _shownHints = _hintsLeft;
-                hud.HintCount.text = Num(_hintsLeft);
+                _shownHints = hints;
+                hud.HintCount.text = hints == AdBadge ? Loc.T("AD") : Num(hints);
             }
             if (_undosLeft != _shownUndos)
             {
                 _shownUndos = _undosLeft;
                 if (hud.UndoCount != null) hud.UndoCount.text = Num(_undosLeft);
             }
-            hud.HintButton.interactable = _hintsLeft > 0;
+            hud.HintButton.interactable = CanHint;
             hud.UndoButton.interactable = _undosLeft > 0 && _undo.Count > 0;
             int lit = _board.LitLamps, total = _board.TotalLamps;
             if (lit == _shownLit && total == _shownTotal) return;
@@ -1074,8 +1087,8 @@ namespace CircuitCube.Game
         /// </summary>
         void Undo()
         {
-            if (_state != State.Playing || _busy || CardOpen || _undosLeft <= 0 || !CanUndo()) return;
-            if (FtueFreeHelp) { DoUndo(); return; }
+            if (_state != State.Playing || _busy || CardOpen || _undosLeft <= 0 || !CanUndo() || !FtueAllows(Wait.Undo)) return;
+            if (FtueFreeHelp) { DoUndo(); LessonUndone(); return; }
             WithAd(AdPlacement.Undo, DoUndo);
         }
 
@@ -1126,12 +1139,34 @@ namespace CircuitCube.Game
             + "When two sources share a wire their colours mix: Red + Blue = Purple, Red + Yellow = Orange, Blue + Yellow = Green.\n\n"
             + "Solve it with as few wasted moves as you can for three stars."), Loc.T("Got it"), null);
 
-        /// <summary>Fix one wrong tile. Each hint costs a rewarded ad; a level allows <see cref="HintsPerLevel"/> of them.</summary>
+        /// <summary>Real levels take hints from the <see cref="HintBank"/>; the tutorial and the weekly challenge keep their own count.</summary>
+        bool BankHints => !InFtue && _weeklySlot == 0;
+
+        bool AdHintLeft => _adHints < GameData.Rules.hintAdsPerLevel;
+
+        bool CanHint => BankHints ? HintBank.Count > 0 || AdHintLeft : _hintsLeft > 0;
+
+        /// <summary>The hint button's badge: the hints in hand, or <see cref="AdBadge"/> when the next one comes from an ad.</summary>
+        const int AdBadge = -2;
+        int HintBadge()
+        {
+            if (!BankHints) return _hintsLeft;
+            int bank = HintBank.Count;
+            return bank > 0 ? bank : AdHintLeft ? AdBadge : 0;
+        }
+
+        /// <summary>
+        /// Fix one wrong tile. Real levels spend a hint from the bank; with the bank empty a rewarded ad gives one,
+        /// once a level (hintAdsPerLevel). The tutorial's hints are free.
+        /// </summary>
         void UseHint()
         {
-            if (_state != State.Playing || _busy || _hintsLeft <= 0 || CardOpen || !HasHintTile()) return;
-            if (FtueFreeHelp) { DoHint(); return; }
-            WithAd(AdPlacement.Hint, DoHint);
+            if (_state != State.Playing || _busy || CardOpen || !HasHintTile() || !FtueAllows(Wait.Hint)) return;
+            if (FtueFreeHelp) { if (_hintsLeft > 0) DoHint("free"); return; }
+            if (!BankHints) { if (_hintsLeft > 0) WithAd(AdPlacement.Hint, () => DoHint("ad")); return; }
+            if (HintBank.Spend()) { DoHint("bank"); return; }
+            if (!AdHintLeft) return;
+            WithAd(AdPlacement.Hint, () => { _adHints++; DoHint("ad"); });
         }
 
         bool HasHintTile()
@@ -1140,9 +1175,9 @@ namespace CircuitCube.Game
             return false;
         }
 
-        void DoHint()
+        void DoHint(string source)
         {
-            if (_state != State.Playing || _hintsLeft <= 0) return;
+            if (_state != State.Playing || !BankHints && _hintsLeft <= 0) return;
             var candidates = new List<int>();
             var visibleFirst = new List<int>();
             Vector3 toCam = (Cam.transform.position - _board.transform.position).normalized;
@@ -1160,10 +1195,11 @@ namespace CircuitCube.Game
             int turns = Circuit.TapsToSolve(tile);
             tile.Rot += turns;
             tile.Locked = true;
-            _hintsLeft--;
+            if (!BankHints) _hintsLeft--;
             _hintsUsed++;
             GameAudio.Play(Sfx.Hint);
-            if (!InFtue) GameAnalytics.Log("hint_used", ("shape", GameData.Group(_group).id), ("level", _level.Number), ("left", _hintsLeft));
+            if (!InFtue) GameAnalytics.Log("hint_used", ("shape", GameData.Group(_group).id), ("level", _level.Number),
+                ("left", BankHints ? HintBank.Count : _hintsLeft), ("source", source));
             _board.AnimateRotation(pick, turns, 0.3f);
             bool solved = _board.Refresh();
             LessonHinted();
@@ -1181,14 +1217,15 @@ namespace CircuitCube.Game
             if (serial > 0) Ranks.SubmitShape(GameData.Group(_group).id, serial, _taps, _playSeconds);
         }
 
-        int PointsFor() => _forcePoints >= 0 ? _forcePoints : LevelScore.Points(_moves, MinTaps(), _hintsUsed, _undosUsed, GameData.Rules, InFtue ? FtueGroup : GameData.Group(_group));
+        /// <summary>The tutorial always ends on Expert (its Undo and hint are part of the lesson).</summary>
+        int PointsFor() => _forcePoints >= 0 ? _forcePoints : InFtue ? LevelScore.Expert : LevelScore.Points(_moves, MinTaps(), _hintsUsed, _undosUsed, GameData.Rules, InFtue ? FtueGroup : GameData.Group(_group));
 
         /// <summary>Fewest taps from the start to the board as it is now.</summary>
         int MinTaps() => LevelScore.MinTaps(_level.Tiles, _startRot);
 
         void Win()
         {
-            if (InFtue && _ftue != FtueResultLevel) { FtueWon(); return; }   // tutorial levels end with notes, not the card
+            if (InFtue && !_ftueCard) { FtueWon(); return; }   // the tutorial shows its lit lamps first, then the card
             if (_weeklySlot > 0) { WeeklyWin(); return; }
             _busy = true;
             _state = State.Won;
@@ -1201,13 +1238,18 @@ namespace CircuitCube.Game
             }
             ResetZoom(true);   // the box breaks open in the framed view, so the stars fly from its centre
             int points = PointsFor();
-            if (UI.Fx != null) UI.Fx.SelectWord(Loc.Vietnamese);   // XUẤT SẮC in Vietnamese
+            if (UI.Fx != null) UI.Fx.SelectWord(Loc.Current);   // XUẤT SẮC, PROFI, 達人... by language
             var fx = UI.Fx != null && !InFtue ? StreakFor(points) : (LevelScore.IsExpert(points) ? WinFx.Expert : WinFx.Stars);
             var wasOpen = new bool[GameData.GroupCount];
             for (int g = 0; g < wasOpen.Length; g++) wasOpen[g] = CubeSave.GroupOpen(g);
             bool real = !_cheat && !InFtue;
+            // a level won at Expert for the first time counts towards a free hint
+            bool firstExpert = real && LevelScore.IsExpert(points) && !LevelScore.IsExpert(CubeSave.Points(_group, _level.Number));
             if (real) { CubeSave.Complete(_group, _level.Number, points); CloudSave.MarkDirty(); }
+            bool earnedHint = firstExpert && HintBank.AddExpert();
+            if (earnedHint) GameAnalytics.Log("hint_earned", ("bank", HintBank.Count));
             if (real) SubmitExpertWin(points);
+            if (InTrial) TrialWon();
             if (real && MixFormula(_level.Colors) != null) CubeSave.MixWins++;
             int newGroup = -1;
             for (int g = 0; g < wasOpen.Length && newGroup < 0; g++) if (!wasOpen[g] && CubeSave.GroupOpen(g)) newGroup = g;
@@ -1241,7 +1283,7 @@ namespace CircuitCube.Game
             {
                 _busy = false;
                 var r = UI.Result;
-                r.Caption.text = InFtue ? Loc.F("TUTORIAL · {0} / {1}", _ftue, TutorialLevels.Count)
+                r.Caption.text = InFtue ? Loc.T("TUTORIAL")
                     : Loc.Upper(Loc.T(GameData.Group(_group).name)) + "  ·  " + Loc.F("LEVEL {0}", _level.Number);
                 r.Title.text = Loc.T("Level complete");
                 r.Stats[0].text = _moves.ToString();
@@ -1254,7 +1296,11 @@ namespace CircuitCube.Game
                 r.Stars.gameObject.SetActive(!expert);
                 if (!word && UI.Fx != null && UI.Fx.Word != null) UI.Fx.Word.gameObject.SetActive(false);
                 // the stars say how well it went; the points and hint rule stay behind the scenes
-                r.Body.text = unlocksNext ? Loc.F("New shape unlocked: {0}!", Loc.T(GameData.Group(newGroup).name)) : "";
+                string body = unlocksNext ? Loc.F("New shape unlocked: {0}!", Loc.T(GameData.Group(newGroup).name)) : "";
+                string hintNote = earnedHint ? Loc.T("+1 hint for your Expert wins!")
+                    : firstExpert && HintBank.Credit < HintBank.PerHint ? Loc.F("Expert {0} / {1} towards a free hint", HintBank.Credit, HintBank.PerHint) : "";
+                if (hintNote.Length == 0) hintNote = real ? TrialNudge() : TrialResultNote();
+                r.Body.text = body.Length > 0 && hintNote.Length > 0 ? body + "\n" + hintNote : body + hintNote;
                 // stars already in the air fill the row as they land; without them the row fills at once
                 if (_starsInFlight == 0 && !expert) r.Stars.SetPoints(points);
                 r.PrimaryLabel.text = Loc.T("Next level");
@@ -1387,10 +1433,13 @@ namespace CircuitCube.Game
         {
             RefitOnResize();
             float dt = Clock.Dt;
+            CrashReports.Tick();
+            if (_state != _reportedState) { _reportedState = _state; CrashReports.SetScreen(_state.ToString()); }
             RewardedAds.Tick();
             AppUpdates.Tick();
             CloudSave.Tick();
             Ranks.Tick();
+            TickNames();
             TickContent();
             TickMascot();
             _tw.Tick(dt);
@@ -1400,7 +1449,8 @@ namespace CircuitCube.Game
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Back();
 
-            if (_board != null && !_pressed && _spin.sqrMagnitude > 0.01f && !_busy)
+            // the Home cube keeps turning while the screen is touched; in play a press holds the board still
+            if (_board != null && (!_pressed || _state == State.Home) && _spin.sqrMagnitude > 0.01f && !_busy)
             {
                 Rotate(_spin.x * dt, _spin.y * dt);
                 if (_state != State.Home) _spin *= Mathf.Exp(-4f * dt);
@@ -1539,7 +1589,11 @@ namespace CircuitCube.Game
             {
                 _pressed = false;
                 if (_overUi) return;
-                if (!_dragging) { _spin = Vector2.zero; TryTap(_lastPos); }
+                if (!_dragging)
+                {
+                    if (_state == State.Playing) _spin = Vector2.zero;   // a tap must not stop the Home cube
+                    TryTap(_lastPos);
+                }
                 else if (_spin.magnitude > 900f) _spin = _spin.normalized * 900f;
             }
         }

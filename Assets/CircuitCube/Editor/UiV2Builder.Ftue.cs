@@ -44,6 +44,62 @@ namespace CircuitCube.EditorTools
             Debug.Log("[CircuitCube] 1.3.0 FTUE UI built.");
         }
 
+        /// <summary>
+        /// Version 1.6.0 tutorial controls (owner direction 2026-12-09): a row above the lamp bar with Skip on the left and
+        /// Tap to continue on the right. Continue lights once the step's task is done, then a tap anywhere goes on.
+        /// The note's own "Skip tutorial" link goes: the row's Skip replaces it. Run after <see cref="Ui130Ftue"/>.
+        /// Safe to run again.
+        /// </summary>
+        [MenuItem("Tools/Circuit Cube/Art V2/Build 1.6.0 FTUE Controls")]
+        public static void Ui160FtueControls()
+        {
+            var root = PrefabUtility.LoadPrefabContents(UiPrefab);
+            try
+            {
+                var tut = root.GetComponent<UIRoot>().Tutorial;
+                BuildStepControls(tut);
+                PrefabUtility.SaveAsPrefabAsset(root, UiPrefab);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CircuitCube] 1.6.0 FTUE controls built.");
+        }
+
+        static void BuildStepControls(TutorialOverlay tut)
+        {
+            var layer = (RectTransform)tut.transform;
+            // 350 px wide row, 30 px tall pills, centred 150 px above the bottom (clear of the lamp bar and its mix dots)
+            var row = Fresh(layer, "Controls", BottomC, BottomC, Half, new Vector2(0, 150 * U), new Vector2(350 * U, 30 * U));
+            float h = 30 * U;
+            var skip = Fresh(row, "Skip", new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0.5f), Vector2.zero, new Vector2(96 * U, h));
+            var skipBg = Img(skip, S("ui_pill"), UiRole.Chip, true);
+            skipBg.pixelsPerUnitMultiplier = PillScale(h);
+            var sl = Label(skip, "Label", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "Skip", Mathf.RoundToInt(12 * U), UiRole.TextMuted);
+            sl.fontStyle = FontStyles.Bold;
+            sl.raycastTarget = false;
+            sl.gameObject.AddComponent<LocText>();
+            var skipButton = skip.gameObject.AddComponent<Button>();
+            skipButton.targetGraphic = skipBg;
+            skip.gameObject.AddComponent<UiClickSound>();
+
+            var go = Fresh(row, "Continue", new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(1, 0.5f), Vector2.zero, new Vector2(176 * U, h));
+            var goBg = Img(go, S("ui_pill"), UiRole.Chip, true);
+            goBg.pixelsPerUnitMultiplier = PillScale(h);
+            goBg.raycastTarget = false;   // the tap catcher takes the tap once the step is done
+            var gl = Label(go, "Label", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "Tap to continue", Mathf.RoundToInt(12 * U), UiRole.TextMuted);
+            gl.fontStyle = FontStyles.Bold;
+            gl.raycastTarget = false;
+            gl.gameObject.AddComponent<LocText>();
+
+            // the note keeps its name and line; its old Skip link is replaced by the row
+            if (tut.Skip != null && tut.Skip.transform.IsChildOf(tut.Note)) tut.Skip.gameObject.SetActive(false);
+            tut.Skip = skipButton;
+            tut.Controls = row;
+            tut.ContinueBg = goBg;
+            tut.ContinueLabel = gl;
+            row.gameObject.SetActive(false);
+        }
+
         static Image Exact(Transform parent, string name, Vector2 aMin, Vector2 aMax, Vector2 pivot, Vector2 pos, Vector2 size, string sprite, bool sliced = false, float mul = Texel)
         {
             var img = Pic(parent, name, aMin, aMax, pivot, pos, size, S(sprite), UiRole.None, sliced);
@@ -311,6 +367,65 @@ namespace CircuitCube.EditorTools
         }
 
         /// <summary>XUẤT SẮC in the result card (7 letters, slots from the mockup) and its flying letters in the effect layer.</summary>
+        /// <summary>
+        /// Version 1.6.0 Expert words for the new languages (art approved by the owner on 2026-12-09): PROFI, EXPERTO,
+        /// ESPERTO, 達人 and 고수, cut by ArtRef/tools/cut_expert_words.py. French and Portuguese keep EXPERT.
+        /// Safe to run again.
+        /// </summary>
+        [MenuItem("Tools/Circuit Cube/Art V2/Build 1.6.0 Expert Words")]
+        public static void Ui160ExpertWords()
+        {
+            var root = PrefabUtility.LoadPrefabContents(UiPrefab);
+            try
+            {
+                var ui = root.GetComponent<UIRoot>();
+                var sets = new System.Collections.Generic.List<ResultFx.WordSet>();
+                foreach (var (lang, xs) in ExpertWords) sets.Add(BuildExpertWord(ui, lang, xs));
+                ui.Fx.Words = sets.ToArray();
+                PrefabUtility.SaveAsPrefabAsset(root, UiPrefab);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[CircuitCube] 1.6.0 Expert words built.");
+        }
+
+        // letter centres in canvas units from the word centre, as cut_expert_words.py prints them
+        static readonly (string, float[])[] ExpertWords =
+        {
+            ("de", new[] { -164.1f, -63.1f, 35.6f, 133.3f, 196.4f }),
+            ("es", new[] { -237.0f, -153.7f, -73.5f, 2.2f, 83.6f, 156.9f, 234.5f }),
+            ("it", new[] { -235.0f, -152.4f, -72.9f, 2.5f, 83.5f, 155.5f, 232.5f }),
+            ("ja", new[] { -64.0f, 68.6f }),
+            ("ko", new[] { -65.1f, 63.2f }),
+        };
+
+        static ResultFx.WordSet BuildExpertWord(UIRoot ui, string lang, float[] xs)
+        {
+            int n = xs.Length;
+            var fx = ui.Fx;
+            var panel = (RectTransform)ui.Result.transform.Find("Panel");
+            var w = Fresh(panel, "ExpertWord_" + lang, TopC, TopC, Half, new Vector2(0, -348), new Vector2(700, 160));
+            var set = new ResultFx.WordSet { Lang = lang, Word = w, Letters = new Image[n], Fly = new Image[n], Hot = new Image[n] };
+            for (int i = 0; i < n; i++)
+            {
+                set.Letters[i] = Exact(w, "L" + i, Half, Half, Half, new Vector2(xs[i], 0), LetterSize, "expert_" + lang + "_" + i);
+                set.Letters[i].preserveAspect = true;
+            }
+            var mask = Fresh(w, "ShineMask", Half, Half, Half, new Vector2(0, -5), new Vector2(650, 157));
+            mask.gameObject.AddComponent<RectMask2D>();
+            set.Shine = Exact(mask, "Shine", Half, Half, Half, new Vector2(-400, 0), new Vector2(168, 157), "fx_word_shine").rectTransform;
+            w.gameObject.SetActive(false);
+
+            var layer = fx.Layer;
+            for (int i = 0; i < n; i++)
+            {
+                set.Fly[i] = Hidden(Exact(layer, "Fly_" + lang + i, Half, Half, Half, Vector2.zero, LetterSize, "expert_" + lang + "_" + i));
+                set.Hot[i] = Exact(set.Fly[i].transform, "Hot", Vector2.zero, Vector2.one, Half, Vector2.zero, Vector2.zero, "expert_" + lang + "_" + i + "_hot");
+            }
+            foreach (var g in layer.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            return set;
+        }
+
         static void BuildVietnameseWord(UIRoot ui)
         {
             // letter centres measured from the mockup word (ArtRef/tools/render_mockup_word_vi.py), canvas units

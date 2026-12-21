@@ -90,13 +90,13 @@ Update the **Data safety** form (answers above) with 1.4.1, not only before Prod
 
 ## Release upload
 
-- Build the signed AAB on the PC (version code above every earlier upload), then upload with
-  `py -3.12 Tools/PlayUpload/upload_play.py Builds/<name>.aab` (default track: Closed testing - Alpha, rolled out;
-  `--draft` to check it in Play Console first). Release notes come from `StoreListing/release_notes.txt`.
-- 8 (1.4.1) was sent through the same API with a one-off script, because the two Python packages of `upload_play.py` are
-  not installed on the PC yet. `upload_play.py` uploads only; moving a code already in Play to another track is done in Play
-  Console (Promote release) or with a track update through the API.
-- One-time setup, done 2026-11-25 (Google Play Android Developer API, service account, JSON key in `D:\Projects\KeyPublish`, Play
-  Console invite with "Release apps to testing tracks"): [Tools/PlayUpload/README.md](../../Tools/PlayUpload/README.md).
+- The owner builds the AAB with **Tools > Circuit Cube > Build > Android Release AAB** (version code above every earlier
+  upload; steps, signing and the upload key check are in [docs/BUILD.md](../BUILD.md)) and uploads it by hand in Play
+  Console. Release notes come from `StoreListing/release_notes.txt`.
+- The API upload is retired since 2026-12-17: the service account key no longer exists. `Tools/PlayUpload/upload_play.py`
+  is not used any more.
+- Moving a code already in Play to another track is done in Play Console (Promote release).
+- The setup of 2026-11-25 (Google Play Android Developer API, service account) is history:
+  [Tools/PlayUpload/README.md](../../Tools/PlayUpload/README.md).
 - The browser route only works for files under 10 MB with Claude's browser tools; a 100 MB bundle must be dragged in by
-  the owner or sent through the script.
+  the owner.

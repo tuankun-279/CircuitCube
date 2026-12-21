@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Firebase;
 using Firebase.Analytics;
 using Firebase.Extensions;
+using Studio.Tracking;
 using UnityEngine;
 
 namespace CircuitCube.Game
@@ -12,6 +13,12 @@ namespace CircuitCube.Game
     /// config (google-services.json) or in the editor, events only go to the console when <see cref="EchoToConsole"/>
     /// is on, and the game carries on as normal. Consent: Analytics reads the choice the player made in Google's
     /// consent form (UMP writes it in the IAB TCF format that the Analytics SDK reads by itself).
+    /// Every event carries the build channel (play, sideload, dev, testlab: <see cref="BuildChannel"/>) so reports
+    /// can keep only real players. The user properties build_channel and app_version (<see cref="StartupProperties"/>)
+    /// are set before the first event leaves the device, so every event row carries them; app_launch adds the
+    /// installer. Closed test and production installs both come from Google Play and cannot be told apart on the
+    /// device: separate them by app_version and the production rollout date (docs/analytics/install-channel.md).
+    /// No personal data is added.
     /// </summary>
     public static class GameAnalytics
     {
@@ -27,6 +34,8 @@ namespace CircuitCube.Game
         {
             if (_initStarted || Application.isEditor) return;   // the editor has no mobile Analytics backend
             _initStarted = true;
+            foreach (var p in StartupProperties(BuildChannel.Current, Application.version)) SetUserProperty(p.name, p.value);
+            Log("app_launch", ("version", Application.version), ("installer", BuildChannel.Installer.Length > 36 ? BuildChannel.Installer.Substring(0, 36) : BuildChannel.Installer));
             try
             {
                 FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
@@ -40,10 +49,7 @@ namespace CircuitCube.Game
                     {
                         FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                         _ready = true;
-                        foreach (var e in Queue) FirebaseAnalytics.LogEvent(e.name, e.args);
-                        Queue.Clear();
-                        foreach (var kv in PendingProps) FirebaseAnalytics.SetUserProperty(kv.Key, kv.Value);
-                        PendingProps.Clear();
+                        Drain(PendingProps, Queue, FirebaseAnalytics.SetUserProperty, e => FirebaseAnalytics.LogEvent(e.name, e.args));
                     }
                     catch (Exception e) { Fail(e.Message); }
                 });
@@ -51,11 +57,43 @@ namespace CircuitCube.Game
             catch (Exception e) { Fail(e.Message); }
         }
 
+        /// <summary>Firebase limits: user property names at most 24 characters, values at most 36.</summary>
+        public const int MaxPropertyName = 24, MaxPropertyValue = 36;
+
+        /// <summary>
+        /// The user properties set at startup, before any event: the build channel and the app version (versionName).
+        /// Values are cut to the Firebase limit.
+        /// </summary>
+        public static (string name, string value)[] StartupProperties(string channel, string version) => new[]
+        {
+            ("build_channel", Clip(channel)),
+            ("app_version", Clip(version)),
+        };
+
+        static string Clip(string value)
+        {
+            if (string.IsNullOrEmpty(value)) return "unknown";
+            return value.Length > MaxPropertyValue ? value.Substring(0, MaxPropertyValue) : value;
+        }
+
+        /// <summary>
+        /// Sends what waited for Firebase: user properties first, then the events in order, so the events logged at
+        /// startup already carry the properties. Both collections are emptied.
+        /// </summary>
+        public static void Drain<T>(Dictionary<string, string> props, List<T> events, Action<string, string> setProperty, Action<T> logEvent)
+        {
+            foreach (var kv in props) setProperty(kv.Key, kv.Value);
+            props.Clear();
+            foreach (var e in events) logEvent(e);
+            events.Clear();
+        }
+
         static void Fail(string why)
         {
             _failed = true;
             Queue.Clear();
             Debug.LogWarning("[Analytics] off: " + why);
+            CrashReports.Problem("analytics", why);
         }
 
         /// <summary>Log an event. Values may be string, int, long, float, double or bool.</summary>
@@ -63,8 +101,9 @@ namespace CircuitCube.Game
         {
             if (EchoToConsole) Debug.Log("[Analytics] " + name + Describe(args));
             if (_failed || Application.isEditor) return;
-            var ps = new Parameter[args.Length];
+            var ps = new Parameter[args.Length + 1];
             for (int i = 0; i < args.Length; i++) ps[i] = ToParameter(args[i].key, args[i].value);
+            ps[args.Length] = new Parameter("channel", BuildChannel.Current);
             if (!_ready)
             {
                 if (Queue.Count < MaxQueued) Queue.Add((name, ps));

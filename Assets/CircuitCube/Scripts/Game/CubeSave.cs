@@ -17,7 +17,7 @@ namespace CircuitCube.Game
         public bool sound = true, music = true, vibration = true;
         public string theme = "system";
         public float soundVolume = 1f, musicVolume = 1f;   // 0..1, the sliders in Settings; 0 = muted
-        public string language = "";                        // "en", "vi"; empty = the phone's language
+        public string language = "";                        // a code of Loc.Languages; empty = the phone's language
         public int zoomButtons = -1;                        // zoom buttons in a level: -1 on emulators only, 0 off, 1 on
     }
     [Serializable] public class GroupUnlock { public string id; public bool unlocked; }
@@ -32,12 +32,22 @@ namespace CircuitCube.Game
         public bool seenHowTo, seenMix;
         /// <summary>First-time tutorial steps done: 1 tap a tile, 2 spin the shape, 3 use a hint (3 = finished or skipped).</summary>
         public int tutorial;
+        /// <summary>1.5.0 name sheet: 0 not decided yet, 1 a new player (asked after the tutorial), 2 a player from before 1.5.0.</summary>
+        public int nameAsk;
+        /// <summary>A name typed while offline, sent once the boards are reachable ("" = none).</summary>
+        public string pendingName = "";
         /// <summary>Later lessons seen, as bits: see CubeSave.TipColours and TipMix.</summary>
         public int tips;
         /// <summary>Levels with a mixed colour the player has won (the HUD spells out the mixes for the first few).</summary>
         public int mixWins;
         /// <summary>2 = scores use Expert 7 (before, Expert was 6 and 6 is now three stars with help).</summary>
         public int scoreVersion;
+        /// <summary>Hints kept between levels (HintBank); -1 = not given yet (a new or older save gets the starting hints).</summary>
+        public int hintBank = -1;
+        /// <summary>First-time Expert wins counted towards the next hint.</summary>
+        public int expertCredit;
+        /// <summary>Shape trials started (a rewarded ad watched): shape id and trial levels won in it.</summary>
+        public List<GroupSeen> trials = new List<GroupSeen>();
         public List<string> seenShapes = new List<string>();
         public List<GroupSeen> seenLevels = new List<GroupSeen>();   // level count of each group the player last saw
     }
@@ -48,6 +58,7 @@ namespace CircuitCube.Game
         public string check = "";          // the level's check when it was saved; another check = the level was edited
         public string rotations = "";      // one digit per tile
         public int moves, hintsUsed, undosUsed;
+        public int adHints;                // hints from a rewarded ad in this level (a level allows hintAdsPerLevel)
         public float seconds;              // play time so far
         public List<int> hintedTiles = new List<int>();
         public List<int> taps = new List<int>();   // tiles turned in order (for the leaderboards); older saves have none
@@ -103,7 +114,7 @@ namespace CircuitCube.Game
             foreach (var p in new[] { path, path + ".bak" })
             {
                 try { if (File.Exists(p)) { var o = JsonUtility.FromJson<T>(File.ReadAllText(p)); if (o != null) return o; } }
-                catch (Exception e) { Debug.LogWarning("[CircuitCube] Save file " + p + " unreadable: " + e.Message); }
+                catch (Exception e) { Debug.LogWarning("[CircuitCube] Save file " + p + " unreadable: " + e.Message); CrashReports.Report(e, "save_read"); }
             }
             return null;
         }
@@ -294,7 +305,7 @@ namespace CircuitCube.Game
         public static void SaveWeeklyClocks()
         {
             try { WriteAtomic(WeeklyPath, JsonUtility.ToJson(WeeklyClocks)); }
-            catch (Exception e) { Debug.LogWarning("[CircuitCube] Weekly clocks not saved: " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[CircuitCube] Weekly clocks not saved: " + e.Message); CrashReports.Report(e, "save_weekly"); }
         }
 
         // ---------------- profile ----------------
@@ -352,8 +363,44 @@ namespace CircuitCube.Game
         public static bool SeenMix { get => Profile.seenMix; set { Profile.seenMix = value; SaveProfile(); } }
         public static bool SeenHowTo { get => Profile.seenHowTo; set { Profile.seenHowTo = value; SaveProfile(); } }
         public static int TutorialStep { get => Profile.tutorial; set { Profile.tutorial = value; SaveProfile(); } }
+        public static int NameAsk { get => Profile.nameAsk; set { Profile.nameAsk = value; SaveProfile(); } }
+        public static string PendingName { get => Profile.pendingName ?? ""; set { Profile.pendingName = value ?? ""; SaveProfile(); } }
         public static int Tips { get => Profile.tips; set { Profile.tips = value; SaveProfile(); } }
         public static int MixWins { get => Profile.mixWins; set { Profile.mixWins = value; SaveProfile(); } }
+
+        /// <summary>Hints in the bank (see <see cref="HintBank"/>). A save without one starts with the manifest's hintStart.</summary>
+        public static int HintBank
+        {
+            get
+            {
+                if (Profile.hintBank < 0) { Profile.hintBank = Mathf.Max(0, GameData.Rules.hintStart); SaveProfile(); }
+                return Profile.hintBank;
+            }
+        }
+        public static int ExpertCredit => Mathf.Max(0, Profile.expertCredit);
+
+        /// <summary>Trial levels won in a shape, or -1 when its trial was never started.</summary>
+        public static int TrialWon(int group)
+        {
+            string id = GameData.GroupId(group);
+            var e = Profile.trials?.Find(x => x.id == id);
+            return e != null ? e.levels : -1;
+        }
+        public static void SetTrialWon(int group, int won)
+        {
+            if (Profile.trials == null) Profile.trials = new List<GroupSeen>();
+            string id = GameData.GroupId(group);
+            var e = Profile.trials.Find(x => x.id == id);
+            if (e == null) Profile.trials.Add(e = new GroupSeen { id = id });
+            e.levels = Mathf.Max(0, won);
+            SaveProfile();
+        }
+        public static void SetHintBank(int bank, int credit)
+        {
+            Profile.hintBank = Mathf.Max(0, bank);
+            Profile.expertCredit = Mathf.Max(0, credit);
+            SaveProfile();
+        }
         /// <summary>Bit in <see cref="Tips"/>: the "each lamp needs its own colour" lesson.</summary>
         public const int TipColours = 1;
         /// <summary>Bit in <see cref="Tips"/> for the lesson on one mixed colour (3 purple, 5 orange, 6 green).</summary>

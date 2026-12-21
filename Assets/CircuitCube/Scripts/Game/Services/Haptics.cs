@@ -43,7 +43,7 @@ namespace CircuitCube.Game
             catch (Exception e) { Fail(e); }
         }
 
-        static void Fail(Exception e) { _failed = true; Debug.LogWarning("[Haptics] off: " + e.Message); }
+        static void Fail(Exception e) { _failed = true; Debug.LogWarning("[Haptics] off: " + e.Message); CrashReports.Report(e, "haptics"); }
 #endif
 
         public static void Play(Kind kind)

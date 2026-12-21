@@ -4,14 +4,15 @@ using System.Collections.Generic;
 namespace CircuitCube.Core
 {
     /// <summary>
-    /// The six hand-made levels of the first-time tutorial, all on the 3x3x3 cube. Each level is written as the tiles
+    /// The hand-made level of the first-time tutorial (1.6.0: one level played through, owner direction 2026-12-09), on
+    /// the 3x3x3 cube. The level is written as the tiles
     /// the player sees on the front (f), right (r), top (t) and left (l) faces when the cube is turned the tutorial way:
     /// row 0 is the top row, column 0 the left column, and wire arms are screen directions N, E, S, W.
     /// Tiles not listed are blank (no wire). A tile's start arms say how it is turned when the level begins.
     /// </summary>
     public static class TutorialLevels
     {
-        public const int Count = 6;
+        public const int Count = 1;
         public const string ShapeId = "cube-3";
 
         /// <summary>One tile: face, cell (row * 3 + column), kind ('S' source, 'L' lamp, 'W' wire), colour set, solved and start arms.</summary>
@@ -35,29 +36,14 @@ namespace CircuitCube.Core
 
         static readonly Spec[][] Levels =
         {
-            // 1 · turn one tile to join the source to the lamp
-            new[] { new Spec('f', 3, 'S', B, "E"), new Spec('f', 4, 'W', 0, "EW", "NS"), new Spec('f', 5, 'L', B, "W") },
-            // 2 · one lamp is lit already; the other is round the side
+            // front: turn one tile to light the blue lamp. Side: red + blue on one wire light the purple lamp.
+            // Top: the straight wire is the extra tap to undo, the corner is the hint's tile and lights the yellow lamp.
             new[]
             {
-                new Spec('f', 3, 'L', B, "E"), new Spec('f', 4, 'S', B, "EW"), new Spec('f', 5, 'W', 0, "EW", "NS"),
-                new Spec('r', 3, 'W', 0, "EW"), new Spec('r', 4, 'W', 0, "EW", "NS"), new Spec('r', 5, 'L', B, "W"),
-            },
-            // 3 · Undo and the hint (the corner is the hint's tile)
-            new[] { new Spec('f', 3, 'S', Y, "E"), new Spec('f', 4, 'W', 0, "EW"), new Spec('f', 5, 'W', 0, "WS", "NE"), new Spec('f', 8, 'L', Y, "N") },
-            // 4 · par: two tiles, one turn each
-            new[] { new Spec('f', 0, 'S', B, "S"), new Spec('f', 3, 'W', 0, "NS", "EW"), new Spec('f', 6, 'W', 0, "NE", OneTurn), new Spec('f', 7, 'L', B, "W") },
-            // 5 · two colours
-            new[]
-            {
-                new Spec('f', 0, 'S', R, "E"), new Spec('f', 1, 'W', 0, "EW"), new Spec('f', 2, 'L', R, "W"),
-                new Spec('f', 6, 'S', B, "E"), new Spec('f', 7, 'W', 0, "EW", "NS"), new Spec('f', 8, 'L', B, "W"),
-            },
-            // 6 · red + blue on one wire make purple
-            new[]
-            {
-                new Spec('f', 0, 'S', R, "S"), new Spec('f', 6, 'S', B, "N"), new Spec('f', 3, 'W', 0, "NES", "NSW"),
-                new Spec('f', 4, 'W', 0, "EW"), new Spec('f', 5, 'L', P, "W"),
+                new Spec('f', 3, 'S', B, "E"), new Spec('f', 4, 'W', 0, "EW", "NS"), new Spec('f', 5, 'L', B, "W"),
+                new Spec('r', 0, 'S', R, "S"), new Spec('r', 6, 'S', B, "N"), new Spec('r', 3, 'W', 0, "NES", OneTurn),
+                new Spec('r', 4, 'W', 0, "EW"), new Spec('r', 5, 'L', P, "W"),
+                new Spec('t', 3, 'S', Y, "E"), new Spec('t', 4, 'W', 0, "EW"), new Spec('t', 5, 'W', 0, "WS", "NE"), new Spec('t', 8, 'L', Y, "N"),
             },
         };
 

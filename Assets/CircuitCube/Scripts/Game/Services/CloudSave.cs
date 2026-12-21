@@ -46,7 +46,7 @@ namespace CircuitCube.Game
                     if (SignedIn) Pull();
                 });
             }
-            catch (Exception e) { AuthDone = true; Debug.LogWarning("[CloudSave] off: " + e.Message); }
+            catch (Exception e) { AuthDone = true; Debug.LogWarning("[CloudSave] off: " + e.Message); CrashReports.Report(e, "cloudsave_init"); }
 #else
             AuthDone = true;
 #endif
@@ -70,7 +70,7 @@ namespace CircuitCube.Game
         {
             if (data == null || data.Length == 0) return null;
             try { return JsonUtility.FromJson<CloudProgress>(Encoding.UTF8.GetString(data)); }
-            catch (Exception e) { Debug.LogWarning("[CloudSave] unreadable record: " + e.Message); return null; }
+            catch (Exception e) { Debug.LogWarning("[CloudSave] unreadable record: " + e.Message); CrashReports.Report(e, "cloudsave_read"); return null; }
         }
 
 #if CC_PLAYGAMES && UNITY_ANDROID && !UNITY_EDITOR

@@ -112,6 +112,7 @@ namespace CircuitCube.Game
         {
             _checking = false;
             Debug.LogWarning("[Update] " + step + " failed: " + why);
+            CrashReports.Problem("update_" + step, why);
         }
 
 #if UNITY_ANDROID && !UNITY_EDITOR

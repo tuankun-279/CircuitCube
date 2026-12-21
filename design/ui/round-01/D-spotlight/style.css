@@ -1,0 +1,51 @@
+:root { --ease: cubic-bezier(.45, 0, .55, 1); }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #11151c; color: #dfe7ee; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+body.light { background: #e8ecf4; color: #1b2433; }
+
+/* gallery */
+#gallery { display: flex; flex-wrap: wrap; gap: 28px; padding: 28px; justify-content: center; }
+.slot { display: flex; flex-direction: column; gap: 10px; }
+.slot h2 { margin: 0; font-size: 16px; font-weight: 600; }
+.frame { width: calc(1080px * var(--s)); height: calc(1920px * var(--s)); border-radius: calc(60px * var(--s));
+  overflow: hidden; box-shadow: 0 0 0 6px #000, 0 10px 40px rgba(0,0,0,.45); position: relative; }
+.frame > .panel { transform: scale(var(--s)); transform-origin: 0 0; }
+.dir-title { width: 100%; text-align: center; margin: 0; font-size: 20px; }
+
+/* single part mode */
+body.single { width: 1080px; height: 1920px; overflow: hidden; }
+body.single #gallery { padding: 0; gap: 0; display: block; }
+body.single .slot h2, body.single .dir-title { display: none; }
+body.single .frame { --s: 1; border-radius: 0; box-shadow: none; }
+
+/* panel */
+.panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden;
+  background: #000 center / cover no-repeat; }
+.panel * { position: absolute; }
+.panel img { display: block; }
+.num { font-weight: 800; color: #F2FBFF; white-space: nowrap; line-height: 1; letter-spacing: -1px; }
+
+/* HUD (flat) */
+.hudbox { background: rgba(10,18,30,.74); border-radius: 48px; }
+body.light .hudbox { background: rgba(255,255,255,.88); }
+.hudnum { font-weight: 800; font-size: 46px; color: #EAF6F8; line-height: 1; }
+body.light .hudnum { color: #1B2433; }
+.hudbtn { border-radius: 50%; background: #46B8C6; }
+body.light .hudbtn { background: #1E9AAA; }
+.mspot { border-radius: 50%; border: 6px solid #46B8C6; background: rgba(10,18,30,.6); overflow: hidden; }
+body.light .mspot { border-color: #1E9AAA; background: rgba(255,255,255,.7); }
+
+/* stage dimming */
+.dim { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 10; opacity: 0;
+  background: radial-gradient(ellipse at 50% 46%, rgba(4,7,16,.70) 0%, rgba(2,4,10,.96) 75%); }
+body.light .dim { background: radial-gradient(ellipse at 50% 46%, rgba(20,28,56,.62) 0%, rgba(12,16,36,.92) 75%); }
+.hole { z-index: 10; border-radius: 50%; opacity: 0;
+  box-shadow: inset 0 0 90px 50px rgba(3,6,14,.80), 0 0 0 4000px rgba(3,6,14,.80); }
+body.light .hole { box-shadow: inset 0 0 90px 50px rgba(16,22,46,.66), 0 0 0 4000px rgba(16,22,46,.66); }
+.fx { z-index: 14; }
+.lift { z-index: 12; }
+.card { z-index: 16; width: 800px; height: 800px; left: 140px; top: 500px; opacity: 0; }
+.add { mix-blend-mode: screen; }
+.orb { border-radius: 50%; background: radial-gradient(circle, #fff 0 22%, rgba(255,255,255,.55) 40%, rgba(255,255,255,0) 70%); }
+.bar { border-radius: 10px; }

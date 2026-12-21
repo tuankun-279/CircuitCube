@@ -1,0 +1,27 @@
+#model: sonnet
+#tools: Read,Write,Edit,Grep,Glob,Bash(python Tools/Lang/lang_tool.py *),Bash(python3 Tools/Lang/lang_tool.py *),Bash(py Tools/Lang/lang_tool.py *)
+#max-turns: 60
+Translate the in-game text of Circuit Cube into the languages named below. Change only the files under
+Assets/CircuitCube/Resources/Lang/. Do not touch code, prefabs, LocVi.cs or anything else. Do not use git.
+
+Read first:
+- Tools/Lang/glossary.md: what the game is, the tone, fixed terms, and the rules for every language.
+- Tools/Lang/keys.json: every English text (field en) with its Vietnamese translation (field vi) as a second
+  reference for meaning and length. The English is the key and must be copied exactly, character for character.
+- Tools/Lang/lang_tool.py: the file format (docstring) and the check.
+
+For each language code given (de, fr, es, it, pt, ja, ko):
+1. Run: python Tools/Lang/lang_tool.py missing <code>   (prints the English texts not yet translated).
+2. Translate every one of them, following glossary.md.
+3. Write or update Assets/CircuitCube/Resources/Lang/<code>.json in this exact form (UTF-8, no BOM, keep existing
+   items, add new ones in the order of keys.json, rev = old rev + 1, or 1 for a new file):
+   {"code": "<code>", "name": "<own name from lang_tool.py LANGS>", "rev": 1, "items": [{"k": "<English>", "v": "<translation>"}]}
+   Large files: write them in parts if needed, but the final file must be one valid JSON document.
+After all languages: run python Tools/Lang/lang_tool.py check and fix every error it prints (missing keys,
+placeholders, tags, line breaks) until it reports errors: 0. If python is not found, try python3 or py.
+
+Report at the end: per language the number of texts translated, the check result, and any text you were unsure of
+(with the English and your choice), at most 10 lines per language.
+
+Languages and extra notes:
+{{ARGS}}

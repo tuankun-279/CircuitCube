@@ -1,0 +1,133 @@
+# Player names on the leaderboards: words a name may not use.
+# Read by the game (Resources/NameRules) and compiled into the Cloud Code module (Tools/CloudCode), so both check
+# names the same way. Lower case, no Vietnamese marks (the check folds "Đ" to "d" and drops accents first).
+# One word per line; "#" starts a comment. Add a language by adding its words under the sections below.
+#
+# [parts]    blocked anywhere in the name, even inside a longer word
+# [words]    blocked only as a whole word between "_" (short words that also sit inside harmless names)
+# [reserved] names that look like the team or the game, checked with "_" removed
+
+[parts]
+# English
+fuck
+shit
+bitch
+cunt
+nigg
+porn
+whore
+pussy
+asshole
+# Vietnamese
+ditme
+dit_me
+ditconme
+dcmm
+loz
+cailon
+caidit
+dmvl
+occho
+oc_cho
+
+# German
+scheisse
+scheiße
+hurensohn
+fotze
+wichser
+arschloch
+schlampe
+# French
+putain
+connard
+salope
+encule
+enculé
+niquer
+nique_ta
+# Spanish
+mierda
+cabron
+cabrón
+gilipollas
+pendejo
+hijodeputa
+joder
+# Italian
+cazzo
+vaffanculo
+stronzo
+puttana
+minchia
+troia
+# Portuguese
+caralho
+buceta
+viado
+foder
+filhodaputa
+# Japanese
+ちんこ
+まんこ
+ちんぽ
+死ね
+# Korean
+씨발
+시발
+병신
+개새끼
+존나
+[words]
+# English
+dick
+cock
+fag
+sex
+slut
+nazi
+hitler
+rape
+# Vietnamese
+dit
+lon
+cac
+buoi
+dm
+dmm
+dcm
+vcl
+vl
+clm
+cl
+deo
+cmm
+cc
+# German
+fick
+# French
+pute
+bite
+con
+# Spanish and Portuguese
+puta
+coño
+merda
+porra
+# Italian
+culo
+# Japanese
+しね
+# Korean
+좆
+
+[reserved]
+admin
+administrator
+moderator
+circuitcube
+official
+developer
+gamemaster
+support
+system
