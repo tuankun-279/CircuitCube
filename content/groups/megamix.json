@@ -9,14 +9,14 @@
     },
     {
       "index": 1,
-      "version": 3,
-      "count": 18
+      "version": 4,
+      "count": 24
     }
   ],
   "enable": true,
   "endless": true,
   "icon": "megamix",
   "id": "megamix",
-  "levelCount": 118,
+  "levelCount": 124,
   "name": "Nebula"
 }

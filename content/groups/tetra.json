@@ -19,14 +19,14 @@
     },
     {
       "index": 3,
-      "version": 3,
-      "count": 18
+      "version": 4,
+      "count": 24
     }
   ],
   "enable": true,
   "endless": false,
   "icon": "tetra",
   "id": "tetra",
-  "levelCount": 318,
+  "levelCount": 324,
   "name": "Pyramid"
 }
